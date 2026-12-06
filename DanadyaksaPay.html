@@ -121,10 +121,6 @@
     .skeleton { background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%); background-size: 200% 100%; animation: loading 1.5s infinite; }
     @keyframes loading { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
     .confirm-modal-backdrop { background: rgba(15, 23, 42, 0.6); backdrop-filter: blur(8px); }
-
-    /* ============================================
-       DASHBOARD ADMIN - REDESIGN COMPONENTS
-       ============================================ */
     .donut-chart { transform: rotate(-90deg); }
     .donut-segment { transition: stroke-dasharray 0.8s cubic-bezier(0.4, 0, 0.2, 1), stroke-dashoffset 0.8s cubic-bezier(0.4, 0, 0.2, 1); }
     @keyframes donutGrow { from { stroke-dasharray: 0 251; } }
@@ -151,6 +147,97 @@
     .slide-in-right { animation: slideInRight 0.5s cubic-bezier(0.4, 0, 0.2, 1) both; }
     @keyframes pulseGlow { 0%, 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.4); } 50% { box-shadow: 0 0 0 10px rgba(245, 158, 11, 0); } }
     .pulse-glow { animation: pulseGlow 2s infinite; }
+
+    /* ============================================
+       DATE RANGE FILTER COMPONENTS (BARU)
+       ============================================ */
+    .period-btn {
+      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      overflow: hidden;
+    }
+    .period-btn::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.15), rgba(6, 182, 212, 0.15));
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .period-btn:hover::before { opacity: 1; }
+    .period-btn-active {
+      background: linear-gradient(135deg, #10b981, #0891b2) !important;
+      color: #ffffff !important;
+      border-color: transparent !important;
+      box-shadow: 0 4px 12px -2px rgba(16, 185, 129, 0.4);
+    }
+    .period-btn-active::before { opacity: 0; }
+    .period-btn-active i { color: #ffffff !important; }
+
+    /* ============================================
+       MOBILE KPI CAROUSEL (BARU)
+       ============================================ */
+    @media (max-width: 1023px) {
+      .kpi-carousel {
+        display: flex !important;
+        overflow-x: auto !important;
+        scroll-snap-type: x mandatory !important;
+        gap: 0.75rem !important;
+        padding-bottom: 0.75rem !important;
+        -webkit-overflow-scrolling: touch !important;
+        grid-template-columns: none !important;
+      }
+      .kpi-carousel::-webkit-scrollbar { height: 4px; }
+      .kpi-carousel::-webkit-scrollbar-track { background: rgba(16, 185, 129, 0.08); border-radius: 10px; }
+      .kpi-carousel::-webkit-scrollbar-thumb { background: linear-gradient(90deg, #10b981, #0891b2); border-radius: 10px; }
+      .kpi-carousel > .kpi-hero-card {
+        min-width: calc(80% - 0.375rem) !important;
+        flex-shrink: 0 !important;
+        scroll-snap-align: start !important;
+      }
+    }
+    @media (max-width: 640px) {
+      .kpi-carousel > .kpi-hero-card {
+        min-width: calc(85% - 0.375rem) !important;
+      }
+    }
+    .kpi-carousel-indicator {
+      display: flex;
+      justify-content: center;
+      gap: 0.35rem;
+      margin-top: 0.5rem;
+    }
+    @media (min-width: 1024px) {
+      .kpi-carousel-indicator { display: none; }
+    }
+    .kpi-carousel-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 9999px;
+      background: rgba(16, 185, 129, 0.25);
+      transition: all 0.3s;
+      cursor: pointer;
+    }
+    .kpi-carousel-dot.active {
+      background: linear-gradient(135deg, #10b981, #0891b2);
+      width: 20px;
+    }
+
+    /* ============================================
+       CUSTOM DATE RANGE INPUT (BARU)
+       ============================================ */
+    .date-range-input {
+      background: rgba(255, 255, 255, 0.9);
+      border: 1.5px solid rgba(16, 185, 129, 0.25);
+      transition: all 0.3s;
+    }
+    .date-range-input:focus {
+      border-color: #10b981 !important;
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.15);
+    }
+    .active-range-badge {
+      animation: pulseGlow 2.5s infinite;
+    }
   </style>
 </head>
 <body class="antialiased selection:bg-emerald-500 selection:text-white">
@@ -348,7 +435,7 @@
             <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
               <div>
                 <span class="px-3 py-1.5 text-[10px] sm:text-xs font-semibold rounded-full bg-emerald-500/10 text-emerald-700 border border-emerald-500/30 inline-block">DanadyaksaPay - Payment & Finance Portal</span>
-                <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-3">Halo, <span id="dash-siswa-name" class="text-gradient">Siswa</span>  👋 </h1>
+                <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-3">Halo, <span id="dash-siswa-name" class="text-gradient">Siswa</span>   👋  </h1>
                 <p class="text-slate-600 text-xs sm:text-sm mt-2 max-w-xl">Selamat datang di DanadyaksaPay! Pantau tagihan administrasi madrasah dan lakukan pembayaran secara praktis. Tersedia opsi <strong class="text-amber-600">cicilan</strong> untuk meringankan beban pembayaran.</p>
               </div>
               <div class="glass-stat-card p-5 rounded-2xl text-center min-w-[220px]">
@@ -404,7 +491,7 @@
           </div>
         </div>
         <!-- ============================================ -->
-        <!-- DASHBOARD ADMIN - REDESIGN                   -->
+        <!-- DASHBOARD ADMIN - REDESIGN + DATE FILTER     -->
         <!-- ============================================ -->
         <div id="tab-content-dashboard-admin" class="hidden space-y-5">
           <!-- HERO GREETING -->
@@ -413,7 +500,7 @@
             <div class="absolute -bottom-10 -left-10 w-40 h-40 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none"></div>
             <div class="relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
               <div class="flex-1">
-                <div class="flex items-center gap-2 mb-2">
+                <div class="flex items-center gap-2 mb-2 flex-wrap">
                   <span class="px-3 py-1 text-[10px] font-bold rounded-full bg-emerald-500/10 text-emerald-700 border border-emerald-500/30">
                     <i class="fa-solid fa-chart-line mr-1"></i> DASHBOARD BENDAHARA
                   </span>
@@ -421,17 +508,53 @@
                     <i class="fa-regular fa-calendar mr-1"></i> -
                   </span>
                 </div>
-                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Halo, <span id="dash-admin-name" class="text-gradient">Bendahara</span> 👋</h2>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Halo, <span id="dash-admin-name" class="text-gradient">Bendahara</span>  👋 </h2>
                 <p class="text-slate-600 text-xs sm:text-sm mt-2 max-w-2xl">Berikut ringkasan keuangan madrasah hari ini. Pantau tagihan, verifikasi pembayaran, dan ambil tindakan cepat dari satu tempat.</p>
+
+                <!-- ✨ DATE RANGE FILTER - BARU -->
+                <div class="mt-4 pt-4 border-t border-emerald-500/15">
+                  <div class="flex items-center gap-2 mb-2 flex-wrap">
+                    <i class="fa-solid fa-filter text-emerald-500 text-xs"></i>
+                    <span class="text-[10px] font-bold text-slate-600 uppercase tracking-wider">Periode Tampilan</span>
+                    <span id="active-range-label" class="px-2 py-0.5 rounded-full text-[9px] font-bold bg-emerald-500/15 text-emerald-700 active-range-badge">
+                      <i class="fa-solid fa-calendar-day mr-0.5"></i> 30 Hari Terakhir
+                    </span>
+                  </div>
+                  <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
+                    <button onclick="setDashboardPeriod('today')" data-period="today" class="period-btn px-3 py-1.5 rounded-lg text-[10px] sm:text-[11px] font-bold bg-slate-100 text-slate-600 border border-slate-200 flex items-center gap-1">
+                      <i class="fa-solid fa-sun text-amber-500 text-[10px]"></i> Hari Ini
+                    </button>
+                    <button onclick="setDashboardPeriod('week')" data-period="week" class="period-btn px-3 py-1.5 rounded-lg text-[10px] sm:text-[11px] font-bold bg-slate-100 text-slate-600 border border-slate-200 flex items-center gap-1">
+                      <i class="fa-solid fa-calendar-week text-blue-500 text-[10px]"></i> 7 Hari
+                    </button>
+                    <button onclick="setDashboardPeriod('month')" data-period="month" class="period-btn period-btn-active px-3 py-1.5 rounded-lg text-[10px] sm:text-[11px] font-bold bg-slate-100 text-slate-600 border border-slate-200 flex items-center gap-1">
+                      <i class="fa-solid fa-calendar text-emerald-500 text-[10px]"></i> 30 Hari
+                    </button>
+                    <button onclick="setDashboardPeriod('quarter')" data-period="quarter" class="period-btn px-3 py-1.5 rounded-lg text-[10px] sm:text-[11px] font-bold bg-slate-100 text-slate-600 border border-slate-200 flex items-center gap-1">
+                      <i class="fa-solid fa-calendar-days text-purple-500 text-[10px]"></i> 3 Bulan
+                    </button>
+                    <button onclick="setDashboardPeriod('year')" data-period="year" class="period-btn px-3 py-1.5 rounded-lg text-[10px] sm:text-[11px] font-bold bg-slate-100 text-slate-600 border border-slate-200 flex items-center gap-1">
+                      <i class="fa-solid fa-calendar-check text-cyan-500 text-[10px]"></i> Tahun Ini
+                    </button>
+                    <button onclick="setDashboardPeriod('all')" data-period="all" class="period-btn px-3 py-1.5 rounded-lg text-[10px] sm:text-[11px] font-bold bg-slate-100 text-slate-600 border border-slate-200 flex items-center gap-1">
+                      <i class="fa-solid fa-infinity text-slate-500 text-[10px]"></i> Semua
+                    </button>
+                    <button onclick="openCustomDateModal()" data-period="custom" class="period-btn px-3 py-1.5 rounded-lg text-[10px] sm:text-[11px] font-bold bg-slate-100 text-slate-600 border border-slate-200 flex items-center gap-1">
+                      <i class="fa-regular fa-calendar text-rose-500 text-[10px]"></i> Custom
+                    </button>
+                  </div>
+                  <p id="date-range-info" class="text-[10px] text-slate-500 mt-2 italic">
+                    <i class="fa-solid fa-circle-info mr-0.5"></i> Menampilkan data 30 hari terakhir
+                  </p>
+                </div>
               </div>
               <button onclick="openCreateBillModal()" class="px-5 py-3 btn-primary text-xs rounded-xl flex items-center gap-2 shrink-0 shadow-lg">
                 <i class="fa-solid fa-plus-circle"></i> Buat Tagihan Baru
               </button>
             </div>
           </div>
-
-          <!-- 4 KPI HERO CARDS -->
-          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+          <!-- 4 KPI HERO CARDS - CAROUSEL (BARU) -->
+          <div class="kpi-carousel grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
             <!-- KPI 1: Pemasukan Bulan Ini -->
             <div class="kpi-hero-card glass-card-elevated p-4 sm:p-5 rounded-2xl border-l-4 border-emerald-500">
               <div class="flex items-start justify-between mb-2">
@@ -446,7 +569,6 @@
               <h3 id="admin-stat-monthly-income" class="text-xl sm:text-2xl font-black text-emerald-600 mt-1.5">Rp 0</h3>
               <p id="admin-stat-monthly-count" class="text-[10px] text-slate-500 mt-1">dari 0 transaksi</p>
             </div>
-
             <!-- KPI 2: Tunggakan Aktif -->
             <div class="kpi-hero-card glass-card-elevated p-4 sm:p-5 rounded-2xl border-l-4 border-rose-500">
               <div class="flex items-start justify-between mb-2">
@@ -461,7 +583,6 @@
               <h3 id="admin-stat-total-unpaid" class="text-xl sm:text-2xl font-black text-rose-600 mt-1.5">Rp 0</h3>
               <p id="admin-stat-unpaid-detail" class="text-[10px] text-slate-500 mt-1">0 siswa • 0 jatuh tempo</p>
             </div>
-
             <!-- KPI 3: Verifikasi Pending -->
             <div class="kpi-hero-card glass-card-elevated p-4 sm:p-5 rounded-2xl border-l-4 border-amber-500">
               <div class="flex items-start justify-between mb-2">
@@ -476,7 +597,6 @@
               <h3 id="admin-stat-pending-count" class="text-xl sm:text-2xl font-black text-amber-600 mt-1.5">0 Transaksi</h3>
               <p id="admin-stat-pending-amount" class="text-[10px] text-slate-500 mt-1">Total: Rp 0</p>
             </div>
-
             <!-- KPI 4: Tingkat Pelunasan -->
             <div class="kpi-hero-card glass-card-elevated p-4 sm:p-5 rounded-2xl border-l-4 border-cyan-500">
               <div class="flex items-start justify-between mb-2">
@@ -495,7 +615,13 @@
               <p id="admin-stat-completion-detail" class="text-[10px] text-slate-500 mt-1.5">0 dari 0 tagihan</p>
             </div>
           </div>
-
+          <!-- ✨ CAROUSEL INDICATOR - BARU -->
+          <div class="kpi-carousel-indicator">
+            <span class="kpi-carousel-dot active" data-index="0"></span>
+            <span class="kpi-carousel-dot" data-index="1"></span>
+            <span class="kpi-carousel-dot" data-index="2"></span>
+            <span class="kpi-carousel-dot" data-index="3"></span>
+          </div>
           <!-- MAIN GRID: CHART + INSIGHT -->
           <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
             <!-- LEFT: DISTRIBUTION CHART -->
@@ -514,7 +640,6 @@
                 </div>
               </div>
               <div class="grid grid-cols-1 md:grid-cols-2 gap-5 items-center">
-                <!-- Donut Chart SVG -->
                 <div class="relative flex items-center justify-center">
                   <div class="relative w-48 h-48 sm:w-56 sm:h-56">
                     <svg viewBox="0 0 100 100" class="donut-chart w-full h-full">
@@ -530,7 +655,6 @@
                     </div>
                   </div>
                 </div>
-                <!-- Legend -->
                 <div class="space-y-2.5">
                   <div class="flex items-center justify-between p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/20">
                     <div class="flex items-center gap-2.5">
@@ -575,7 +699,6 @@
                 </div>
               </div>
             </div>
-
             <!-- RIGHT: INSIGHT & ALERT -->
             <div class="glass-card p-5 sm:p-6 rounded-2xl space-y-4">
               <div class="flex items-center justify-between">
@@ -584,8 +707,6 @@
                 </h3>
                 <span id="alert-total-badge" class="px-2 py-0.5 rounded-full text-[9px] font-black bg-rose-500 text-white">0</span>
               </div>
-
-              <!-- Alert: Jatuh Tempo -->
               <div onclick="switchTab('kelola-tagihan')" class="alert-card p-3 rounded-xl bg-rose-500/10 border border-rose-500/30">
                 <div class="flex items-start gap-2.5">
                   <div class="w-8 h-8 rounded-lg bg-rose-500/20 flex items-center justify-center text-rose-600 shrink-0">
@@ -598,8 +719,6 @@
                   <i class="fa-solid fa-chevron-right text-rose-400 text-[10px] mt-1"></i>
                 </div>
               </div>
-
-              <!-- Alert: Top Debtors -->
               <div class="p-3 rounded-xl bg-amber-500/10 border border-amber-500/30">
                 <div class="flex items-start gap-2.5 mb-2">
                   <div class="w-8 h-8 rounded-lg bg-amber-500/20 flex items-center justify-center text-amber-600 shrink-0">
@@ -612,8 +731,6 @@
                 </div>
                 <div id="top-debtors-list" class="space-y-1.5 pl-1"></div>
               </div>
-
-              <!-- Alert: Cicilan Hampir Jatuh Tempo -->
               <div onclick="switchTab('kelola-tagihan')" class="alert-card p-3 rounded-xl bg-cyan-500/10 border border-cyan-500/30">
                 <div class="flex items-start gap-2.5">
                   <div class="w-8 h-8 rounded-lg bg-cyan-500/20 flex items-center justify-center text-cyan-600 shrink-0">
@@ -628,10 +745,7 @@
               </div>
             </div>
           </div>
-
-          <!-- SECOND ROW: PROGRESS PER KELAS + AKTIVITAS TERBARU -->
           <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
-            <!-- Progress per Kelas -->
             <div class="glass-card p-5 sm:p-6 rounded-2xl">
               <div class="flex items-center justify-between mb-4">
                 <h3 class="font-bold text-base text-slate-900 flex items-center">
@@ -640,8 +754,6 @@
               </div>
               <div id="class-progress-list" class="space-y-3"></div>
             </div>
-
-            <!-- Aktivitas Terbaru -->
             <div class="lg:col-span-2 glass-card p-5 sm:p-6 rounded-2xl">
               <div class="flex items-center justify-between mb-4">
                 <div>
@@ -657,8 +769,6 @@
               <div id="recent-activity-list" class="space-y-2 max-h-80 overflow-y-auto pr-1"></div>
             </div>
           </div>
-
-          <!-- QUICK ACTIONS -->
           <div class="glass-card p-5 sm:p-6 rounded-2xl">
             <div class="flex items-center justify-between mb-4">
               <div>
@@ -1072,6 +1182,63 @@
     </main>
   </div>
   <!-- MODALS -->
+  <!-- ✨ CUSTOM DATE RANGE MODAL - BARU -->
+  <div id="custom-date-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/40 backdrop-blur-md hidden">
+    <div class="glass-modal w-full max-w-md rounded-3xl p-6 shadow-2xl relative modal-fade-in">
+      <button onclick="closeCustomDateModal()" aria-label="Tutup" class="absolute top-4 right-4 text-slate-400 hover:text-emerald-600 p-2">
+        <i class="fa-solid fa-xmark text-lg"></i>
+      </button>
+      <div class="mb-4 pb-3 border-b border-emerald-500/15">
+        <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+          <i class="fa-regular fa-calendar text-emerald-500"></i> Pilih Rentang Tanggal
+        </h3>
+        <p class="text-[11px] text-slate-500 mt-1">Tentukan periode custom untuk analisis dashboard</p>
+      </div>
+      <div class="space-y-4">
+        <div>
+          <label class="block text-[11px] font-bold text-slate-600 mb-2 uppercase tracking-wider">Preset Cepat</label>
+          <div class="grid grid-cols-2 gap-2">
+            <button onclick="applyQuickPreset('last-month')" class="p-2.5 rounded-xl bg-slate-100 hover:bg-emerald-500/15 text-xs font-bold text-slate-700 transition-all border border-transparent hover:border-emerald-500/30 text-left">
+              <i class="fa-solid fa-calendar-minus text-blue-500 mr-1"></i> Bulan Lalu
+            </button>
+            <button onclick="applyQuickPreset('last-3-months')" class="p-2.5 rounded-xl bg-slate-100 hover:bg-emerald-500/15 text-xs font-bold text-slate-700 transition-all border border-transparent hover:border-emerald-500/30 text-left">
+              <i class="fa-solid fa-calendar-days text-purple-500 mr-1"></i> 3 Bulan Lalu
+            </button>
+            <button onclick="applyQuickPreset('last-6-months')" class="p-2.5 rounded-xl bg-slate-100 hover:bg-emerald-500/15 text-xs font-bold text-slate-700 transition-all border border-transparent hover:border-emerald-500/30 text-left">
+              <i class="fa-solid fa-hourglass-half text-amber-500 mr-1"></i> 6 Bulan Lalu
+            </button>
+            <button onclick="applyQuickPreset('ytd')" class="p-2.5 rounded-xl bg-slate-100 hover:bg-emerald-500/15 text-xs font-bold text-slate-700 transition-all border border-transparent hover:border-emerald-500/30 text-left">
+              <i class="fa-solid fa-chart-line text-emerald-500 mr-1"></i> Year to Date
+            </button>
+          </div>
+        </div>
+        <div class="pt-3 border-t border-emerald-500/15">
+          <label class="block text-[11px] font-bold text-slate-600 mb-2 uppercase tracking-wider">Rentang Custom</label>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-[10px] text-slate-500 mb-1">Tanggal Mulai</label>
+              <input type="date" id="custom-date-start" class="date-range-input w-full px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-700">
+            </div>
+            <div>
+              <label class="block text-[10px] text-slate-500 mb-1">Tanggal Selesai</label>
+              <input type="date" id="custom-date-end" class="date-range-input w-full px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-700">
+            </div>
+          </div>
+          <p id="custom-date-preview" class="text-[10px] text-slate-500 mt-2 italic"></p>
+        </div>
+        <div class="p-3 rounded-xl bg-cyan-500/10 border border-cyan-500/30 flex items-start gap-2">
+          <i class="fa-solid fa-circle-info text-cyan-500 mt-0.5"></i>
+          <p class="text-[10px] text-cyan-700">Filter akan diterapkan pada <strong>tanggal pembayaran</strong> (bukan tanggal tagihan). Data akan diperbarui secara realtime.</p>
+        </div>
+        <div class="pt-2 flex gap-2">
+          <button type="button" onclick="closeCustomDateModal()" class="flex-1 py-2.5 bg-slate-200 text-slate-600 font-bold rounded-xl text-xs">Batal</button>
+          <button type="button" onclick="applyCustomDate()" class="flex-1 py-2.5 btn-primary rounded-xl text-xs flex items-center justify-center gap-1.5">
+            <i class="fa-solid fa-check"></i> Terapkan Filter
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
   <div id="add-ta-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/40 backdrop-blur-md hidden">
     <div class="glass-modal w-full max-w-md rounded-3xl p-6 shadow-2xl relative max-h-[90vh] overflow-y-auto modal-fade-in">
       <button onclick="closeAddTAModal()" aria-label="Tutup" class="absolute top-4 right-4 text-slate-400 hover:text-emerald-600 p-2"><i class="fa-solid fa-xmark text-lg"></i></button>
@@ -1158,8 +1325,8 @@
             <div>
               <label class="block font-semibold text-slate-600 mb-2">Kategori Potongan</label>
               <select id="add-student-discount-type" class="w-full p-2.5 bg-white border border-slate-300 rounded-xl">
-                <option value="none">Tanpa Potongan</option><option value="prestasi">   🏆    Siswa Berprestasi</option><option value="kurang_mampu">   🤲    Kurang Mampu</option>
-                <option value="beasiswa">   🎓    Penerima Beasiswa</option><option value="lainnya">   📋    Lainnya</option>
+                <option value="none">Tanpa Potongan</option><option value="prestasi">    🏆     Siswa Berprestasi</option><option value="kurang_mampu">    🤲     Kurang Mampu</option>
+                <option value="beasiswa">    🎓     Penerima Beasiswa</option><option value="lainnya">    📋     Lainnya</option>
               </select>
             </div>
             <div id="add-student-discount-percent-wrapper" class="hidden">
@@ -1193,8 +1360,8 @@
         <div>
           <label class="block font-semibold text-slate-600 mb-2">Kategori Potongan</label>
           <select id="edit-discount-type" onchange="toggleEditDiscountFields()" class="w-full p-2.5 bg-white border border-slate-300 rounded-xl">
-            <option value="none">Tanpa Potongan</option><option value="prestasi">   🏆    Siswa Berprestasi</option><option value="kurang_mampu">   🤲    Kurang Mampu</option>
-            <option value="beasiswa">   🎓    Penerima Beasiswa</option><option value="lainnya">   📋    Lainnya</option>
+            <option value="none">Tanpa Potongan</option><option value="prestasi">    🏆     Siswa Berprestasi</option><option value="kurang_mampu">    🤲     Kurang Mampu</option>
+            <option value="beasiswa">    🎓     Penerima Beasiswa</option><option value="lainnya">    📋     Lainnya</option>
           </select>
         </div>
         <div id="edit-discount-percent-wrapper" class="hidden"><label class="block font-semibold text-slate-600 mb-2">Persentase Potongan (%)</label><input type="number" id="edit-discount-percent" min="0" max="100" class="w-full p-2.5 bg-white border border-slate-300 rounded-xl"></div>
@@ -1481,21 +1648,12 @@
     if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
     const db = firebase.database();
     const FB_PATH = 'danadyaksapay';
+
     // ============================================
     // KONSTANTA & DEFAULT VALUES
     // ============================================
-    const STATUS = {
-      PAID: 'PAID',
-      UNPAID: 'UNPAID',
-      PENDING: 'PENDING',
-      INSTALLMENT: 'INSTALLMENT'
-    };
-    const BILL_TYPES = {
-      SPP: 'SPP Bulanan',
-      GEDUNG: 'Uang Gedung',
-      SERAGAM: 'Seragam & Buku',
-      KEGIATAN: 'Kegiatan'
-    };
+    const STATUS = { PAID: 'PAID', UNPAID: 'UNPAID', PENDING: 'PENDING', INSTALLMENT: 'INSTALLMENT' };
+    const BILL_TYPES = { SPP: 'SPP Bulanan', GEDUNG: 'Uang Gedung', SERAGAM: 'Seragam & Buku', KEGIATAN: 'Kegiatan' };
     const DEFAULT_ADMINS = [
       { nik: "3320111507950005", name: "Muhammad Hilman Fasya, S.Pd.", role: "admin", pass: "admin123", bankName: "BCA", bankAcc: "8820-9912-0012" },
       { nik: "3320111507950006", name: "Siti Aminah, S.E.", role: "admin", pass: "bendahara123", bankName: "BRI", bankAcc: "0012-01-000123-50-1" },
@@ -1519,6 +1677,7 @@
       'beasiswa': { label: 'Beasiswa', icon: 'fa-graduation-cap', color: 'emerald' },
       'lainnya': { label: 'Lainnya', icon: 'fa-tag', color: 'cyan' }
     };
+
     // ============================================
     // STATE MANAGEMENT
     // ============================================
@@ -1540,6 +1699,16 @@
     let firebaseReady = false;
     let billIdCounter = 0;
     let sidebarCollapsed = false;
+
+    // ✨ DATE RANGE FILTER STATE - BARU
+    let dashboardDateRange = 'month';
+    let dashboardCustomStart = null;
+    let dashboardCustomEnd = null;
+
+    // ✨ DATA READINESS TRACKING - FIX AUTO LOGOUT
+    let firebaseDataReady = { students: false, admins: false, academicYears: false };
+    let sessionChecked = false;
+
     // ============================================
     // FUNGSI UTILITAS - KEAMANAN & SANITASI
     // ============================================
@@ -1583,8 +1752,9 @@
         reader.readAsDataURL(file);
       });
     }
+
     // ============================================
-    // CUSTOM CONFIRM MODAL (PENGGANTI window.confirm)
+    // CUSTOM CONFIRM MODAL
     // ============================================
     function showConfirm(options = {}) {
       return new Promise((resolve) => {
@@ -1623,6 +1793,7 @@
         cancelBtn.onclick = () => { cleanup(); resolve(false); };
       });
     }
+
     // ============================================
     // GLOBAL LOADING
     // ============================================
@@ -1633,9 +1804,8 @@
         else overlay.classList.add('hidden');
       }
     }
-    function hideGlobalLoading() {
-      showGlobalLoading(false);
-    }
+    function hideGlobalLoading() { showGlobalLoading(false); }
+
     // ============================================
     // FIREBASE HELPERS
     // ============================================
@@ -1664,6 +1834,7 @@
       if (b.studentNisn === undefined) b.studentNisn = '';
       return b;
     }
+
     // ============================================
     // SIDEBAR
     // ============================================
@@ -1696,13 +1867,17 @@
         if (expandFloat) expandFloat.classList.add('hidden');
       }
     }
+
     // ============================================
-    // INISIALISASI
+    // INISIALISASI - ✨ FIX AUTO LOGOUT
     // ============================================
     window.onload = function() {
       initSidebarState();
       initRealtimeSync();
+      initMobileCarousel(); // ✨ BARU
     }
+
+    // ✨ MODIFIED: initRealtimeSync dengan data readiness tracking
     function initRealtimeSync() {
       const syncStatus = document.getElementById('firebase-sync-status');
       db.ref('.info/connected').on('value', (snap) => {
@@ -1716,16 +1891,24 @@
           firebaseReady = false;
         }
       });
+
       db.ref(`${FB_PATH}/students`).on('value', (snapshot) => {
         const val = snapshot.val();
         students = val ? (Array.isArray(val) ? val : Object.values(val)).map(migrateStudentData) : [];
+
+        // ✨ Mark data ready on first load
+        if (!firebaseDataReady.students) {
+          firebaseDataReady.students = true;
+          tryCheckSession();
+        }
+
         if (currentUser && currentUser.role === 'siswa') {
           const found = students.find(s => s.nisn === currentUser.nisn);
           if (found) {
             currentUser = { ...found, role: 'siswa' };
             localStorage.setItem(SESSION_KEY, JSON.stringify(currentUser));
             document.getElementById('user-display-name').textContent = currentUser.name;
-          } else {
+          } else if (sessionChecked) { // ✨ Hanya logout jika sudah dicek
             logout();
             return;
           }
@@ -1738,6 +1921,7 @@
         if (currentTab === 'riwayat-siswa') renderStudentHistory();
         populateAllClassFilters();
       });
+
       db.ref(`${FB_PATH}/bills`).on('value', (snapshot) => {
         const val = snapshot.val();
         bills = val ? (Array.isArray(val) ? val : Object.values(val)).map(migrateBillData) : [];
@@ -1748,17 +1932,33 @@
         if (currentTab === 'verifikasi-pembayaran') renderPendingVerifications();
         if (currentTab === 'laporan-rekap') renderRecapTable();
       });
+
       db.ref(`${FB_PATH}/academicYears`).on('value', (snapshot) => {
         const val = snapshot.val();
         academicYears = val ? (Array.isArray(val) ? val : Object.values(val)) : DEFAULT_ACADEMIC_YEARS;
+
+        // ✨ Mark data ready on first load
+        if (!firebaseDataReady.academicYears) {
+          firebaseDataReady.academicYears = true;
+          tryCheckSession();
+        }
+
         renderAcademicYearSelectors();
         if (currentTab === 'kelola-ta') renderTAList();
         hideGlobalLoading();
       });
+
       db.ref(`${FB_PATH}/admins`).on('value', (snapshot) => {
         const val = snapshot.val();
         admins = val ? (Array.isArray(val) ? val : Object.values(val)) : DEFAULT_ADMINS;
         if (admins.length === 0) admins = [...DEFAULT_ADMINS];
+
+        // ✨ Mark data ready on first load
+        if (!firebaseDataReady.admins) {
+          firebaseDataReady.admins = true;
+          tryCheckSession();
+        }
+
         if (currentUser && currentUser.role === 'admin') {
           const currentAdmin = admins.find(a => a.nik === currentUser.nik);
           if (currentAdmin) {
@@ -1767,7 +1967,7 @@
             document.getElementById('user-display-name').textContent = currentUser.name;
             const dashAdminName = document.getElementById('dash-admin-name');
             if (dashAdminName) dashAdminName.textContent = currentUser.name;
-          } else {
+          } else if (sessionChecked) { // ✨ Hanya logout jika sudah dicek
             logout();
             return;
           }
@@ -1778,8 +1978,29 @@
         }
         if (currentTab === 'kelola-admin') renderAdminAccounts();
       });
-      setTimeout(() => checkSession(), 300);
+
+      // ✨ Fallback timeout - jika Firebase lambat, tetap coba check session setelah 5 detik
+      setTimeout(() => {
+        if (!sessionChecked) {
+          console.warn("Firebase data load timeout, forcing session check...");
+          tryCheckSession(true);
+        }
+      }, 5000);
     }
+
+    // ✨ BARU: Safe session check - menunggu data Firebase siap
+    function tryCheckSession(force = false) {
+      if (sessionChecked) return;
+      const allDataReady = firebaseDataReady.students && firebaseDataReady.admins && firebaseDataReady.academicYears;
+      if (!allDataReady && !force) {
+        console.log("Waiting for Firebase data...", firebaseDataReady);
+        return;
+      }
+      sessionChecked = true;
+      console.log("All data ready, checking session...", firebaseDataReady);
+      checkSession();
+    }
+
     // ============================================
     // AVATAR & PROFIL
     // ============================================
@@ -1792,10 +2013,7 @@
       const file = event.target.files[0];
       if (!file) return;
       if (!file.type.startsWith('image/')) { showToast("File harus berupa gambar (JPG, PNG, GIF)", "error"); return; }
-      if (file.size > MAX_AVATAR_SIZE) {
-        showToast(`Ukuran file terlalu besar! Maksimal 2MB`, "error");
-        return;
-      }
+      if (file.size > MAX_AVATAR_SIZE) { showToast(`Ukuran file terlalu besar! Maksimal 2MB`, "error"); return; }
       try {
         showToast("Mengompresi gambar...", "info");
         const compressed = await compressImage(file, 400, 0.75);
@@ -1834,6 +2052,7 @@
       const preview = document.getElementById('profile-avatar-preview');
       if (preview) preview.src = avatarUrl;
     }
+
     // ============================================
     // DISCOUNT LOGIC
     // ============================================
@@ -1996,6 +2215,7 @@
       showToast("Profil berhasil diperbarui!", "success");
       switchTab(currentUser.role === 'siswa' ? 'tagihan-siswa' : 'dashboard-admin');
     }
+
     // ============================================
     // ACADEMIC YEARS
     // ============================================
@@ -2007,7 +2227,7 @@
       const globalSelector = document.getElementById('global-academic-year-selector');
       if (globalSelector) {
         const currentVal = globalSelector.value || currentAcademicYear;
-        globalSelector.innerHTML = `<option value="ALL">   📊    Semua Tahun Ajaran</option>` + allYears.map(y => `<option value="${sanitizeHTML(y.name)}" ${y.name === currentVal ? 'selected' : ''}>TA ${sanitizeHTML(y.name)}${y.isActive ? ' (Aktif)' : ''}</option>`).join('');
+        globalSelector.innerHTML = `<option value="ALL">    📊     Semua Tahun Ajaran</option>` + allYears.map(y => `<option value="${sanitizeHTML(y.name)}" ${y.name === currentVal ? 'selected' : ''}>TA ${sanitizeHTML(y.name)}${y.isActive ? ' (Aktif)' : ''}</option>`).join('');
       }
       const studentSelector = document.getElementById('student-academic-year-selector');
       if (studentSelector) {
@@ -2200,6 +2420,7 @@
       populateSelect('student-acc-filter-class');
       populateSelect('admin-filter-class');
     }
+
     // ============================================
     // PROMOSI SISWA
     // ============================================
@@ -2255,6 +2476,7 @@
       closePromoteStudentsModal();
       showToast(`${selectedNisn.length} siswa berhasil dipromosikan ke TA ${toTa}!`, "success");
     }
+
     // ============================================
     // KELOLA SISWA
     // ============================================
@@ -2409,6 +2631,7 @@
       applyDiscountToUnpaidBills(nisn);
       showToast(`Potongan ${student.name} dihapus`, "warning");
     }
+
     // ============================================
     // AUTH
     // ============================================
@@ -2467,8 +2690,13 @@
         } catch (e) { localStorage.removeItem(SESSION_KEY); setupLoggedOutState(); }
       } else setupLoggedOutState();
     }
+    // ✨ MODIFIED: logout dengan reset flags
     function logout() {
       closeMobileMenu();
+      // ✨ Reset flags saat logout agar siap untuk login berikutnya
+      sessionChecked = false;
+      firebaseDataReady = { students: false, admins: false, academicYears: false };
+
       currentUser = null;
       localStorage.removeItem(SESSION_KEY);
       currentFilterTab = 'ALL';
@@ -2534,7 +2762,8 @@
       if (expandFloat) expandFloat.classList.add('hidden');
       document.getElementById('auth-section').classList.remove('hidden');
       document.getElementById('app-content').classList.add('hidden');
-      ['add-student-modal', 'edit-password-modal', 'checkout-modal', 'create-bill-modal', 'receipt-modal', 'proof-preview-modal', 'add-ta-modal', 'edit-ta-modal', 'edit-discount-modal', 'promote-students-modal', 'installment-detail-modal', 'add-admin-modal'].forEach(id => {
+      // ✨ Tambahkan custom-date-modal ke daftar modal yang di-hide
+      ['add-student-modal', 'edit-password-modal', 'checkout-modal', 'create-bill-modal', 'receipt-modal', 'proof-preview-modal', 'add-ta-modal', 'edit-ta-modal', 'edit-discount-modal', 'promote-students-modal', 'installment-detail-modal', 'add-admin-modal', 'custom-date-modal'].forEach(id => {
         const modal = document.getElementById(id);
         if (modal) modal.classList.add('hidden');
       });
@@ -2596,6 +2825,7 @@
         else btn.classList.remove('mobile-menu-btn-active');
       });
     }
+
     // ============================================
     // TAGIHAN SISWA
     // ============================================
@@ -2756,6 +2986,7 @@
         </tr>
       `).join('');
     }
+
     // ============================================
     // CHECKOUT & PEMBAYARAN
     // ============================================
@@ -2993,6 +3224,7 @@
       document.getElementById('receipt-modal').classList.remove('hidden');
     }
     function closeReceiptModal() { document.getElementById('receipt-modal').classList.add('hidden'); }
+
     // ============================================
     // KELOLA AKUN SISWA (ADMIN)
     // ============================================
@@ -3100,11 +3332,206 @@
       closeEditPasswordModal();
       showToast(`Password ${student.name} diubah!`, "success");
     }
+
     // ============================================
-    // DASHBOARD ADMIN - REDESIGN
+    // ✨ DATE RANGE FILTER LOGIC - BARU
+    // ============================================
+    function getDateRange(period) {
+      const now = new Date();
+      now.setHours(23, 59, 59, 999);
+      let start = new Date(now);
+
+      switch(period) {
+        case 'today':
+          start.setHours(0, 0, 0, 0);
+          break;
+        case 'week':
+          start.setDate(now.getDate() - 7);
+          start.setHours(0, 0, 0, 0);
+          break;
+        case 'month':
+          start.setDate(now.getDate() - 30);
+          start.setHours(0, 0, 0, 0);
+          break;
+        case 'quarter':
+          start.setMonth(now.getMonth() - 3);
+          start.setHours(0, 0, 0, 0);
+          break;
+        case 'year':
+          start = new Date(now.getFullYear(), 0, 1, 0, 0, 0, 0);
+          break;
+        case 'all':
+          start = new Date(2000, 0, 1);
+          break;
+        case 'custom':
+          if (dashboardCustomStart && dashboardCustomEnd) {
+            start = new Date(dashboardCustomStart);
+            start.setHours(0, 0, 0, 0);
+            const end = new Date(dashboardCustomEnd);
+            end.setHours(23, 59, 59, 999);
+            return { start, end };
+          }
+          start.setDate(now.getDate() - 30);
+          start.setHours(0, 0, 0, 0);
+          break;
+        default:
+          start.setDate(now.getDate() - 30);
+          start.setHours(0, 0, 0, 0);
+      }
+      return { start, end: now };
+    }
+
+    function isDateInRange(dateStr, range) {
+      if (!dateStr) return false;
+      const d = new Date(dateStr);
+      if (isNaN(d.getTime())) return false;
+      return d >= range.start && d <= range.end;
+    }
+
+    function setDashboardPeriod(period) {
+      dashboardDateRange = period;
+
+      document.querySelectorAll('.period-btn').forEach(btn => btn.classList.remove('period-btn-active'));
+      const activeBtn = document.querySelector(`.period-btn[data-period="${period}"]`);
+      if (activeBtn) activeBtn.classList.add('period-btn-active');
+
+      const labelMap = {
+        today: { icon: 'fa-sun', text: 'Hari Ini' },
+        week: { icon: 'fa-calendar-week', text: '7 Hari Terakhir' },
+        month: { icon: 'fa-calendar', text: '30 Hari Terakhir' },
+        quarter: { icon: 'fa-calendar-days', text: '3 Bulan Terakhir' },
+        year: { icon: 'fa-calendar-check', text: 'Tahun Ini' },
+        all: { icon: 'fa-infinity', text: 'Semua Data' },
+        custom: { icon: 'fa-calendar-day', text: 'Custom Range' }
+      };
+      const label = labelMap[period] || labelMap.month;
+      const labelEl = document.getElementById('active-range-label');
+      if (labelEl) labelEl.innerHTML = `<i class="fa-solid ${label.icon} mr-0.5"></i> ${label.text}`;
+
+      const range = getDateRange(period);
+      const infoEl = document.getElementById('date-range-info');
+      if (infoEl) {
+        if (period === 'all') infoEl.innerHTML = `<i class="fa-solid fa-circle-info mr-0.5"></i> Menampilkan seluruh data tanpa filter tanggal`;
+        else infoEl.innerHTML = `<i class="fa-solid fa-circle-info mr-0.5"></i> Periode: ${formatDate(range.start.toISOString())} — ${formatDate(range.end.toISOString())}`;
+      }
+
+      renderAdminDashboard();
+      showToast(`Filter diperbarui: ${label.text}`, 'success');
+    }
+
+    function openCustomDateModal() {
+      const today = new Date().toISOString().slice(0, 10);
+      const thirtyDaysAgo = new Date();
+      thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30);
+
+      const startInput = document.getElementById('custom-date-start');
+      const endInput = document.getElementById('custom-date-end');
+
+      if (dashboardCustomStart && dashboardCustomEnd) {
+        startInput.value = dashboardCustomStart;
+        endInput.value = dashboardCustomEnd;
+      } else {
+        startInput.value = thirtyDaysAgo.toISOString().slice(0, 10);
+        endInput.value = today;
+      }
+
+      updateCustomDatePreview();
+      document.getElementById('custom-date-modal').classList.remove('hidden');
+      startInput.onchange = updateCustomDatePreview;
+      endInput.onchange = updateCustomDatePreview;
+    }
+
+    function closeCustomDateModal() { document.getElementById('custom-date-modal').classList.add('hidden'); }
+
+    function updateCustomDatePreview() {
+      const start = document.getElementById('custom-date-start').value;
+      const end = document.getElementById('custom-date-end').value;
+      const preview = document.getElementById('custom-date-preview');
+
+      if (start && end) {
+        const startDate = new Date(start);
+        const endDate = new Date(end);
+        const diffDays = Math.ceil((endDate - startDate) / (1000 * 60 * 60 * 24));
+
+        if (endDate < startDate) {
+          preview.innerHTML = `<i class="fa-solid fa-triangle-exclamation text-rose-500 mr-1"></i> <span class="text-rose-600">Tanggal selesai harus setelah tanggal mulai</span>`;
+        } else {
+          preview.innerHTML = `<i class="fa-solid fa-calendar-day text-emerald-500 mr-1"></i> Rentang: <strong class="text-emerald-600">${diffDays} hari</strong> (${formatDate(start)} — ${formatDate(end)})`;
+        }
+      } else {
+        preview.textContent = '';
+      }
+    }
+
+    function applyQuickPreset(preset) {
+      const now = new Date();
+      let start, end;
+
+      switch(preset) {
+        case 'last-month':
+          start = new Date(now.getFullYear(), now.getMonth() - 1, 1);
+          end = new Date(now.getFullYear(), now.getMonth(), 0);
+          break;
+        case 'last-3-months':
+          start = new Date(now.getFullYear(), now.getMonth() - 3, 1);
+          end = new Date(now.getFullYear(), now.getMonth(), 0);
+          break;
+        case 'last-6-months':
+          start = new Date(now.getFullYear(), now.getMonth() - 6, 1);
+          end = new Date(now.getFullYear(), now.getMonth(), 0);
+          break;
+        case 'ytd':
+          start = new Date(now.getFullYear(), 0, 1);
+          end = now;
+          break;
+      }
+
+      document.getElementById('custom-date-start').value = start.toISOString().slice(0, 10);
+      document.getElementById('custom-date-end').value = end.toISOString().slice(0, 10);
+      updateCustomDatePreview();
+    }
+
+    function applyCustomDate() {
+      const start = document.getElementById('custom-date-start').value;
+      const end = document.getElementById('custom-date-end').value;
+
+      if (!start || !end) { showToast("Pilih tanggal mulai dan selesai!", "error"); return; }
+      if (new Date(end) < new Date(start)) { showToast("Tanggal selesai harus setelah tanggal mulai!", "error"); return; }
+
+      dashboardCustomStart = start;
+      dashboardCustomEnd = end;
+      closeCustomDateModal();
+      setDashboardPeriod('custom');
+    }
+
+    // ============================================
+    // ✨ MOBILE CAROUSEL INDICATOR - BARU
+    // ============================================
+    function initMobileCarousel() {
+      const carousel = document.querySelector('.kpi-carousel');
+      if (!carousel) return;
+      const dots = document.querySelectorAll('.kpi-carousel-dot');
+
+      carousel.addEventListener('scroll', () => {
+        const scrollLeft = carousel.scrollLeft;
+        const cardWidth = carousel.querySelector('.kpi-hero-card')?.offsetWidth || 0;
+        const gap = 12;
+        const activeIndex = Math.round(scrollLeft / (cardWidth + gap));
+        dots.forEach((dot, i) => dot.classList.toggle('active', i === activeIndex));
+      });
+
+      dots.forEach((dot, i) => {
+        dot.addEventListener('click', () => {
+          const cards = carousel.querySelectorAll('.kpi-hero-card');
+          if (cards[i]) cards[i].scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'start' });
+        });
+      });
+    }
+
+    // ============================================
+    // ✨ DASHBOARD ADMIN - REDESIGN + DATE FILTER
     // ============================================
     function renderAdminDashboard() {
-      // Update tanggal di header
       const dateEl = document.getElementById('dash-admin-date');
       if (dateEl) {
         const now = new Date();
@@ -3112,7 +3539,23 @@
       }
 
       // Filter bills by academic year
-      const taFilteredBills = currentAcademicYear === 'ALL' ? bills : bills.filter(b => b.academicYear === currentAcademicYear);
+      let taFilteredBills = currentAcademicYear === 'ALL' ? bills : bills.filter(b => b.academicYear === currentAcademicYear);
+
+      // ✨ FILTER BY DATE RANGE - BARU
+      const dateRange = getDateRange(dashboardDateRange);
+      if (dashboardDateRange !== 'all') {
+        taFilteredBills = taFilteredBills.filter(b => {
+          if (b.installmentPlan && b.installments) {
+            return b.installments.some(inst =>
+              (inst.status === STATUS.PAID || inst.status === STATUS.PENDING) &&
+              isDateInRange(inst.paidDate, dateRange)
+            );
+          }
+          return (b.status === STATUS.PAID || b.status === STATUS.PENDING) &&
+                 isDateInRange(b.paidDate, dateRange);
+        });
+      }
+
       const taStudents = currentAcademicYear === 'ALL' ? students : students.filter(s => s.academicYear === currentAcademicYear);
 
       // === KPI 1: Pemasukan Bulan Ini ===
@@ -3121,7 +3564,6 @@
       const currentYear = now.getFullYear();
       let monthlyIncome = 0, monthlyCount = 0;
       let lastMonthIncome = 0;
-
       taFilteredBills.forEach(b => {
         if (b.installmentPlan && b.installments) {
           b.installments.forEach(inst => {
@@ -3143,11 +3585,8 @@
           }
         }
       });
-
       document.getElementById('admin-stat-monthly-income').textContent = formatRupiah(monthlyIncome);
       document.getElementById('admin-stat-monthly-count').textContent = `dari ${monthlyCount} transaksi`;
-
-      // Trend badge
       const trendBadge = document.getElementById('kpi-income-trend');
       const trendText = document.getElementById('kpi-income-trend-text');
       if (lastMonthIncome > 0) {
@@ -3173,7 +3612,6 @@
       today.setHours(0, 0, 0, 0);
       const sevenDaysLater = new Date(today);
       sevenDaysLater.setDate(today.getDate() + 7);
-
       taFilteredBills.forEach(b => {
         if (b.installmentPlan && b.installments) {
           b.installments.forEach(inst => {
@@ -3191,10 +3629,8 @@
           if (due <= sevenDaysLater) { overdueCount++; overdueAmount += b.amount; }
         }
       });
-
       document.getElementById('admin-stat-total-unpaid').textContent = formatRupiah(totalUnpaid);
       document.getElementById('admin-stat-unpaid-detail').textContent = `${unpaidStudentSet.size} siswa • ${overdueCount} jatuh tempo`;
-
       const unpaidBadge = document.getElementById('kpi-unpaid-badge');
       const unpaidBadgeText = document.getElementById('kpi-unpaid-badge-text');
       if (totalUnpaid === 0) {
@@ -3216,11 +3652,8 @@
           pendingCount++; pendingAmount += b.amount;
         }
       });
-
       document.getElementById('admin-stat-pending-count').textContent = `${pendingCount} Transaksi`;
       document.getElementById('admin-stat-pending-amount').textContent = `Total: ${formatRupiah(pendingAmount)}`;
-
-      // Quick action badge
       const quickVerifBadge = document.getElementById('quick-verif-badge');
       if (quickVerifBadge) {
         if (pendingCount > 0) {
@@ -3238,11 +3671,9 @@
         if (getBillEffectiveStatus(b) === STATUS.PAID) paidBillsCount++;
       });
       const completionRate = totalBillsCount > 0 ? Math.round((paidBillsCount / totalBillsCount) * 100) : 0;
-
       document.getElementById('admin-stat-completion-rate').textContent = `${completionRate}%`;
       document.getElementById('admin-stat-completion-bar').style.width = `${completionRate}%`;
       document.getElementById('admin-stat-completion-detail').textContent = `${paidBillsCount} dari ${totalBillsCount} tagihan`;
-
       const pelunasanTa = document.getElementById('kpi-pelunasan-ta');
       if (pelunasanTa) pelunasanTa.textContent = currentAcademicYear === 'ALL' ? 'Semua TA' : `TA ${currentAcademicYear}`;
 
@@ -3256,41 +3687,31 @@
         else if (eff === STATUS.UNPAID) statusUnpaid++;
       });
       const totalStatus = statusPaid + statusInstallment + statusPending + statusUnpaid;
-      const circumference = 2 * Math.PI * 40; // ~251
-
+      const circumference = 2 * Math.PI * 40;
       document.getElementById('chart-total-bills').textContent = totalStatus;
       document.getElementById('donut-center-percent').textContent = `${totalStatus > 0 ? Math.round((statusPaid / totalStatus) * 100) : 0}%`;
-
       if (totalStatus > 0) {
         const paidLen = (statusPaid / totalStatus) * circumference;
         const instLen = (statusInstallment / totalStatus) * circumference;
         const pendLen = (statusPending / totalStatus) * circumference;
         const unpdLen = (statusUnpaid / totalStatus) * circumference;
-
         const paidEl = document.getElementById('donut-paid');
         const instEl = document.getElementById('donut-installment');
         const pendEl = document.getElementById('donut-pending');
         const unpdEl = document.getElementById('donut-unpaid');
-
         paidEl.setAttribute('stroke-dasharray', `${paidLen} ${circumference}`);
         paidEl.setAttribute('stroke-dashoffset', '0');
-
         instEl.setAttribute('stroke-dasharray', `${instLen} ${circumference}`);
         instEl.setAttribute('stroke-dashoffset', `-${paidLen}`);
-
         pendEl.setAttribute('stroke-dasharray', `${pendLen} ${circumference}`);
         pendEl.setAttribute('stroke-dashoffset', `-${paidLen + instLen}`);
-
         unpdEl.setAttribute('stroke-dasharray', `${unpdLen} ${circumference}`);
         unpdEl.setAttribute('stroke-dashoffset', `-${paidLen + instLen + pendLen}`);
       }
-
-      // Legend
       const paidPct = totalStatus > 0 ? Math.round((statusPaid / totalStatus) * 100) : 0;
       const instPct = totalStatus > 0 ? Math.round((statusInstallment / totalStatus) * 100) : 0;
       const pendPct = totalStatus > 0 ? Math.round((statusPending / totalStatus) * 100) : 0;
       const unpdPct = totalStatus > 0 ? Math.round((statusUnpaid / totalStatus) * 100) : 0;
-
       document.getElementById('legend-paid-count').textContent = statusPaid;
       document.getElementById('legend-paid-percent').textContent = `${paidPct}%`;
       document.getElementById('legend-installment-count').textContent = statusInstallment;
@@ -3318,10 +3739,10 @@
       const topDebtors = Object.values(debtorsMap).filter(d => d.total > 0).sort((a, b) => b.total - a.total).slice(0, 3);
       const debtorsList = document.getElementById('top-debtors-list');
       if (topDebtors.length === 0) {
-        debtorsList.innerHTML = `<p class="text-[10px] text-amber-700 italic text-center py-2">🎉 Tidak ada tunggakan!</p>`;
+        debtorsList.innerHTML = `<p class="text-[10px] text-amber-700 italic text-center py-2"> 🎉  Tidak ada tunggakan!</p>`;
       } else {
         debtorsList.innerHTML = topDebtors.map((d, i) => {
-          const medals = ['🥇', '🥈', '🥉'];
+          const medals = [' 🥇 ', ' 🥈 ', ' 🥉 '];
           return `
             <div class="debtors-row flex justify-between items-center p-1.5 rounded-lg">
               <div class="flex items-center gap-1.5 min-w-0 flex-1">
@@ -3349,8 +3770,6 @@
         }
       });
       document.getElementById('alert-installment-text').textContent = `${upcomingInstallments} cicilan dalam 7 hari ke depan`;
-
-      // Total alert badge
       const alertTotal = (overdueCount > 0 ? 1 : 0) + (topDebtors.length > 0 ? 1 : 0) + (upcomingInstallments > 0 ? 1 : 0);
       document.getElementById('alert-total-badge').textContent = alertTotal;
 
@@ -3368,7 +3787,6 @@
         const pctB = b[1].total > 0 ? b[1].paid / b[1].total : 0;
         return pctB - pctA;
       });
-
       if (classEntries.length === 0) {
         classProgressList.innerHTML = `<p class="text-xs text-slate-500 italic text-center py-6">Belum ada data kelas</p>`;
       } else {
@@ -3445,11 +3863,9 @@
           });
         }
       });
-
       recentActivities.sort((a, b) => new Date(b.date) - new Date(a.date));
       const topActivities = recentActivities.slice(0, 6);
       const activityList = document.getElementById('recent-activity-list');
-
       if (topActivities.length === 0) {
         activityList.innerHTML = `
           <div class="text-center py-8">
@@ -3492,7 +3908,6 @@
       }
     }
 
-    // Helper: Time ago
     function getTimeAgo(dateStr) {
       if (!dateStr) return '-';
       const date = new Date(dateStr);
@@ -3508,6 +3923,7 @@
       if (diffDays < 7) return `${diffDays} hari lalu`;
       return formatDate(dateStr);
     }
+
     function renderAdminAccounts() {
       const tbody = document.getElementById('admin-accounts-table-body');
       if (!tbody) return;
@@ -3568,6 +3984,7 @@
       saveToFirebase('admins', admins);
       showToast("Akun bendahara dihapus.", "warning");
     }
+
     // ============================================
     // KELOLA TAGIHAN
     // ============================================
@@ -3819,8 +4236,9 @@
       saveToFirebase('bills', bills);
       showToast("Tagihan dihapus.", "warning");
     }
+
     // ============================================
-    // VERIFIKASI PEMBAYARAN (DENGAN TRANSACTION)
+    // VERIFIKASI PEMBAYARAN
     // ============================================
     function renderPendingVerifications() {
       const container = document.getElementById('pending-verif-container');
@@ -3917,7 +4335,6 @@
           </div>`;
       }).join('');
     }
-    // Menggunakan Firebase Transaction untuk mencegah race condition
     function verifyPayment(billId, isApproved) {
       const billRef = db.ref(`${FB_PATH}/bills`);
       billRef.transaction(currentBills => {
@@ -3940,7 +4357,6 @@
             });
             rejectedCount++;
           }
-          // Update status induk
           const allPaid = b.installments.every(i => i.status === STATUS.PAID);
           const anyPending = b.installments.some(i => i.status === STATUS.PENDING);
           const anyPaid = b.installments.some(i => i.status === STATUS.PAID);
@@ -3978,6 +4394,7 @@
       document.getElementById('proof-preview-modal').classList.remove('hidden');
     }
     function closeProofPreview() { document.getElementById('proof-preview-modal').classList.add('hidden'); }
+
     // ============================================
     // LAPORAN
     // ============================================
@@ -4024,6 +4441,7 @@
       document.body.appendChild(link); link.click(); document.body.removeChild(link);
       showToast("CSV berhasil diunduh!", "success");
     }
+
     // ============================================
     // UTILITAS
     // ============================================
