@@ -177,6 +177,10 @@
     .free-amount-warning { animation: fadeInScale 0.3s ease; }
     .payment-mode-toggle { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
     .payment-mode-toggle.active { background: linear-gradient(135deg, #f59e0b, #d97706); color: white; border-color: transparent; }
+    @media (max-width: 767px) {
+  #sidebar-expand-float { display: none !important; }
+  #app-sidebar { display: none !important; }
+}
   </style>
 </head>
 <body class="antialiased selection:bg-emerald-500 selection:text-white">
@@ -269,7 +273,7 @@
       </div>
     </div>
   </aside>
-  <button id="sidebar-expand-float" onclick="toggleSidebarCollapse()" title="Tampilkan Menu" class="hidden fixed top-3 left-3 z-30 p-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white shadow-lg shadow-emerald-500/20 transition-all focus:outline-none">
+  <button id="sidebar-expand-float" onclick="toggleSidebarCollapse()" title="Tampilkan Menu" class="hidden max-md:hidden fixed top-3 left-3 z-30 p-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white shadow-lg shadow-emerald-500/20 transition-all focus:outline-none">
     <i class="fa-solid fa-bars text-xs"></i>
   </button>
   <div id="mobile-sidebar-backdrop" onclick="toggleMobileMenu()" class="fixed inset-0 z-40 bg-slate-950/40 backdrop-blur-sm hidden transition-opacity"></div>
@@ -2032,29 +2036,47 @@
       applySidebarState();
       showToast(sidebarCollapsed ? "Menu disembunyikan" : "Menu ditampilkan", "info");
     }
-    function applySidebarState() {
-      const sidebar = document.getElementById('app-sidebar');
-      const mainWrapper = document.getElementById('main-wrapper');
-      const expandFloat = document.getElementById('sidebar-expand-float');
-      if (!sidebar || !mainWrapper) return;
-      mainWrapper.classList.remove('md:pl-64', 'md:pl-20');
-      if (sidebarCollapsed) {
-        sidebar.classList.add('collapsed');
-        sidebar.classList.remove('sidebar-collapsed');
-        mainWrapper.style.paddingLeft = '68px';
-        if (expandFloat) expandFloat.classList.remove('hidden');
-      } else {
-        sidebar.classList.remove('collapsed');
-        sidebar.classList.remove('sidebar-collapsed');
-        mainWrapper.style.paddingLeft = '16rem';
-        if (expandFloat) expandFloat.classList.add('hidden');
-      }
+      function applySidebarState() {
+    const sidebar = document.getElementById('app-sidebar');
+    const mainWrapper = document.getElementById('main-wrapper');
+    const expandFloat = document.getElementById('sidebar-expand-float');
+    if (!sidebar || !mainWrapper) return;
+
+    const isMobile = window.innerWidth < 768;
+    mainWrapper.classList.remove('md:pl-64', 'md:pl-20');
+
+    if (isMobile) {
+      sidebar.classList.remove('collapsed');
+      mainWrapper.style.paddingLeft = '0px';
+      if (expandFloat) expandFloat.classList.add('hidden');
+      return;
     }
-    window.onload = function() {
-      initSidebarState();
-      initRealtimeSync();
-      initMobileCarousel();
+
+    if (sidebarCollapsed) {
+      sidebar.classList.add('collapsed');
+      sidebar.classList.remove('sidebar-collapsed');
+      mainWrapper.style.paddingLeft = '68px';
+      if (expandFloat) expandFloat.classList.remove('hidden');
+    } else {
+      sidebar.classList.remove('collapsed');
+      sidebar.classList.remove('sidebar-collapsed');
+      mainWrapper.style.paddingLeft = '16rem';
+      if (expandFloat) expandFloat.classList.add('hidden');
     }
+  }
+      window.onload = function() {
+    initSidebarState();
+    initRealtimeSync();
+    initMobileCarousel();
+
+    let resizeTimer;
+    window.addEventListener('resize', () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => {
+        applySidebarState();
+      }, 150);
+    });
+  }
     function initRealtimeSync() {
       const syncStatus = document.getElementById('firebase-sync-status');
       db.ref('.info/connected').on('value', (snap) => {
