@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>DanadyaksaPay - Payment & Finance Portal</title>
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
@@ -191,14 +191,11 @@
     /* ===== NEW LOGIN PAGE STYLES ===== */
     .login-page-wrapper {
   min-height: 100vh;
-  min-height: 100dvh;
-  height: 100vh;
-  height: 100dvh;
+  width: 100%;
   display: flex;
   position: relative;
   overflow-x: hidden;
   overflow-y: auto;
-  box-sizing: border-box;
 }
 
 /* Kompensasi padding <main> agar login benar-benar full screen */
@@ -217,7 +214,7 @@
     .login-bg-image {
       position: absolute;
       inset: 0;
-      background: url('https://images.unsplash.com/photo-1562774053-701939374585?w=1920&q=80') center/cover no-repeat;
+      background: url('Gedung.png') center/cover no-repeat;
       z-index: 0;
     }
     .login-bg-overlay {
@@ -227,37 +224,28 @@
       z-index: 1;
     }
     .login-left-panel {
-  position: relative;
-  z-index: 2;
-  flex: 1;
-  padding: 2rem 3rem;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  color: white;
-  min-height: 100vh;
-  min-height: 100dvh;
-  height: 100vh;
-  height: 100dvh;
-  box-sizing: border-box;
-}
-
-.login-right-panel {
-  position: relative;
-  z-index: 2;
-  width: 480px;
-  min-height: 100vh;
-  min-height: 100dvh;
-  height: 100vh;
-  height: 100dvh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 2rem;
-  background: rgba(255, 255, 255, 0.97);
-  box-shadow: -8px 0 40px rgba(0,0,0,0.15);
-  box-sizing: border-box;
-}
+      position: relative;
+      z-index: 2;
+      flex: 1;
+      padding: 2rem 3rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      color: white;
+      min-height: 100vh;
+    }
+    .login-right-panel {
+      position: relative;
+      z-index: 2;
+      width: 480px;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      background: rgba(255, 255, 255, 0.97);
+      box-shadow: -8px 0 40px rgba(0,0,0,0.15);
+    }
     .login-brand-logos {
       display: flex;
       align-items: center;
@@ -270,7 +258,7 @@
       gap: 0.5rem;
       background: rgba(255,255,255,0.15);
       backdrop-filter: blur(10px);
-      padding: 0.5rem 1rem;
+      padding: 0.5rem 0.5rem;
       border-radius: 0.75rem;
       border: 1px solid rgba(255,255,255,0.2);
     }
@@ -288,7 +276,7 @@
       font-size: 2.5rem;
       font-weight: 900;
       line-height: 1.15;
-      letter-spacing: -0.02em;
+      letter-spacing: -0.02rem;
       margin-bottom: 1rem;
       max-width: 520px;
     }
@@ -320,8 +308,8 @@
       transform: translateY(-2px);
     }
     .login-feature-badge .feat-icon {
-      width: 44px;
-      height: 44px;
+      width: 30px;
+      height: 30px;
       border-radius: 50%;
       background: rgba(212, 175, 55, 0.2);
       border: 2px solid #d4af37;
@@ -329,7 +317,7 @@
       align-items: center;
       justify-content: center;
       color: #d4af37;
-      font-size: 1.1rem;
+      font-size: 1rem;
     }
     .login-feature-badge .feat-text {
       font-size: 0.85rem;
@@ -338,7 +326,6 @@
     }
     .login-left-footer {
       font-size: 0.8rem;
-      opacity: 0.7;
       margin-top: 2rem;
     }
     .login-card-container {
@@ -469,60 +456,7 @@
 body:has(#auth-section:not(.hidden)) {
   overflow-x: hidden;
 }
-    /* ===== FIX ZOOM IN/OUT RESPONSIVE ===== */
-    html, body {
-      height: 100%;
-      margin: 0;
-      padding: 0;
-      overflow-x: hidden;
-    }
-    
-    .login-page-wrapper {
-      min-height: 100vh;
-      min-height: 100dvh; /* Dynamic viewport untuk mobile */
-      height: 100vh;
-      height: 100dvh;
-      display: flex;
-      position: relative;
-      overflow-x: hidden;
-      overflow-y: auto;
-      box-sizing: border-box;
-    }
-    
-    .login-left-panel {
-      min-height: 100vh;
-      min-height: 100dvh;
-      height: 100vh;
-      height: 100dvh;
-    }
-    
-    .login-right-panel {
-      min-height: 100vh;
-      min-height: 100dvh;
-      height: 100vh;
-      height: 100dvh;
-    }
-    
-    @media (max-width: 1024px) {
-      .login-page-wrapper {
-        height: auto;
-        min-height: 100vh;
-        min-height: 100dvh;
-      }
-      .login-right-panel {
-        height: auto;
-        min-height: 100vh;
-        min-height: 100dvh;
-        padding: 2rem 1rem;
-      }
-    }
-    
-    @media (max-width: 480px) {
-      .login-right-panel {
-        padding: 1rem;
-      }
-    }
-</style>
+  </style>
 </head>
 <body class="antialiased selection:bg-emerald-500 selection:text-white">
   <div id="global-loading-overlay" class="fixed inset-0 z-[100] bg-white/90 backdrop-blur-sm flex items-center justify-center">
@@ -676,38 +610,11 @@ body:has(#auth-section:not(.hidden)) {
           <!-- Left Panel: Branding & Info -->
           <div class="login-left-panel">
             <div>
-              <!-- Brand Logos -->
-              <div class="login-brand-logos">
-                <div class="login-brand-logo-item">
-                  <div class="logo-icon" style="background: linear-gradient(135deg, #059669, #10b981); color: white;">
-                    <i class="fa-solid fa-mosque"></i>
-                  </div>
-                  <div>
-                    <p class="text-[10px] font-bold leading-tight">Kemenag</p>
-                    <p class="text-[8px] opacity-80 leading-tight">Semanak</p>
-                  </div>
-                </div>
-                <div class="login-brand-logo-item">
-                  <div class="logo-icon" style="background: linear-gradient(135deg, #0891b2, #06b6d4); color: white;">
-                    <i class="fa-solid fa-handshake"></i>
-                  </div>
-                  <div>
-                    <p class="text-[10px] font-bold leading-tight">Kemenag</p>
-                    <p class="text-[8px] opacity-80 leading-tight">Berdampak</p>
-                  </div>
-                </div>
-                <div class="login-brand-logo-item">
-                  <div class="logo-icon" style="background: linear-gradient(135deg, #d4af37, #f59e0b); color: white;">
-                    <i class="fa-solid fa-droplet"></i>
-                  </div>
-                  <div>
-                    <p class="text-[10px] font-bold leading-tight">Pusaka</p>
-                  </div>
-                </div>
-              </div>
+              
 
               <!-- Hero Title -->
-              <h1 class="login-hero-title">DanadyaksaPay<br>Payment & Finance Portal</h1>
+              <h1 class="login-hero-title text-[35px] font-extrabold bg-gradient-to-r from-emerald-400 via-teal-500 to-cyan-500 bg-clip-text text-transparent">DanadyaksaPay</h1>
+              <h2 class="login-hero-title text-[25px] font-extrabold bg-gradient-to-r from-emerald-400 via-teal-500 to-cyan-500 bg-clip-text text-transparent">Payment & Finance Portal</h2>
 
               <!-- Description -->
               <p class="login-hero-desc">
@@ -734,7 +641,48 @@ body:has(#auth-section:not(.hidden)) {
 
             <!-- Left Footer -->
             <div class="login-left-footer">
-              <p>© 2026 MTs-MA Al Anwar Mantingan. Seluruh hak cipta dilindungi.</p>
+              <!-- Brand Logos -->
+              <div class="login-brand-logos">
+                <a href="https://maalanwar-xox.github.io/DanadyaksaEduV2/DanadyaksaEdu.html" target="_blank">
+                <div class="login-brand-logo-item bg-slate-100 hover:bg-slate-300">
+                  <div class="logo-icon" style="background:;">
+                    <i class="">
+                      <img src="DanadyaksaEdu.png" alt="Logo" onerror="this.src='https://placehold.co/72x72/10b981/ffffff?text=D'">
+                    </i>
+                  </div>
+                  <div>
+                    <p class="text-[10px] text-slate-700 font-bold">DanadyaksaEdu</p>
+                    <p class="text-[7px] text-slate-700 font-semibold opacity-80 leading-tight">Portal Edukasi Terpadu</p>
+                  </div>
+                </div>
+                </a>
+                <a href="https://maalanwar-xox.github.io/DanadyaksaPay/DanadyaksaPay.html" target="_blank">
+                  <div class="login-brand-logo-item bg-slate-100 hover:bg-slate-300">
+                  <div class="logo-icon" style="background:;">
+                    <i class>
+                      <img src="DanadyaksaPay.png" alt="Logo" onerror="this.src='https://placehold.co/72x72/10b981/ffffff?text=D'">
+                    </i>
+                  </div>
+                  <div>
+                    <p class="text-[10px] text-slate-700 font-bold">DanadyaksaPay</p>
+                    <p class="text-[7px] text-slate-700 font-semibold opacity-80 leading-tight">Payment & Finance Portal</p>
+                  </div>
+                </div>
+                </a>
+                <a href="https://maalanwar-xox.github.io/DanadyaksaPay/DanadyaksaPay.html" target="_blank">
+                  <div class="login-brand-logo-item bg-slate-100 hover:bg-slate-300">
+                  <div class="logo-icon" style="background:;">
+                    <i class>
+                      <img src="DanadyaksaPay.png" alt="Logo" onerror="this.src='https://placehold.co/72x72/10b981/ffffff?text=D'">
+                    </i>
+                  </div>
+                  <div>
+                    <p class="text-[10px] text-slate-700 font-bold">DanadyaksaJournal</p>
+                    <p class="text-[7px] text-slate-700 font-semibold opacity-80 leading-tight">Portal Jurnal Madrasah</p>
+                  </div>
+                </div>
+                </a>
+              </div>
             </div>
           </div>
 
@@ -2577,7 +2525,7 @@ body:has(#auth-section:not(.hidden)) {
         }
       }, 5000);
     }
-      function tryCheckSession(force = false) {
+        function tryCheckSession(force = false) {
       if (sessionChecked) return;
       const allDataReady = firebaseDataReady.students && firebaseDataReady.admins && firebaseDataReady.academicYears;
       if (!allDataReady && !force) { console.log("Waiting for Firebase data...", firebaseDataReady); return; }
@@ -5175,92 +5123,6 @@ body:has(#auth-section:not(.hidden)) {
       const printContent = `<!DOCTYPE html><html><head><title>Kuitansi ${no}</title><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">${styles}</head><body><div class="receipt-container"><div class="receipt-header"><div class="receipt-logo"><div class="receipt-logo-icon"><i class="fa-solid fa-wallet"></i></div><div class="receipt-title"><h2>DanadyaksaPay</h2><p>Bukti Pembayaran Online</p></div></div><div class="receipt-status"><span class="badge ${isPartial ? 'badge-partial' : ''}">${statusBadge}</span><p class="receipt-no">${no}</p></div></div><div class="receipt-details"><div class="detail-row"><span class="detail-label">Nama Siswa:</span><span class="detail-value">${studentName}</span></div><div class="detail-row"><span class="detail-label">NISN:</span><span class="detail-value">${studentNisn}</span></div><div class="detail-row"><span class="detail-label">Tahun Ajaran:</span><span class="detail-value">${ta}</span></div><div class="detail-row"><span class="detail-label">Jenis Tagihan:</span><span class="detail-value">${title}</span></div><div class="detail-row"><span class="detail-label">Metode Pembayaran:</span><span class="detail-value">${method}</span></div><div class="detail-row"><span class="detail-label">Tanggal Transaksi:</span><span class="detail-value">${date}</span></div>${extraRows}</div><div class="receipt-total"><div class="receipt-total-label">Total Dibayarkan</div><div class="receipt-total-amount">${amount}</div></div><div class="receipt-footer"><p><strong>Dokumen ini adalah bukti pembayaran yang sah</strong> dan dihasilkan secara otomatis oleh sistem DanadyaksaPay.</p><p>MTs-MA Al Anwar Mantingan &copy; 2026</p></div></div><script>window.onload = function() { setTimeout(function() { window.print(); }, 500); };<\/script></body></html>`;
       printWindow.document.write(printContent); printWindow.document.close();
     }
-        // ===== FIX ZOOM IN/OUT WITHOUT REFRESH =====
-    function updateLoginHeight() {
-      const wrapper = document.querySelector('.login-page-wrapper');
-      const leftPanel = document.querySelector('.login-left-panel');
-      const rightPanel = document.querySelector('.login-right-panel');
-      
-      if (!wrapper) return;
-      
-      // Dapatkan tinggi viewport yang akurat
-      const viewportHeight = window.innerHeight;
-      
-      // Update tinggi semua elemen login
-      wrapper.style.height = viewportHeight + 'px';
-      wrapper.style.minHeight = viewportHeight + 'px';
-      
-      if (leftPanel) {
-        leftPanel.style.height = viewportHeight + 'px';
-        leftPanel.style.minHeight = viewportHeight + 'px';
-      }
-      
-      if (rightPanel) {
-        rightPanel.style.height = viewportHeight + 'px';
-        rightPanel.style.minHeight = viewportHeight + 'px';
-      }
-    }
-    
-    // Panggil saat halaman dimuat
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', updateLoginHeight);
-    } else {
-      updateLoginHeight();
-    }
-    
-    // Update saat window di-resize atau zoom
-    let resizeTimeout;
-    window.addEventListener('resize', () => {
-      clearTimeout(resizeTimeout);
-      resizeTimeout = setTimeout(updateLoginHeight, 100);
-    });
-    
-    // Update saat zoom berubah (menggunakan visualViewport API)
-    if (window.visualViewport) {
-      window.visualViewport.addEventListener('resize', () => {
-        updateLoginHeight();
-      });
-    }
-    
-    // Fallback: update setiap 500ms saat login page aktif
-    let zoomCheckInterval;
-    function startZoomCheck() {
-      const authSection = document.getElementById('auth-section');
-      if (authSection && !authSection.classList.contains('hidden')) {
-        zoomCheckInterval = setInterval(() => {
-          const currentHeight = window.innerHeight;
-          const wrapper = document.querySelector('.login-page-wrapper');
-          if (wrapper && Math.abs(parseInt(wrapper.style.height) - currentHeight) > 5) {
-            updateLoginHeight();
-          }
-        }, 500);
-      }
-    }
-    
-    function stopZoomCheck() {
-      if (zoomCheckInterval) {
-        clearInterval(zoomCheckInterval);
-        zoomCheckInterval = null;
-      }
-    }
-    
-    // Modifikasi fungsi setupLoggedInState dan setupLoggedOutState
-    const originalSetupLoggedInState = setupLoggedInState;
-    setupLoggedInState = function() {
-      stopZoomCheck();
-      originalSetupLoggedInState();
-    };
-    
-    const originalSetupLoggedOutState = setupLoggedOutState;
-    setupLoggedOutState = function() {
-      originalSetupLoggedOutState();
-      setTimeout(startZoomCheck, 100);
-    };
-    
-    // Mulai check saat halaman dimuat
-    window.addEventListener('load', () => {
-      setTimeout(startZoomCheck, 500);
-    });
   </script>
 </body>
 </html>
