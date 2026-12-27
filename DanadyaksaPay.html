@@ -235,16 +235,28 @@
       min-height: 100vh;
     }
     .login-right-panel {
-      position: relative;
-      z-index: 2;
-      width: 480px;
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 2rem;
-      background: rgba(255, 255, 255, 0.97);
-      box-shadow: -8px 0 40px rgba(0,0,0,0.15);
+    position: relative;
+    z-index: 2;
+    width: 480px;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    }
+    .login-card-wrapper {
+    width: 100%;
+    max-width: 420px;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(30px);
+    -webkit-backdrop-filter: blur(30px);
+    border-radius: 1.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1), 0 8px 24px rgba(0, 0, 0, 0.06);
+    padding: 2.5rem;
     }
     .login-brand-logos {
       display: flex;
@@ -329,8 +341,7 @@
       margin-top: 2rem;
     }
     .login-card-container {
-      width: 100%;
-      max-width: 420px;
+    width: 100%;
     }
     .login-card-header {
       text-align: center;
@@ -411,17 +422,18 @@
       line-height: 1.5;
     }
     .login-card-copyright {
-      text-align: center;
-      margin-top: 1.5rem;
-      padding-top: 1rem;
-      border-top: 1px solid #e2e8f0;
-      font-size: 0.7rem;
-      color: #94a3b8;
-      line-height: 1.6;
-    }
-    .login-card-copyright strong {
-      color: #064e3b;
-    }
+  text-align: center;
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid #e2e8f0;
+  font-size: 0.7rem;
+  color: #94a3b8;
+  line-height: 1.6;
+}
+
+.login-card-copyright strong {
+  color: #064e3b;
+}
 
     @media (max-width: 1024px) {
       .login-left-panel { display: none; }
@@ -669,25 +681,13 @@ body:has(#auth-section:not(.hidden)) {
                   </div>
                 </div>
                 </a>
-                <a href="https://maalanwar-xox.github.io/DanadyaksaPay/DanadyaksaPay.html" target="_blank">
-                  <div class="login-brand-logo-item bg-slate-100 hover:bg-slate-300">
-                  <div class="logo-icon" style="background:;">
-                    <i class>
-                      <img src="DanadyaksaPay.png" alt="Logo" onerror="this.src='https://placehold.co/72x72/10b981/ffffff?text=D'">
-                    </i>
-                  </div>
-                  <div>
-                    <p class="text-[10px] text-slate-700 font-bold">DanadyaksaJournal</p>
-                    <p class="text-[7px] text-slate-700 font-semibold opacity-80 leading-tight">Portal Jurnal Madrasah</p>
-                  </div>
-                </div>
-                </a>
               </div>
             </div>
           </div>
 
           <!-- Right Panel: Login Card -->
-          <div class="login-right-panel">
+        <div class="login-right-panel">
+          <div class="login-card-wrapper">
             <div class="login-card-container">
               <!-- Card Header -->
               <div class="login-card-header">
@@ -695,7 +695,8 @@ body:has(#auth-section:not(.hidden)) {
                   <img src="DanadyaksaPay.png" alt="Logo" onerror="this.src='https://placehold.co/72x72/10b981/ffffff?text=D'">
                 </div>
                 <div class="login-card-title">
-                <span class="text-xl sm:text-2xl font-extrabold tracking-tight bg-gradient-to-r from-emerald-600 via-teal-500 to-cyan-600 bg-clip-text text-transparent">DanadyaksaPay</span></div>
+                  <span class="text-xl sm:text-2xl font-extrabold tracking-tight bg-gradient-to-r from-emerald-600 via-teal-500 to-cyan-600 bg-clip-text text-transparent">DanadyaksaPay</span>
+                </div>
                 <span class="text-[11px] sm:text-xs tracking-wider font-semibold text-slate-700">Payment & Finance Portal</span>
                 <div class="login-card-divider">
                   <div class="login-card-divider-diamond"></div>
@@ -743,18 +744,17 @@ body:has(#auth-section:not(.hidden)) {
               </div>
 
               <!-- Copyright -->
-              <div class="mt-5 sm:mt-6 text-center border-t border-emerald-500/15 pt-3.5 sm:pt-4">
-            <div class="flex items-center justify-center gap-2 text-[10px] font-bold sm:text-[9px] text-emerald-600">
-              <span>@2026 MTs-MA Al Anwar Mantingan.</span>
-            </div>
-            <div class="flex items-center justify-center gap-2 text-[10px] text-[9px] text-slate-700">
-              <span>Seluruh hak cipta dilindungi.</span>
-            </div>
-          </div>
-
-            </div>
-          </div>
+      <div class="login-card-copyright">
+        <div class="flex items-center justify-center gap-2 text-[10px] font-bold sm:text-[9px] text-emerald-600">
+          <span>@2026 MTs-MA Al Anwar Mantingan.</span>
         </div>
+        <div class="flex items-center justify-center gap-2 text-[10px] text-[9px] text-slate-700">
+          <span>Seluruh hak cipta dilindungi.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
       </section>
       <!-- ===== END NEW LOGIN SECTION ===== -->
 
