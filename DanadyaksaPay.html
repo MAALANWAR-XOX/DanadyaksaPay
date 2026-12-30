@@ -434,7 +434,7 @@
               </div>
               <div class="login-card-body">
                 <div class="flex rounded-xl bg-slate-100 p-1 mb-5 sm:mb-6 border border-emerald-500/20">
-                  <button type="button" id="role-toggle-siswa" onclick="setAuthRole('siswa')" class="flex-1 py-2 rounded-lg text-xs font-bold transition-all bg-emerald-500 text-white shadow focus:outline-none">
+                  <button type="button" id="role-toggle-siswa" onclick="setAuthRole('siswa')" class="flex-1 py-2 rounded-lg text-xs font-bold transition-all bg-emerald-600 text-white shadow focus:outline-none">
                     <i class="fa-solid fa-user-graduate mr-1"></i> Siswa / Orang Tua
                   </button>
                   <button type="button" id="role-toggle-admin" onclick="setAuthRole('admin')" class="flex-1 py-2 rounded-lg text-xs font-bold transition-all text-slate-500 hover:text-slate-700 focus:outline-none">
@@ -2902,10 +2902,10 @@
       const btnSiswa = document.getElementById('role-toggle-siswa');
       const btnAdmin = document.getElementById('role-toggle-admin');
       if (role === 'siswa') {
-        btnSiswa.className = "flex-1 py-2 rounded-lg text-xs font-bold transition-all bg-emerald-500 text-white shadow focus:outline-none";
+        btnSiswa.className = "flex-1 py-2 rounded-lg text-xs font-bold transition-all bg-emerald-600 text-white shadow focus:outline-none";
         btnAdmin.className = "flex-1 py-2 rounded-lg text-xs font-bold transition-all text-slate-500 hover:text-slate-700 focus:outline-none";
       } else {
-        btnAdmin.className = "flex-1 py-2 rounded-lg text-xs font-bold transition-all bg-emerald-500 text-white shadow focus:outline-none";
+        btnAdmin.className = "flex-1 py-2 rounded-lg text-xs font-bold transition-all bg-emerald-600 text-white shadow focus:outline-none";
         btnSiswa.className = "flex-1 py-2 rounded-lg text-xs font-bold transition-all text-slate-500 hover:text-slate-700 focus:outline-none";
       }
     }
