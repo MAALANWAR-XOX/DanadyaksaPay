@@ -483,13 +483,12 @@
         </div>
       </section>
       <div id="app-content" class="hidden space-y-1 sm:space-y-1">
-        <!-- Tab content sections (sama seperti sebelumnya) -->
         <div id="tab-content-tagihan-siswa" class="space-y-6">
           <div class="glass-card-elevated rounded-3xl p-4 sm:p-5 relative overflow-hidden">
             <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
               <div>
                 <span class="px-3 py-1.5 text-[10px] sm:text-xs font-semibold rounded-full bg-emerald-500/10 text-emerald-700 border border-emerald-500/30 inline-block">DanadyaksaPay - Payment & Finance Portal</span>
-                <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-3">Halo, <span id="dash-siswa-name" class="text-gradient">Siswa</span> 👋</h1>
+                <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-3">Halo, <span id="dash-siswa-name" class="text-gradient">Siswa</span>  👋 </h1>
                 <p class="text-slate-600 text-xs sm:text-sm mt-2 max-w-xl">Selamat datang di DanadyaksaPay! Pantau tagihan administrasi madrasah dan lakukan pembayaran secara praktis. Tersedia opsi <strong class="text-amber-600">cicilan</strong> dan <strong class="text-amber-600">pembayaran parsial (nominal bebas)</strong> untuk meringankan beban pembayaran.</p>
               </div>
               <div class="glass-stat-card p-5 rounded-2xl text-center min-w-[220px]">
@@ -545,7 +544,6 @@
             </div>
           </div>
         </div>
-        <!-- Dashboard Admin dan tab lainnya (tetap sama seperti file sebelumnya) -->
         <div id="tab-content-dashboard-admin" class="hidden space-y-5">
           <div class="glass-card-elevated rounded-3xl p-5 sm:p-6 relative overflow-hidden">
             <div class="absolute -top-10 -right-10 w-40 h-40 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
@@ -560,7 +558,7 @@
                     <i class="fa-regular fa-calendar mr-1"></i> -
                   </span>
                 </div>
-                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Halo, <span id="dash-admin-name" class="text-gradient">Bendahara</span> 👋</h2>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Halo, <span id="dash-admin-name" class="text-gradient">Bendahara</span>  👋 </h2>
                 <p class="text-slate-600 text-xs sm:text-sm mt-2 max-w-2xl">Berikut ringkasan keuangan madrasah hari ini. Pantau tagihan, verifikasi pembayaran, dan ambil tindakan cepat dari satu tempat.</p>
                 <div class="mt-4 pt-4 border-t border-emerald-500/15">
                   <div class="flex items-center gap-2 mb-2 flex-wrap">
@@ -603,7 +601,6 @@
               </button>
             </div>
           </div>
-          <!-- KPI Cards, Donut Chart, Alerts, dll (tetap sama seperti file sebelumnya) -->
           <div class="kpi-carousel grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
             <div class="kpi-hero-card glass-card-elevated p-4 sm:p-5 rounded-2xl border-l-4 border-emerald-500">
               <div class="flex items-start justify-between mb-2">
@@ -659,7 +656,6 @@
             <span class="kpi-carousel-dot" data-index="2"></span>
             <span class="kpi-carousel-dot" data-index="3"></span>
           </div>
-          <!-- Bagian chart, alerts, activity, quick actions (tetap sama) -->
           <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
             <div class="lg:col-span-2 glass-card p-5 sm:p-6 rounded-2xl">
               <div class="flex items-center justify-between mb-5">
@@ -817,8 +813,6 @@
             </div>
           </div>
         </div>
-        <!-- Tab konten lainnya (kelola-ta, kelola-akun-siswa, kelola-potongan, kelola-tagihan, kelola-admin, verifikasi-pembayaran, riwayat-verifikasi, laporan-rekap, pengaturan-profil) -->
-        <!-- Untuk menghemat ruang, struktur HTML tab-tab lainnya tetap sama seperti file sebelumnya -->
         <div id="tab-content-kelola-ta" class="hidden space-y-6">
           <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
             <div>
@@ -1509,8 +1503,8 @@
             <div>
               <label class="block font-semibold text-slate-600 mb-2">Kategori Potongan</label>
               <select id="add-student-discount-type" class="w-full p-2.5 bg-white border border-slate-300 rounded-xl">
-                <option value="none">Tanpa Potongan</option><option value="prestasi">🏆 Siswa Berprestasi</option><option value="kurang_mampu">🤲 Kurang Mampu</option>
-                <option value="beasiswa">🎓 Penerima Beasiswa</option><option value="lainnya">📋 Lainnya</option>
+                <option value="none">Tanpa Potongan</option><option value="prestasi"> 🏆  Siswa Berprestasi</option><option value="kurang_mampu"> 🤲  Kurang Mampu</option>
+                <option value="beasiswa"> 🎓  Penerima Beasiswa</option><option value="lainnya"> 📋  Lainnya</option>
               </select>
             </div>
             <div id="add-student-discount-percent-wrapper" class="hidden">
@@ -1545,8 +1539,8 @@
         <div>
           <label class="block font-semibold text-slate-600 mb-2">Kategori Potongan</label>
           <select id="edit-discount-type" onchange="toggleEditDiscountFields()" class="w-full p-2.5 bg-white border border-slate-300 rounded-xl">
-            <option value="none">Tanpa Potongan</option><option value="prestasi">🏆 Siswa Berprestasi</option><option value="kurang_mampu">🤲 Kurang Mampu</option>
-            <option value="beasiswa">🎓 Penerima Beasiswa</option><option value="lainnya">📋 Lainnya</option>
+            <option value="none">Tanpa Potongan</option><option value="prestasi"> 🏆  Siswa Berprestasi</option><option value="kurang_mampu"> 🤲  Kurang Mampu</option>
+            <option value="beasiswa"> 🎓  Penerima Beasiswa</option><option value="lainnya"> 📋  Lainnya</option>
           </select>
         </div>
         <div id="edit-discount-percent-wrapper" class="hidden"><label class="block font-semibold text-slate-600 mb-2">Persentase Potongan (%)</label><input type="number" id="edit-discount-percent" min="0" max="100" class="w-full p-2.5 bg-white border border-slate-300 rounded-xl"></div>
@@ -1967,7 +1961,6 @@
     let sessionChecked = false;
     let currentPaymentMode = 'full';
     let currentFreeAmount = 0;
-
     // ============================================================
     // PERBAIKAN #4: Helper untuk parse tanggal lokal (menghindari bug timezone)
     // ============================================================
@@ -1980,7 +1973,16 @@
       const d = new Date(dateStr);
       return isNaN(d.getTime()) ? null : d;
     }
-
+    // ============================================================
+    // PERBAIKAN BARU: Helper untuk menghitung bulan & tahun lalu dengan benar
+    // (Menghindari bug logika lastMonthIncome di bulan Januari)
+    // ============================================================
+    function getLastMonthInfo(currentMonth, currentYear) {
+      if (currentMonth === 0) {
+        return { month: 11, year: currentYear - 1 };
+      }
+      return { month: currentMonth - 1, year: currentYear };
+    }
     function sanitizeHTML(str) {
       if (str === null || str === undefined) return '';
       const div = document.createElement('div');
@@ -2311,14 +2313,12 @@
       const nextInstallment = bill.installments.find(i => i.status === STATUS.UNPAID);
       return { total, paid, pending, paidAmount, nextInstallment };
     }
-
     // ============================================================
     // PERBAIKAN #1: getBillRemainingAmount - Hitung juga cicilan PENDING sebagai belum lunas
     // ============================================================
     function getBillRemainingAmount(bill) {
       if (!bill) return 0;
       if (bill.installmentPlan && bill.installments) {
-        // PERBAIKAN #1: Tambahkan filter STATUS.PENDING agar tunggakan akurat
         return bill.installments
           .filter(i => i.status === STATUS.UNPAID || i.status === STATUS.PENDING)
           .reduce((s, i) => s + i.amount, 0);
@@ -2326,7 +2326,6 @@
       const paid = bill.paidAmount || 0;
       return Math.max(0, bill.amount - paid);
     }
-
     function getBillEffectiveStatus(bill) {
       if (bill.installmentPlan && bill.installments) {
         const progress = getInstallmentProgress(bill);
@@ -2463,7 +2462,7 @@
       const globalSelector = document.getElementById('global-academic-year-selector');
       if (globalSelector) {
         const currentVal = globalSelector.value || currentAcademicYear;
-        globalSelector.innerHTML = `<option value="ALL">📊 Semua Tahun Ajaran</option>` + allYears.map(y => `<option value="${sanitizeHTML(y.name)}" ${y.name === currentVal ? 'selected' : ''}>TA ${sanitizeHTML(y.name)}${y.isActive ? ' (Aktif)' : ''}</option>`).join('');
+        globalSelector.innerHTML = `<option value="ALL"> 📊  Semua Tahun Ajaran</option>` + allYears.map(y => `<option value="${sanitizeHTML(y.name)}" ${y.name === currentVal ? 'selected' : ''}>TA ${sanitizeHTML(y.name)}${y.isActive ? ' (Aktif)' : ''}</option>`).join('');
       }
       const studentSelector = document.getElementById('student-academic-year-selector');
       if (studentSelector) {
@@ -2774,7 +2773,10 @@
       document.getElementById('edit-discount-modal').classList.remove('hidden');
     }
     function closeEditDiscountModal() { document.getElementById('edit-discount-modal').classList.add('hidden'); }
-    function handleEditDiscountSubmit(e) {
+    // ============================================================
+    // PERBAIKAN #3: applyDiscountToUnpaidBills - Konfirmasi eksplisit sebelum mengubah data terbayar
+    // ============================================================
+    async function handleEditDiscountSubmit(e) {
       e.preventDefault();
       const nisn = document.getElementById('edit-discount-nisn').value;
       const discountType = document.getElementById('edit-discount-type').value;
@@ -2784,6 +2786,27 @@
       const student = students.find(s => s.nisn === nisn);
       if (!student) return;
       const oldType = student.discountType, oldPercent = student.discountPercent;
+      // PERBAIKAN: Cek apakah ada tagihan yang sudah terbayar yang akan terpengaruh
+      const affectedBills = bills.filter(b => {
+        if (b.studentNisn !== nisn) return false;
+        const effStatus = getBillEffectiveStatus(b);
+        if (effStatus !== STATUS.UNPAID && effStatus !== STATUS.INSTALLMENT && effStatus !== STATUS.PARTIAL) return false;
+        const currentPaid = b.paidAmount || 0;
+        if (b.installmentPlan && b.installments) {
+          const paidInst = b.installments.filter(i => i.status === STATUS.PAID).reduce((s, i) => s + i.amount, 0);
+          return paidInst > 0;
+        }
+        return currentPaid > 0;
+      });
+      if ((oldType !== discountType || oldPercent !== discountPercent) && affectedBills.length > 0) {
+        const confirmed = await showConfirm({
+          title: 'Perubahan Potongan',
+          message: `Ada ${affectedBills.length} tagihan yang sudah terbayar sebagian/penuh. Perubahan potongan akan menyesuaikan nominal tagihan. Lanjutkan?`,
+          type: 'warning',
+          okText: 'Ya, Terapkan'
+        });
+        if (!confirmed) return;
+      }
       student.discountType = discountType; student.discountPercent = discountPercent; student.discountNote = discountNote;
       saveToFirebase('students', students);
       if (oldType !== discountType || oldPercent !== discountPercent) applyDiscountToUnpaidBills(nisn);
@@ -2802,10 +2825,11 @@
         const original = b.originalAmount || b.amount;
         const { finalAmount, discountAmount } = calculateDiscountedAmount(original, student);
         const currentPaid = b.paidAmount || 0;
+        // PERBAIKAN: Jika sudah terbayar melebihi nominal baru, pertahankan paidAmount asli dan tandai sebagai lunas
         if (currentPaid > 0 && finalAmount <= currentPaid) {
           warningCount++;
           b.amount = finalAmount;
-          b.paidAmount = finalAmount;
+          // JANGAN ubah paidAmount - pertahankan pembayaran yang sudah masuk
           b.discountAmount = discountAmount;
           b.originalAmount = original;
           if (discountAmount > 0) {
@@ -2843,7 +2867,7 @@
       });
       saveToFirebase('bills', bills);
       if (warningCount > 0) {
-        showToast(`Perhatian: ${warningCount} tagihan sudah terbayar melebihi nominal baru. Status disesuaikan.`, "warning");
+        showToast(`Perhatian: ${warningCount} tagihan sudah terbayar melebihi nominal baru. Status disesuaikan otomatis.`, "warning");
       }
     }
     function renderDiscountManagement() {
@@ -3083,7 +3107,7 @@
           <button onclick="switchTab('kelola-tagihan')" data-tab="kelola-tagihan" class="mobile-menu-btn w-full text-left px-3 py-2.5 rounded-xl text-xs font-bold text-slate-700 hover:bg-emerald-500/10 flex items-center space-x-2"><i class="fa-solid fa-file-invoice-dollar w-5"></i><span>Tagihan</span></button>
           <button onclick="switchTab('kelola-potongan')" data-tab="kelola-potongan" class="mobile-menu-btn w-full text-left px-3 py-2.5 rounded-xl text-xs font-bold text-slate-700 hover:bg-purple-500/10 flex items-center space-x-2"><i class="fa-solid fa-tags w-5"></i><span>Potongan Harga</span></button>
           <button onclick="switchTab('kelola-admin')" data-tab="kelola-admin" class="mobile-menu-btn w-full text-left px-3 py-2.5 rounded-xl text-xs font-bold text-slate-700 hover:bg-emerald-500/10 flex items-center space-x-2"><i class="fa-solid fa-user-shield w-5"></i><span>Akun Bendahara</span></button>
-          <button onclick="switchTab('verifikasi-pembayaran')" data-tab="verifikasi-pembayaran" class="mobile-menu-btn w-full text-left px-3 py-2.5 rounded-xl text-xs font-bold text-slate-700 hover:bg-emerald-500/10 flex items-center space-x-2"><i class="fa-solid fa-list-check w-5"></i><span>Verifikasi</span></button>
+          <button onclick="switchTab('verifikasi-pembayaran')" data-tab="verifikasi-pembayaran" class="mobile-menu-btn w-full text-left px-3 py-2.5 rounded-xl text-xs font-bold text-slate-700  hover:bg-emerald-500/10 flex items-center space-x-2"><i class="fa-solid fa-list-check w-5"></i><span>Verifikasi</span></button>
           <button onclick="switchTab('riwayat-verifikasi')" data-tab="riwayat-verifikasi" class="mobile-menu-btn w-full text-left px-3 py-2.5 rounded-xl text-xs font-bold text-slate-700 hover:bg-emerald-500/10 flex items-center space-x-2"><i class="fa-solid fa-clipboard-check w-5"></i><span>Riwayat Verifikasi</span></button>
           <button onclick="switchTab('laporan-rekap')" data-tab="laporan-rekap" class="mobile-menu-btn w-full text-left px-3 py-2.5 rounded-xl text-xs font-bold text-slate-700 hover:bg-emerald-500/10 flex items-center space-x-2"><i class="fa-solid fa-file-excel w-5"></i><span>Laporan</span></button>
           <button onclick="switchTab('pengaturan-profil')" data-tab="pengaturan-profil" class="mobile-menu-btn w-full text-left px-3 py-2.5 rounded-xl text-xs font-bold text-slate-700 hover:bg-emerald-500/10 flex items-center space-x-2"><i class="fa-solid fa-sliders w-5"></i><span>Pengaturan</span></button>`;
@@ -3157,7 +3181,7 @@
           if (effStatus === STATUS.PARTIAL) {
             const paid = b.paidAmount || 0;
             const remaining = b.amount - paid;
-            const percent = Math.round((paid / b.amount) * 100);
+            const percent = b.amount > 0 ? Math.round((paid / b.amount) * 100) : 0;
             partialHtml = `
               <div class="mt-2 p-3 rounded-xl bg-amber-500/10 border border-amber-500/20">
                 <div class="flex items-center justify-between mb-2">
@@ -3213,7 +3237,6 @@
           </div>`;
       }).join('');
     }
-
     // ============================================================
     // PERBAIKAN #3: renderStudentHistory - Default status ke PENDING (bukan PAID)
     // ============================================================
@@ -3259,7 +3282,7 @@
         <tr>
           <td class="py-3 px-4 font-mono font-bold text-emerald-600">${sanitizeHTML(t.trxId)}</td>
           <td class="py-3 px-4 text-emerald-600 font-semibold text-[10px]">TA ${sanitizeHTML(t.academicYear)}</td>
-          <td class="py-3 px-4 font-bold text-slate-900">${sanitizeHTML(t.title)}${t.isInstallment ? '<span class="installment-ribbon ml-1"><i class="fa-solid fa-layer-group"></i>Cicilan</span>' : ''}${t.isPartial ? '<span class="partial-payment-ribbon ml-1"><i class="fa-solid fa-coins"></i>Parsial</span>' : ''}</td>
+          <td class="py-3 px-4 font-bold text-slate-900">${sanitizeHTML(t.title)}${t.isInstallment ? '<span class="installment-ribbon ml-1"><i class="fa-solid fa-layer-group"></i>Cicilan</span>' : ''}${t.isPartial  ? '<span class="partial-payment-ribbon ml-1"><i class="fa-solid fa-coins"></i>Parsial</span>' : ''}</td>
           <td class="py-3 px-4 text-slate-600">${sanitizeHTML(t.method)}</td>
           <td class="py-3 px-4 font-bold text-emerald-600">${formatRupiah(t.amount)}</td>
           <td class="py-3 px-4 text-slate-500">${sanitizeHTML(t.paidDate)}</td>
@@ -3268,7 +3291,6 @@
         </tr>
       `).join('');
     }
-
     function setPaymentMode(mode) {
       currentPaymentMode = mode;
       const fullBtn = document.getElementById('mode-full-btn');
@@ -3376,6 +3398,9 @@
       activeCheckoutBill = null; activeInstallmentIndex = null;
       currentPaymentMode = 'full'; currentFreeAmount = 0;
     }
+    // ============================================================
+    // PERBAIKAN #2: selectPaymentMethod - Gunakan currentUser.name sebagai bankHolder
+    // ============================================================
     function selectPaymentMethod(methodType) {
       if (currentPaymentMode === 'free' && currentFreeAmount < 1000) { showToast("Masukkan nominal minimal Rp 1.000", "error"); return; }
       const step1 = document.getElementById('checkout-step-1');
@@ -3390,7 +3415,8 @@
       const amountFormatted = formatRupiah(amountToPay);
       const bankName = currentUser.bankName || 'Bank Jateng';
       const bankAcc = currentUser.bankAcc || '2015271895';
-      const bankHolder = currentUser.bankHolder || 'Muhammad Hilman Fasya';
+      // PERBAIKAN #2: Gunakan nama bendahara yang login, bukan hardcoded
+      const bankHolder = currentUser.name || 'Bendahara Madrasah';
       const isPartialPayment = currentPaymentMode === 'free' && !activeCheckoutBill.installmentPlan;
       const partialNotice = isPartialPayment ? `
         <div class="p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-start gap-2">
@@ -3433,39 +3459,6 @@
             </div>
             <button type="submit" class="w-full py-3 bg-amber-500 hover:bg-amber-400 text-white font-bold rounded-xl shadow-lg">Kirim Bukti</button>
           </form>`;
-      }
-    }
-    function simulateInstantPayment(methodName) {
-      if (!activeCheckoutBill) return;
-      const trxId = "TRX-" + new Date().toISOString().slice(0,10).replace(/-/g,"") + "-" + Math.floor(100 + Math.random() * 900);
-      const paidDate = new Date().toISOString().slice(0,10);
-      if (activeCheckoutBill.installmentPlan && activeCheckoutBill.installments && activeInstallmentIndex !== null) {
-        const inst = activeCheckoutBill.installments[activeInstallmentIndex];
-        inst.status = STATUS.PAID; inst.paidDate = paidDate; inst.trxId = trxId; inst.method = methodName;
-        const progress = getInstallmentProgress(activeCheckoutBill);
-        activeCheckoutBill.paidDate = paidDate; activeCheckoutBill.method = methodName; activeCheckoutBill.trxId = trxId;
-        activeCheckoutBill.status = progress.paid === progress.total ? STATUS.PAID : STATUS.INSTALLMENT;
-        saveToFirebase('bills', bills);
-        closeCheckoutModal();
-        showToast(`Cicilan ke-${inst.number} berhasil dibayar! (${progress.paid}/${progress.total})`, "success");
-      } else {
-        const paidAmount = currentPaymentMode === 'free' ? currentFreeAmount : getBillRemainingAmount(activeCheckoutBill);
-        const previousPaid = activeCheckoutBill.paidAmount || 0;
-        const newPaid = previousPaid + paidAmount;
-        if (!activeCheckoutBill.paymentHistory) activeCheckoutBill.paymentHistory = [];
-        activeCheckoutBill.paymentHistory.push({ trxId: trxId, amount: paidAmount, paidDate: paidDate, method: methodName, status: STATUS.PAID, isPartial: currentPaymentMode === 'free' });
-        activeCheckoutBill.paidAmount = newPaid;
-        activeCheckoutBill.trxId = trxId; activeCheckoutBill.method = methodName; activeCheckoutBill.paidDate = paidDate;
-        if (newPaid >= activeCheckoutBill.amount) {
-          activeCheckoutBill.status = STATUS.PAID;
-          showToast("Pembayaran Berhasil! Tagihan LUNAS.", "success");
-        } else {
-          activeCheckoutBill.status = STATUS.PARTIAL;
-          const remaining = activeCheckoutBill.amount - newPaid;
-          showToast(`Pembayaran parsial berhasil! Sisa: ${formatRupiah(remaining)}`, "success");
-        }
-        saveToFirebase('bills', bills);
-        closeCheckoutModal();
       }
     }
     async function handleManualProofSubmit(e, methodType = 'Manual Transfer') {
@@ -3826,9 +3819,8 @@
         });
       });
     }
-
     // ============================================================
-    // PERBAIKAN #2: renderAdminDashboard - Hitung pendingAmount dari paymentHistory
+    // PERBAIKAN #1 & #2: renderAdminDashboard - Logika lastMonthIncome diperbaiki
     // ============================================================
     function renderAdminDashboard() {
       const dateEl = document.getElementById('dash-admin-date');
@@ -3848,28 +3840,36 @@
         });
       }
       const now = new Date(); const currentMonth = now.getMonth(); const currentYear = now.getFullYear();
+      // PERBAIKAN #1: Hitung bulan & tahun lalu dengan benar
+      const lastMonthInfo = getLastMonthInfo(currentMonth, currentYear);
       let monthlyIncome = 0, monthlyCount = 0, lastMonthIncome = 0;
       snapshotBills.forEach(b => {
         if (b.installmentPlan && b.installments) {
           b.installments.forEach(inst => {
             if (inst.status === STATUS.PAID && inst.paidDate) {
               const d = new Date(inst.paidDate);
-              if (d.getMonth() === currentMonth && d.getFullYear() === currentYear) { monthlyIncome += inst.amount; monthlyCount++; }
-              else if (d.getMonth() === (currentMonth - 1 + 12) % 12 && (d.getFullYear() === currentYear || (currentMonth === 0 && d.getFullYear() === currentYear - 1))) { lastMonthIncome += inst.amount; }
+              const m = d.getMonth();
+              const y = d.getFullYear();
+              if (m === currentMonth && y === currentYear) { monthlyIncome += inst.amount; monthlyCount++; }
+              else if (m === lastMonthInfo.month && y === lastMonthInfo.year) { lastMonthIncome += inst.amount; }
             }
           });
         } else if (b.paymentHistory && b.paymentHistory.length > 0) {
           b.paymentHistory.forEach(ph => {
             if (ph.status === STATUS.PAID && ph.paidDate) {
               const d = new Date(ph.paidDate);
-              if (d.getMonth() === currentMonth && d.getFullYear() === currentYear) { monthlyIncome += ph.amount; monthlyCount++; }
-              else if (d.getMonth() === (currentMonth - 1 + 12) % 12 && (d.getFullYear() === currentYear || (currentMonth === 0 && d.getFullYear() === currentYear - 1))) { lastMonthIncome += ph.amount; }
+              const m = d.getMonth();
+              const y = d.getFullYear();
+              if (m === currentMonth && y === currentYear) { monthlyIncome += ph.amount; monthlyCount++; }
+              else if (m === lastMonthInfo.month && y === lastMonthInfo.year) { lastMonthIncome += ph.amount; }
             }
           });
         } else if (b.status === STATUS.PAID && b.paidDate) {
           const d = new Date(b.paidDate);
-          if (d.getMonth() === currentMonth && d.getFullYear() === currentYear) { monthlyIncome += b.amount; monthlyCount++; }
-          else if (d.getMonth() === (currentMonth - 1 + 12) % 12 && (d.getFullYear() === currentYear || (currentMonth === 0 && d.getFullYear() === currentYear - 1))) { lastMonthIncome += b.amount; }
+          const m = d.getMonth();
+          const y = d.getFullYear();
+          if (m === currentMonth && y === currentYear) { monthlyIncome += b.amount; monthlyCount++; }
+          else if (m === lastMonthInfo.month && y === lastMonthInfo.year) { lastMonthIncome += b.amount; }
         }
       });
       document.getElementById('admin-stat-monthly-income').textContent = formatRupiah(monthlyIncome);
@@ -3889,8 +3889,8 @@
         const remaining = getBillRemainingAmount(b);
         if (remaining > 0) {
           totalUnpaid += remaining; unpaidStudentSet.add(b.studentNisn);
-          const due = parseDateLocal(b.due) || new Date(b.due);
-          if (due <= sevenDaysLater) { overdueCount++; overdueAmount += remaining; }
+          const due = parseDateLocal(b.due);
+          if (due && due <= sevenDaysLater) { overdueCount++; overdueAmount += remaining; }
         }
       });
       document.getElementById('admin-stat-total-unpaid').textContent = formatRupiah(totalUnpaid);
@@ -3899,7 +3899,6 @@
       const unpaidBadgeText = document.getElementById('kpi-unpaid-badge-text');
       if (totalUnpaid === 0) { unpaidBadge.className = 'px-2 py-0.5 rounded-full text-[9px] font-bold bg-emerald-500/15 text-emerald-700 flex items-center gap-0.5'; unpaidBadge.innerHTML = '<i class="fa-solid fa-circle-check text-[8px]"></i> Aman'; }
       else if (overdueCount > 0) { unpaidBadge.className = 'px-2 py-0.5 rounded-full text-[9px] font-bold bg-rose-500/15 text-rose-700 flex items-center gap-0.5'; unpaidBadge.innerHTML = '<i class="fa-solid fa-triangle-exclamation text-[8px]"></i> Mendesak'; }
-
       // PERBAIKAN #2: Hitung pendingAmount dari paymentHistory yang PENDING
       let pendingCount = 0, pendingAmount = 0;
       snapshotBills.forEach(b => {
@@ -3912,7 +3911,6 @@
           }); 
         } else if (b.status === STATUS.PENDING) { 
           pendingCount++;
-          // PERBAIKAN #2: Hitung dari paymentHistory yang PENDING (lebih akurat)
           const pendingPayments = (b.paymentHistory || []).filter(ph => ph.status === STATUS.PENDING);
           const pendingTotal = pendingPayments.reduce((sum, ph) => sum + (ph.amount || 0), 0);
           pendingAmount += pendingTotal > 0 ? pendingTotal : (b.pendingPartialAmount || b.amount);
@@ -3966,10 +3964,10 @@
       snapshotBills.forEach(b => { const remaining = getBillRemainingAmount(b); if (remaining > 0) { if (!debtorsMap[b.studentNisn]) { debtorsMap[b.studentNisn] = { name: b.studentName, class: b.studentClass, total: 0 }; } debtorsMap[b.studentNisn].total += remaining; } });
       const topDebtors = Object.values(debtorsMap).filter(d => d.total > 0).sort((a, b) => b.total - a.total).slice(0, 3);
       const debtorsList = document.getElementById('top-debtors-list');
-      if (topDebtors.length === 0) { debtorsList.innerHTML = `<p class="text-[10px] text-amber-700 italic text-center py-2">🎉 Tidak ada tunggakan!</p>`; }
+      if (topDebtors.length === 0) { debtorsList.innerHTML = `<p class="text-[10px] text-amber-700 italic text-center py-2"> 🎉  Tidak ada tunggakan!</p>`; }
       else {
         debtorsList.innerHTML = topDebtors.map((d, i) => {
-          const medals = ['🥇', '🥈', '🥉'];
+          const medals = [' 🥇 ', ' 🥈 ', ' 🥉 '];
           return `<div class="debtors-row flex justify-between items-center p-1.5 rounded-lg">
             <div class="flex items-center gap-1.5 min-w-0 flex-1">
               <span class="text-xs">${medals[i]}</span>
@@ -3984,8 +3982,8 @@
         if (b.installmentPlan && b.installments) {
           b.installments.forEach(inst => {
             if (inst.status === STATUS.UNPAID) { 
-              const due = parseDateLocal(inst.dueDate) || new Date(inst.dueDate);
-              if (due >= today && due <= sevenDaysLater) upcomingInstallments++; 
+              const due = parseDateLocal(inst.dueDate);
+              if (due && due >= today && due <= sevenDaysLater) upcomingInstallments++; 
             }
           });
         }
@@ -4285,6 +4283,9 @@
       if (installmentEnabled) msg += ` • ${installmentCount} cicilan`;
       showToast(`${targetStudents.length} tagihan diterbitkan${msg}!`, "success");
     }
+    // ============================================================
+    // PERBAIKAN #5: renderAdminBillTable - Division by zero protection
+    // ============================================================
     function renderAdminBillTable() {
       const search = (document.getElementById('admin-search-bill')?.value || '').toLowerCase();
       const filterTa = document.getElementById('admin-filter-ta')?.value || 'ALL';
@@ -4312,7 +4313,11 @@
           else if (effStatus === STATUS.PENDING) statusBadge = `<span class="badge badge-warning">CICILAN VERIF</span>`;
           else statusBadge = `<span class="badge badge-indigo">CICILAN</span>`;
         } else {
-          if (effStatus === STATUS.PARTIAL) { const percent = Math.round(((b.paidAmount || 0) / b.amount) * 100); statusBadge = `<span class="badge badge-amber"><i class="fa-solid fa-coins mr-1"></i>PARSIAL ${percent}%</span>`; }
+          if (effStatus === STATUS.PARTIAL) {
+            // PERBAIKAN #5: Division by zero protection
+            const percent = b.amount > 0 ? Math.round(((b.paidAmount || 0) / b.amount) * 100) : 100;
+            statusBadge = `<span class="badge badge-amber"><i class="fa-solid fa-coins mr-1"></i>PARSIAL ${percent}%</span>`;
+          }
           else if (effStatus === STATUS.PENDING) statusBadge = `<span class="badge badge-warning">VERIFIKASI</span>`;
           else if (effStatus === STATUS.PAID) statusBadge = `<span class="badge badge-success">LUNAS</span>`;
         }
@@ -4337,7 +4342,6 @@
       saveToFirebase('bills', bills);
       showToast("Tagihan dihapus.", "warning");
     }
-
     // ============================================================
     // PERBAIKAN #2: renderPendingVerifications - Hitung dari paymentHistory
     // ============================================================
@@ -4364,10 +4368,8 @@
         if (b.installmentPlan && pendingInstallments.length > 0) { 
           priceHtml = `<p class="text-[10px] text-indigo-600 font-bold">Verifikasi ${pendingInstallments.length} cicilan</p><p class="text-xl font-black text-indigo-600">${formatRupiah(pendingInstallments.reduce((s, i) => s + i.amount, 0))}</p>`; 
         } else {
-          // PERBAIKAN #2: Hitung dari paymentHistory yang PENDING
           const pendingPayments = (b.paymentHistory || []).filter(ph => ph.status === STATUS.PENDING);
           const pendingTotal = pendingPayments.reduce((sum, ph) => sum + (ph.amount || 0), 0);
-          
           if (pendingTotal > 0) {
             priceHtml = `<p class="text-[10px] text-amber-600 font-bold flex items-center gap-1"><i class="fa-solid fa-coins"></i> Pembayaran Parsial (${pendingPayments.length})</p><p class="text-xl font-black text-amber-600">${formatRupiah(pendingTotal)}</p><p class="text-[10px] text-slate-500 mt-0.5">dari total ${formatRupiah(b.amount)}</p>`;
           } else if (hasDiscount) { 
@@ -4419,7 +4421,6 @@
         </div>`;
       }).join('');
     }
-
     function initVerificationHistoryListener() {
       db.ref(`${FB_PATH}/verificationLogs`).on('value', snap => {
         const val = snap.val();
@@ -4468,8 +4469,11 @@
       });
     }
     function setRejectReason(text) { document.getElementById('reject-reason-input').value = text; }
-    function submitRejectReason() { const val = validateInput(document.getElementById('reject-reason-input').value.trim(), 'text'); if (!val) { showToast("Alasan penolakan wajib diisi!", "error"); return; } document.getElementById('reject-reason-modal').classList.add('hidden'); const r = rejectResolver; rejectResolver = null; if (r) r(val); }
+    function submitRejectReason() { const val = validateInput(document.getElementById('reject-reason-input').value.trim(), 'text'); if (!val) { showToast("Alasan penolakan wajib diisi!", "error");  return; } document.getElementById('reject-reason-modal').classList.add('hidden'); const r = rejectResolver; rejectResolver = null; if (r) r(val); }
     function cancelRejectReason() { document.getElementById('reject-reason-modal').classList.add('hidden'); const r = rejectResolver; rejectResolver = null; if (r) r(null); }
+    // ============================================================
+    // PERBAIKAN #4: verifyPayment - Status paymentHistory saat reject diperbaiki
+    // ============================================================
     async function verifyPayment(billId, isApproved) {
       if (!currentUser || currentUser.role !== 'admin') { showToast("Hanya bendahara yang dapat memverifikasi!", "error"); return; }
       const localBill = bills.find(b => b.id === billId);
@@ -4537,16 +4541,12 @@
               b.paidDate = nowIso.slice(0, 10);
             }
           } else {
+            // PERBAIKAN #4: Saat reject, hapus item PENDING dari paymentHistory (jangan ubah jadi UNPAID)
             b.status = b.paidAmount > 0 ? STATUS.PARTIAL : STATUS.UNPAID;
             b.trxId = null; b.proofUrl = null; b.paidDate = null; b.method = null; b.rejectReason = reason; b.rejectedAt = nowIso;
             if (b.paymentHistory) { 
-              b.paymentHistory.forEach(ph => {
-                if (ph.status === STATUS.PENDING) {
-                  ph.status = STATUS.UNPAID;
-                  ph.rejectReason = reason;
-                  ph.proofUrl = null;
-                }
-              });
+              // PERBAIKAN: Filter keluar item PENDING, bukan ubah statusnya
+              b.paymentHistory = b.paymentHistory.filter(ph => ph.status !== STATUS.PENDING);
             }
             b.pendingPartialAmount = null;
           }
@@ -4647,7 +4647,7 @@
       document.getElementById('vhist-detail-content').innerHTML = `
         <div class="flex items-start gap-3 pb-4 mb-4 border-b border-emerald-500/15">
           <div class="w-12 h-12 rounded-xl ${ok ? 'bg-emerald-500/15 text-emerald-600' : 'bg-rose-500/15 text-rose-600'} flex items-center justify-center shrink-0"><i class="fa-solid ${ok ? 'fa-circle-check' : 'fa-circle-xmark'} text-xl"></i></div>
-          <div><h3 class="text-base font-bold text-slate-900">Pembayaran ${ok ? 'Disetujui' : 'Ditolak'}</h3><p class="text-[11px] text-slate-500 mt-0.5">${formatDateTime(l.timestamp)} • oleh ${sanitizeHTML(l.adminName || '-')}</p>${l.isPartial ? '<p class="text-[10px] text-amber-600 font-bold mt-1"><i class="fa-solid fa-coins mr-1"></i>Pembayaran Parsial</p>' : ''}</div>
+          <div><h3 class="text-base font-bold text-slate-900">Pembayaran ${ok ? 'Disetujui' : 'Ditolak'}</h3><p class="text-[11px] text-slate-500 mt-0.5">${formatDateTime(l.timestamp)} • oleh  ${sanitizeHTML(l.adminName || '-')}</p>${l.isPartial ? '<p class="text-[10px] text-amber-600 font-bold mt-1"><i class="fa-solid fa-coins mr-1"></i>Pembayaran Parsial</p>' : ''}</div>
         </div>
         <div class="p-4 rounded-xl ${ok ? 'bg-emerald-500/10' : 'bg-rose-500/10'} text-center mb-4"><p class="text-[10px] text-slate-500 uppercase font-bold">Nominal</p><p class="text-2xl font-black ${ok ? 'text-emerald-600' : 'text-rose-600'} mt-1">${formatRupiah(l.amount)}</p></div>
         ${l.reason ? `<div class="p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 mb-4"><p class="text-[10px] font-bold text-rose-700 uppercase mb-1"><i class="fa-solid fa-comment-dots mr-1"></i>Alasan Penolakan</p><p class="text-xs text-rose-800">${sanitizeHTML(l.reason)}</p></div>` : ''}
@@ -4740,7 +4740,7 @@
       bills.forEach(b => {
         if (filterTa !== 'ALL' && b.academicYear !== filterTa) return; if (filterClass !== 'ALL' && b.studentClass !== filterClass) return;
         if (b.installmentPlan && b.installments) { b.installments.forEach(inst => { if (inst.status === STATUS.PAID || inst.status === STATUS.PENDING) { transactions.push({ trxId: inst.trxId || 'PENDING-' + inst.number, date: inst.paidDate || '-', academicYear: b.academicYear, studentName: b.studentName, studentNisn: b.studentNisn, studentClass: b.studentClass, title: `${b.title} (Cicilan ${inst.number}/${b.installments.length})`, method: inst.method || '-', amount: inst.amount, status: inst.status, isInstallment: true }); if (inst.status === STATUS.PAID) totalIncome += inst.amount; else totalPending += inst.amount; } }); }
-        else { if (b.paymentHistory && b.paymentHistory.length > 0) { b.paymentHistory.forEach((ph, idx) => { transactions.push({ trxId: ph.trxId || `PARTIAL-${idx+1}`, date: ph.paidDate || '-', academicYear: b.academicYear, studentName: b.studentName, studentNisn: b.studentNisn, studentClass: b.studentClass, title: `${b.title} ${ph.isPartial ? `(Parsial ${idx+1})` : ''}`, method: ph.method || '-', amount: ph.amount, status: ph.status, isPartial: ph.isPartial }); if (ph.status === STATUS.PAID) totalIncome += ph.amount; else totalPending += ph.amount; }); } else { const effStatus = getBillEffectiveStatus(b); if (effStatus === STATUS.PAID || effStatus === STATUS.PENDING) { transactions.push({ trxId: b.trxId || 'PENDING', date: b.paidDate || '-', academicYear: b.academicYear, studentName: b.studentName, studentNisn: b.studentNisn, studentClass: b.studentClass, title: b.title, method: b.method || '-', amount: b.amount, status: effStatus, isInstallment: false }); if (effStatus === STATUS.PAID) totalIncome += b.amount; else totalPending += b.amount; } } }
+        else { if (b.paymentHistory && b.paymentHistory.length > 0) { b.paymentHistory.forEach((ph, idx) => { transactions.push({ trxId: ph.trxId || `PARTIAL-${idx+1}`, date: ph.paidDate || '-', academicYear: b.academicYear, studentName: b.studentName, studentNisn: b.studentNisn, studentClass: b.studentClass, title: `${b.title} ${ph.isPartial ? `(Parsial ${idx+1})` : ''}`, method: ph.method || '-', amount: ph.amount, status: ph.status, isPartial: ph.isPartial }); if (ph.status === STATUS.PAID) totalIncome += ph.amount; else totalPending += ph.amount; }); } else { const effStatus =  getBillEffectiveStatus(b); if (effStatus === STATUS.PAID || effStatus === STATUS.PENDING) { transactions.push({ trxId: b.trxId || 'PENDING', date: b.paidDate || '-', academicYear: b.academicYear, studentName: b.studentName, studentNisn: b.studentNisn, studentClass: b.studentClass, title: b.title, method: b.method || '-', amount: b.amount, status: effStatus, isInstallment: false }); if (effStatus === STATUS.PAID) totalIncome += b.amount; else totalPending += b.amount; } } }
       });
       if (transactions.length === 0) { showToast("Tidak ada data transaksi.", "error"); return; }
       showToast("Membuat PDF rekap transaksi...", "info");
@@ -4755,7 +4755,7 @@
       drawStatBox(doc, 12 + (boxW + 3) * 3, startY, boxW, 15, 'Total Pemasukan', formatRupiahPdf(totalIncome), { bg: [236, 253, 245], border: [167, 243, 208], text: [5, 150, 105] });
       const tableStartY = startY + 20;
       const tableBody = transactions.map(t => [t.trxId, t.date, 'TA ' + t.academicYear, t.studentName + '\n' + t.studentClass, t.title + (t.isInstallment ? ' [Cicilan]' : '') + (t.isPartial ? ' [Parsial]' : ''), t.method, formatRupiahPdf(t.amount), t.status === STATUS.PAID ? 'LUNAS' : 'VERIFIKASI']);
-      doc.autoTable({ startY: tableStartY, head: [['No. Transaksi', 'Tanggal', 'TA', 'Siswa', 'Jenis Tagihan', 'Metode', 'Nominal', 'Status']], body: tableBody, theme: 'grid', styles: { font: 'helvetica', fontSize: 7.5, cellPadding: 2, lineColor: [226, 232, 240], lineWidth: 0.1, overflow: 'linebreak' }, headStyles: { fillColor: [16, 185, 129], textColor: [255, 255, 255], fontStyle: 'bold', fontSize: 8, halign: 'center' }, columnStyles: { 0: { cellWidth: 28, fontStyle: 'bold', fontSize: 6.5 }, 1: { cellWidth: 18 }, 2: { cellWidth: 18 }, 3: { cellWidth: 32 }, 4: { cellWidth: 42 }, 5: { cellWidth: 22 }, 6: { cellWidth: 22, halign: 'right', fontStyle: 'bold' }, 7: { cellWidth: 18, halign: 'center', fontStyle: 'bold' } }, margin: { left: 12, right: 12 }, didParseCell: function(data) { if (data.section === 'body') { if (data.column.index === 6) data.cell.styles.textColor = [5, 150, 105]; if (data.column.index === 7) { if (data.cell.raw === 'LUNAS') { data.cell.styles.textColor = [5, 150, 105]; data.cell.styles.fillColor = [236, 253, 245]; } else { data.cell.styles.textColor = [180, 83, 9]; data.cell.styles.fillColor = [255, 251, 235]; } } } } });
+      doc.autoTable({ startY: tableStartY, head: [['No. Transaksi', 'Tanggal', 'TA', 'Siswa', 'Jenis Tagihan', 'Metode', 'Nominal', 'Status']], body: tableBody, theme: 'grid', styles: { font: 'helvetica', fontSize: 7.5, cellPadding: 2, lineColor: [226, 232, 240], lineWidth: 0.1, overflow: 'linebreak' }, headStyles: { fillColor: [16, 185, 129], textColor: [255, 255, 255], fontStyle: 'bold', fontSize: 8, halign: 'center' }, columnStyles: { 0: { cellWidth: 28, fontStyle: 'bold', fontSize: 6.5 }, 1: { cellWidth: 18 }, 2: { cellWidth: 18 }, 3: { cellWidth: 32 }, 4: { cellWidth: 42 }, 5: { cellWidth: 22 }, 6: { cellWidth: 22, halign: 'right', fontStyle: 'bold' }, 7: { cellWidth: 18, halign: 'center', fontStyle: 'bold' } }, margin: { left: 12, right: 12 }, didParseCell: function(data) { if (data.section === 'body') { if (data.column.index === 6) data.cell.styles.textColor = [5, 150, 105]; if (data.column.index === 7) { if (data.cell.raw === 'LUNAS') {  data.cell.styles.textColor = [5, 150, 105]; data.cell.styles.fillColor = [236, 253, 245]; } else { data.cell.styles.textColor = [180, 83, 9]; data.cell.styles.fillColor = [255, 251, 235]; } } } } });
       const finalY = doc.lastAutoTable.finalY + 8; if (finalY > 250) { doc.addPage(); const totalPagesBefore = doc.internal.getNumberOfPages(); drawPdfFooter(doc, totalPagesBefore - 1, totalPagesBefore); }
       doc.setFillColor(236, 253, 245); doc.setDrawColor(16, 185, 129); doc.roundedRect(12, finalY > 250 ? 20 : finalY, doc.internal.pageSize.getWidth() - 24, 14, 2, 2, 'FD');
       doc.setFontSize(10); doc.setFont('helvetica', 'bold'); doc.setTextColor(5, 150, 105); doc.text('GRAND TOTAL PEMASUKAN:', 16, (finalY > 250 ? 20 : finalY) + 8);
@@ -4823,7 +4823,7 @@
       drawStatBox(doc, 12 + (boxW + 3) * 3, startY, boxW, 15, 'Total Terbayar', formatRupiahPdf(grandTotalPaid), { bg: [236, 253, 245], border: [167, 243, 208], text: [5, 150, 105] });
       const tableStartY = startY + 20;
       const tableBody = studentSummaries.map((x, idx) => [idx + 1, x.s.name + '\nNISN: ' + x.s.nisn, x.s.class, 'TA ' + x.s.academicYear, (x.s.discountType && x.s.discountType !== 'none') ? `${DISCOUNT_CATEGORIES[x.s.discountType]?.label || '-'} ${x.s.discountPercent}%` : '-', formatRupiahPdf(x.totalBills) + ` (${x.billCount})`, formatRupiahPdf(x.totalPaid), x.totalUnpaid, x.status]);
-      doc.autoTable({ startY: tableStartY, head: [['No', 'Siswa', 'Kelas', 'TA', 'Potongan', 'Total Tagihan', 'Terbayar', 'Tunggakan', 'Status']], body: tableBody, theme: 'grid', styles: { font: 'helvetica', fontSize: 7.5, cellPadding: 2, lineColor: [226, 232, 240], lineWidth: 0.1, overflow: 'linebreak' }, headStyles: { fillColor: [16, 185, 129], textColor: [255, 255, 255], fontStyle: 'bold', fontSize: 8, halign: 'center' }, columnStyles: { 0: { cellWidth: 8, halign: 'center' }, 1: { cellWidth: 38 }, 2: { cellWidth: 22 }, 3: { cellWidth: 18 }, 4: { cellWidth: 22 }, 5: { cellWidth: 24, halign: 'right' }, 6: { cellWidth: 22, halign: 'right', fontStyle: 'bold' }, 7: { cellWidth: 22, halign: 'right', fontStyle: 'bold' }, 8: { cellWidth: 22, halign: 'center', fontStyle: 'bold' } }, margin: { left: 12, right: 12 }, 
+      doc.autoTable({ startY: tableStartY, head: [['No', 'Siswa', 'Kelas', 'TA', 'Potongan', 'Total Tagihan', 'Terbayar', 'Tunggakan', 'Status']], body: tableBody, theme: 'grid', styles: { font: 'helvetica', fontSize: 7.5, cellPadding: 2, lineColor: [226, 232, 240], lineWidth: 0.1, overflow: 'linebreak' }, headStyles: { fillColor: [16, 185, 129], textColor: [255, 255, 255], fontStyle: 'bold', fontSize: 8, halign: 'center' }, columnStyles: { 0: { cellWidth: 8, halign: 'center' }, 1: { cellWidth: 38 }, 2: { cellWidth: 22 }, 3: { cellWidth: 18 }, 4: { cellWidth: 22 }, 5: { cellWidth: 24, halign: 'right' }, 6: { cellWidth: 22, halign:  'right', fontStyle: 'bold' }, 7: { cellWidth: 22, halign: 'right', fontStyle: 'bold' }, 8: { cellWidth: 22, halign: 'center', fontStyle: 'bold' } }, margin: { left: 12, right: 12 }, 
       didParseCell: function(data) { 
         if (data.section === 'body') { 
           if (data.column.index === 6) {
@@ -4961,7 +4961,7 @@
       const studentBills = bills.filter(b => { if (b.studentNisn !== nisn) return false; if (filterTa !== 'ALL' && b.academicYear !== filterTa) return false; if (filterClass !== 'ALL' && b.studentClass !== filterClass) return false; return true; });
       let detailHtml = `<div class="space-y-4">
         <div class="p-4 rounded-xl bg-slate-100"><div class="flex items-center gap-3"><img src="${getUserAvatar(student)}" class="w-12 h-12 rounded-full bg-slate-200 object-cover" alt="avatar"><div><h3 class="font-bold text-base text-slate-900">${sanitizeHTML(student.name)}</h3><p class="text-xs text-slate-500">NISN: ${sanitizeHTML(student.nisn)} • TA ${sanitizeHTML(student.academicYear)} • ${sanitizeHTML(student.class)}</p>${renderDiscountBadge(student) ? `<div class="mt-1">${renderDiscountBadge(student)}</div>` : ''}</div></div></div>
-        <div class="grid grid-cols-3 gap-3"><div class="p-3 rounded-xl bg-slate-100 text-center"><p class="text-[10px] text-slate-500 uppercase font-bold">Total Tagihan</p><p class="text-lg font-black text-slate-900 mt-1">${formatRupiah(studentBills.reduce((sum, b) => sum + b.amount, 0))}</p></div><div class="p-3 rounded-xl bg-emerald-500/10 text-center"><p class="text-[10px] text-emerald-600 uppercase font-bold">Terbayar</p><p class="text-lg font-black text-emerald-600 mt-1">${formatRupiah(studentBills.reduce((sum, b) => { if (b.installmentPlan && b.installments) return sum + b.installments.filter(i => i.status === STATUS.PAID).reduce((s, i) => s + i.amount, 0); return sum + (b.paidAmount || 0); }, 0))}</p></div><div class="p-3 rounded-xl bg-rose-500/10 text-center"><p class="text-[10px] text-rose-600 uppercase font-bold">Tunggakan</p><p class="text-lg font-black text-rose-600 mt-1">${formatRupiah(studentBills.reduce((sum, b) => sum + getBillRemainingAmount(b), 0))}</p></div></div>
+        <div class="grid grid-cols-3 gap-3"><div class="p-3 rounded-xl bg-slate-100 text-center"><p class="text-[10px] text-slate-500 uppercase font-bold">Total Tagihan</p><p class="text-lg font-black text-slate-900 mt-1">${formatRupiah(studentBills.reduce((sum, b) => sum + b.amount, 0))}</p></div><div class="p-3 rounded-xl bg-emerald-500/10 text-center"><p class="text-[10px] text-emerald-600 uppercase font-bold">Terbayar</p><p class="text-lg font-black text-emerald-600 mt-1">${formatRupiah(studentBills.reduce((sum, b) => { if (b.installmentPlan && b.installments) return sum + b.installments.filter(i => i.status === STATUS.PAID).reduce((s, i) => s + i.amount, 0); return sum + (b.paidAmount || 0); }, 0))}</p></div><div class="p-3 rounded-xl bg-rose-500/10 text-center"><p class="text-[10px] text-rose-600 uppercase font-bold">Tunggakan</p><p class="text-lg font-black  text-rose-600 mt-1">${formatRupiah(studentBills.reduce((sum, b) => sum + getBillRemainingAmount(b), 0))}</p></div></div>
         <div><h4 class="font-bold text-sm text-slate-900 mb-3 flex items-center gap-2"><i class="fa-solid fa-list text-emerald-500"></i> Detail Tagihan (${studentBills.length})</h4><div class="space-y-2 max-h-96 overflow-y-auto">${studentBills.map(b => { const effStatus = getBillEffectiveStatus(b); let statusBadge = ''; if (effStatus === STATUS.PAID) statusBadge = '<span class="badge badge-success">LUNAS</span>'; else if (effStatus === STATUS.INSTALLMENT) statusBadge = '<span class="badge badge-indigo">CICILAN</span>'; else if (effStatus === STATUS.PARTIAL) statusBadge = '<span class="badge badge-amber">PARSIAL</span>'; else if (effStatus === STATUS.PENDING) statusBadge = '<span class="badge badge-warning">VERIFIKASI</span>'; else statusBadge = '<span class="badge badge-danger">BELUM BAYAR</span>'; const installmentInfo = b.installmentPlan && b.installments ? `<span class="installment-ribbon"><i class="fa-solid fa-layer-group"></i>${getInstallmentProgress(b).paid}/${getInstallmentProgress(b).total}</span>` : ''; return `<div class="p-3 rounded-xl bg-slate-50 border border-slate-200"><div class="flex items-start justify-between gap-2"><div class="flex-1 min-w-0"><p class="font-bold text-xs text-slate-900">${sanitizeHTML(b.title)} ${installmentInfo}</p><p class="text-[10px] text-slate-500 mt-0.5">${sanitizeHTML(b.type)} • Jatuh Tempo: ${sanitizeHTML(b.due)}</p>${b.discountAmount > 0 ? `<p class="text-[9px] text-purple-600 mt-0.5"><i class="fa-solid fa-tags mr-1"></i>${sanitizeHTML(b.discountReason)}</p>` : ''}${!b.installmentPlan && (b.paidAmount || 0) > 0 && effStatus !== STATUS.PAID ? `<p class="text-[9px] text-amber-600 mt-0.5"><i class="fa-solid fa-coins mr-1"></i>Terbayar: ${formatRupiah(b.paidAmount)} / ${formatRupiah(b.amount)}</p>` : ''}</div><div class="text-right shrink-0"><p class="font-black text-sm text-emerald-600">${formatRupiah(b.amount)}</p><div class="mt-1">${statusBadge}</div></div></div></div>`; }).join('')}</div></div></div>`;
       const modalHtml = `<div id="student-detail-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/40 backdrop-blur-md"><div class="glass-modal w-full max-w-2xl rounded-3xl p-6 shadow-2xl relative max-h-[90vh] overflow-y-auto modal-fade-in"><button onclick="closeStudentDetailModal()" aria-label="Tutup" class="absolute top-4 right-4 text-slate-400 hover:text-emerald-600 p-2 z-10"><i class="fa-solid fa-xmark text-lg"></i></button>${detailHtml}</div></div>`;
       const existingModal = document.getElementById('student-detail-modal'); if (existingModal) existingModal.remove();
@@ -5043,7 +5043,7 @@
       return d.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' }); 
     }
     function copyToClipboard(text) { if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(text).then(() => showToast("Disalin!", "info")).catch(() => fallbackCopy(text)); } else fallbackCopy(text); }
-    function fallbackCopy(text) { const textarea = document.createElement('textarea'); textarea.value = text; textarea.style.position = 'fixed'; textarea.style.opacity = '0'; document.body.appendChild(textarea); textarea.select(); try { document.execCommand('copy'); showToast("Disalin!", "info"); } catch (err) { showToast("Gagal menyalin", "error"); } document.body.removeChild(textarea); }
+    function fallbackCopy(text) { const textarea = document.createElement('textarea'); textarea.value = text; textarea.style.position = 'fixed'; textarea.style.opacity = '0'; document.body.appendChild(textarea); textarea.select(); try { document.execCommand('copy');  showToast("Disalin!", "info"); } catch (err) { showToast("Gagal menyalin", "error"); } document.body.removeChild(textarea); }
     function toggleMobileMenu() { const sidebar = document.getElementById('mobile-sidebar'); const backdrop = document.getElementById('mobile-sidebar-backdrop'); if (sidebar.classList.contains('-translate-x-full')) { sidebar.classList.remove('-translate-x-full'); backdrop.classList.remove('hidden'); } else closeMobileMenu(); }
     function closeMobileMenu() { const sidebar = document.getElementById('mobile-sidebar'); const backdrop = document.getElementById('mobile-sidebar-backdrop'); if (sidebar) sidebar.classList.add('-translate-x-full'); if (backdrop) backdrop.classList.add('hidden'); }
     function togglePasswordVisibility(inputId, iconId) { const input = document.getElementById(inputId); const icon = document.getElementById(iconId); if (!input || !icon) return; if (input.type === 'password') { input.type = 'text'; icon.classList.replace('fa-eye', 'fa-eye-slash'); } else { input.type = 'password'; icon.classList.replace('fa-eye-slash', 'fa-eye'); } }
@@ -5053,7 +5053,7 @@
     function printReceipt() {
       const printWindow = window.open('', '_blank', 'width=800,height=600');
       if (!printWindow) { showToast("Gagal membuka jendela cetak. Pastikan pop-up diizinkan.", "error"); return; }
-      const styles = `<style>@page { margin: 15mm; size: A4 portrait; } body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #fff; color: #000; padding: 20px; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; } .receipt-container { max-width: 210mm; margin: 0 auto; border: 1px solid #e2e8f0; border-radius: 8px; padding: 30px; background: #fff; } .receipt-header { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2px solid #059669; padding-bottom: 15px; margin-bottom: 20px; } .receipt-logo { display: flex; align-items: center; gap: 12px; } .receipt-logo-icon { width: 48px; height: 48px; background: #059669; color: white; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 22px; } .receipt-title h2 { margin: 0; font-size: 20px; font-weight: 900; text-transform: uppercase; color: #059669; letter-spacing: -0.5px; } .receipt-title p { margin: 4px 0 0 0; font-size: 11px; color: #64748b; font-weight: 500; } .receipt-status { text-align: right; } .badge { display: inline-block; padding: 5px 10px; border-radius: 6px; font-size: 11px; font-weight: 800; background: #d1fae5; color: #065f46; border: 1px solid #a7f3d0; } .badge-partial { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; } .receipt-no { font-size: 11px; color: #64748b; font-family: monospace; margin-top: 6px; font-weight: 600; } .receipt-details { margin-bottom: 25px; } .detail-row { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px dashed #cbd5e1; font-size: 13px; } .detail-row:last-child { border-bottom: none; } .detail-label { color: #64748b; font-weight: 500; flex: 1; } .detail-value { font-weight: 700; color: #0f172a; text-align: right; flex: 1.5; } .detail-value.highlight { color: #059669; } .detail-value.warning { color: #d97706; } .detail-value.danger { color: #e11d48; } .receipt-total { background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 8px; padding: 20px; text-align: center; margin-top: 25px; } .receipt-total-label { font-size: 11px; text-transform: uppercase; font-weight: 700; color: #166534; letter-spacing: 0.5px; margin-bottom: 8px; } .receipt-total-amount { font-size: 28px; font-weight: 900; color: #059669; } .receipt-footer { margin-top: 40px; text-align: center; font-size: 11px; color: #94a3b8; border-top: 1px dashed #cbd5e1; padding-top: 20px; line-height: 1.5; }</style>`;
+      const styles = `<style>@page { margin: 15mm; size: A4 portrait; } body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #fff; color: #000; padding: 20px; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; } .receipt-container { max-width: 210mm; margin: 0 auto; border: 1px solid #e2e8f0; border-radius: 8px; padding: 30px; background: #fff; } .receipt-header { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2px solid #059669; padding-bottom: 15px; margin-bottom: 20px; } .receipt-logo { display: flex; align-items: center; gap: 12px; } .receipt-logo-icon { width: 48px;  height: 48px; background: #059669; color: white; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 22px; } .receipt-title h2 { margin: 0; font-size: 20px; font-weight: 900; text-transform: uppercase; color: #059669; letter-spacing: -0.5px; } .receipt-title p { margin: 4px 0 0 0; font-size: 11px; color: #64748b; font-weight: 500; } .receipt-status { text-align: right; } .badge { display: inline-block; padding: 5px 10px; border-radius: 6px; font-size: 11px; font-weight: 800; background: #d1fae5; color: #065f46; border: 1px solid #a7f3d0; } .badge-partial { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; } .receipt-no { font-size: 11px; color: #64748b; font-family: monospace; margin-top: 6px; font-weight: 600; } .receipt-details { margin-bottom: 25px; } .detail-row { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px dashed #cbd5e1; font-size: 13px; } .detail-row:last-child { border-bottom: none; } .detail-label { color: #64748b; font-weight: 500; flex: 1; } .detail-value { font-weight: 700; color: #0f172a; text-align: right; flex: 1.5; } .detail-value.highlight { color: #059669; } .detail-value.warning { color: #d97706; } .detail-value.danger { color: #e11d48; } .receipt-total { background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 8px; padding: 20px; text-align: center; margin-top: 25px; } .receipt-total-label { font-size: 11px; text-transform: uppercase; font-weight: 700; color: #166534; letter-spacing: 0.5px; margin-bottom: 8px; } .receipt-total-amount { font-size: 28px; font-weight: 900; color: #059669; } .receipt-footer { margin-top: 40px; text-align: center; font-size: 11px; color: #94a3b8; border-top: 1px dashed #cbd5e1; padding-top: 20px; line-height: 1.5; }</style>`;
       const studentName = document.getElementById('receipt-student-name')?.textContent || '-';
       const studentNisn = document.getElementById('receipt-student-nisn')?.textContent || '-';
       const ta = document.getElementById('receipt-ta')?.textContent || '-';
