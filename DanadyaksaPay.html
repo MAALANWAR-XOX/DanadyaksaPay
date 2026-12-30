@@ -488,7 +488,7 @@
             <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
               <div>
                 <span class="px-3 py-1.5 text-[10px] sm:text-xs font-semibold rounded-full bg-emerald-500/10 text-emerald-700 border border-emerald-500/30 inline-block">DanadyaksaPay - Payment & Finance Portal</span>
-                <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-3">Halo, <span id="dash-siswa-name" class="text-gradient">Siswa</span>   👋  </h1>
+                <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-3">Halo, <span id="dash-siswa-name" class="text-gradient">Siswa</span>    👋   </h1>
                 <p class="text-slate-600 text-xs sm:text-sm mt-2 max-w-xl">Selamat datang di DanadyaksaPay! Pantau tagihan administrasi madrasah dan lakukan pembayaran secara praktis. Tersedia opsi <strong class="text-amber-600">cicilan</strong> dan <strong class="text-amber-600">pembayaran parsial (nominal bebas)</strong> untuk meringankan beban pembayaran.</p>
               </div>
               <div class="glass-stat-card p-5 rounded-2xl text-center min-w-[220px]">
@@ -558,7 +558,7 @@
                     <i class="fa-regular fa-calendar mr-1"></i> -
                   </span>
                 </div>
-                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Halo, <span id="dash-admin-name" class="text-gradient">Bendahara</span>   👋  </h2>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Halo, <span id="dash-admin-name" class="text-gradient">Bendahara</span>    👋   </h2>
                 <p class="text-slate-600 text-xs sm:text-sm mt-2 max-w-2xl">Berikut ringkasan keuangan madrasah hari ini. Pantau tagihan, verifikasi pembayaran, dan ambil tindakan cepat dari satu tempat.</p>
                 <div class="mt-4 pt-4 border-t border-emerald-500/15">
                   <div class="flex items-center gap-2 mb-2 flex-wrap">
@@ -1503,8 +1503,8 @@
             <div>
               <label class="block font-semibold text-slate-600 mb-2">Kategori Potongan</label>
               <select id="add-student-discount-type" class="w-full p-2.5 bg-white border border-slate-300 rounded-xl">
-                <option value="none">Tanpa Potongan</option><option value="prestasi">  🏆   Siswa Berprestasi</option><option value="kurang_mampu">  🤲   Kurang Mampu</option>
-                <option value="beasiswa">  🎓   Penerima Beasiswa</option><option value="lainnya">  📋   Lainnya</option>
+                <option value="none">Tanpa Potongan</option><option value="prestasi">   🏆    Siswa Berprestasi</option><option value="kurang_mampu">   🤲    Kurang Mampu</option>
+                <option value="beasiswa">   🎓    Penerima Beasiswa</option><option value="lainnya">   📋    Lainnya</option>
               </select>
             </div>
             <div id="add-student-discount-percent-wrapper" class="hidden">
@@ -1539,8 +1539,8 @@
         <div>
           <label class="block font-semibold text-slate-600 mb-2">Kategori Potongan</label>
           <select id="edit-discount-type" onchange="toggleEditDiscountFields()" class="w-full p-2.5 bg-white border border-slate-300 rounded-xl">
-            <option value="none">Tanpa Potongan</option><option value="prestasi">  🏆   Siswa Berprestasi</option><option value="kurang_mampu">  🤲   Kurang Mampu</option>
-            <option value="beasiswa">  🎓   Penerima Beasiswa</option><option value="lainnya">  📋   Lainnya</option>
+            <option value="none">Tanpa Potongan</option><option value="prestasi">   🏆    Siswa Berprestasi</option><option value="kurang_mampu">   🤲    Kurang Mampu</option>
+            <option value="beasiswa">   🎓    Penerima Beasiswa</option><option value="lainnya">   📋    Lainnya</option>
           </select>
         </div>
         <div id="edit-discount-percent-wrapper" class="hidden"><label class="block font-semibold text-slate-600 mb-2">Persentase Potongan (%)</label><input type="number" id="edit-discount-percent" min="0" max="100" class="w-full p-2.5 bg-white border border-slate-300 rounded-xl"></div>
@@ -1903,7 +1903,7 @@
     if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
     const db = firebase.database();
     const FB_PATH = 'danadyaksapay';
-    const STATUS = { PAID: 'PAID', UNPAID: 'UNPAID', PENDING: 'PENDING', INSTALLMENT: 'INSTALLMENT', PARTIAL: 'PARTIAL' };
+    const STATUS = { PAID: 'PAID', UNPAID: 'UNPAID', PENDING: 'PENDING', INSTALLMENT: 'INSTALLMENT', PARTIAL: 'PARTIAL', REJECTED: 'REJECTED' };
     const BILL_TYPES = { SPP: 'SPP Bulanan', GEDUNG: 'Uang Gedung', SERAGAM: 'Seragam & Buku', KEGIATAN: 'Kegiatan' };
     const DEFAULT_ADMINS = [
       { nik: "3320111507950005", name: "Muhammad Hilman Fasya, S.Pd.", role: "admin", pass: "admin123", bankName: "BCA", bankAcc: "8820-9912-0012" },
@@ -1921,6 +1921,7 @@
     const IMAGE_COMPRESS_QUALITY = 0.5;
     const SESSION_KEY = 'danadyaksapay_user';
     const SIDEBAR_STATE_KEY = 'danadyaksapay_sidebar_collapsed';
+    const STUDENT_TA_PREF_KEY = 'danadyaksapay_student_ta_pref';
     const DISCOUNT_CATEGORIES = {
       'none': { label: 'Tanpa Potongan', icon: 'fa-minus-circle', color: 'slate' },
       'prestasi': { label: 'Berprestasi', icon: 'fa-trophy', color: 'purple' },
@@ -1961,6 +1962,7 @@
     let sessionChecked = false;
     let currentPaymentMode = 'full';
     let currentFreeAmount = 0;
+    
     // ============================================================
     // PERBAIKAN #4: Helper untuk parse tanggal lokal (menghindari bug timezone)
     // ============================================================
@@ -1973,9 +1975,9 @@
       const d = new Date(dateStr);
       return isNaN(d.getTime()) ? null : d;
     }
+    
     // ============================================================
     // PERBAIKAN BARU: Helper untuk menghitung bulan & tahun lalu dengan benar
-    // (Menghindari bug logika lastMonthIncome di bulan Januari)
     // ============================================================
     function getLastMonthInfo(currentMonth, currentYear) {
       if (currentMonth === 0) {
@@ -1983,12 +1985,27 @@
       }
       return { month: currentMonth - 1, year: currentYear };
     }
+    
+    // ============================================================
+    // PERBAIKAN #3: Helper escapeAttr untuk mencegah XSS pada atribut HTML
+    // ============================================================
+    function escapeAttr(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+    
     function sanitizeHTML(str) {
       if (str === null || str === undefined) return '';
       const div = document.createElement('div');
       div.textContent = String(str);
       return div.innerHTML;
     }
+    
     function validateInput(value, type = 'text') {
       if (value === null || value === undefined) return '';
       const str = String(value);
@@ -1997,6 +2014,7 @@
       if (type === 'text') return str.replace(/[<>]/g, '').slice(0, 200);
       return str;
     }
+    
     function compressImage(file, maxWidth = IMAGE_COMPRESS_MAX_WIDTH, quality = IMAGE_COMPRESS_QUALITY) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
@@ -2023,6 +2041,7 @@
         reader.readAsDataURL(file);
       });
     }
+    
     function showConfirm(options = {}) {
       return new Promise((resolve) => {
         const modal = document.getElementById('custom-confirm-modal');
@@ -2060,6 +2079,7 @@
         cancelBtn.onclick = () => { cleanup(); resolve(false); };
       });
     }
+    
     function showGlobalLoading(show = true) {
       const overlay = document.getElementById('global-loading-overlay');
       if (overlay) {
@@ -2067,13 +2087,16 @@
         else overlay.classList.add('hidden');
       }
     }
+    
     function hideGlobalLoading() { showGlobalLoading(false); }
+    
     function saveToFirebase(path, data) {
       return db.ref(`${FB_PATH}/${path}`).set(data).catch(err => {
         console.error("Firebase Sync Error:", err);
         showToast("Gagal menyimpan perubahan ke server Realtime", "error");
       });
     }
+    
     function migrateStudentData(s) {
       if (!s.academicYear) s.academicYear = DEFAULT_ACADEMIC_YEAR;
       if (!s.discountType) s.discountType = 'none';
@@ -2083,6 +2106,7 @@
       if (s.nisn === undefined) s.nisn = '';
       return s;
     }
+    
     function migrateBillData(b) {
       if (b.originalAmount === undefined) b.originalAmount = b.amount;
       if (b.discountAmount === undefined) b.discountAmount = 0;
@@ -2095,17 +2119,20 @@
       if (b.paymentHistory === undefined) b.paymentHistory = [];
       return b;
     }
+    
     function initSidebarState() {
       const saved = localStorage.getItem(SIDEBAR_STATE_KEY);
       sidebarCollapsed = saved === 'true';
       applySidebarState();
     }
+    
     function toggleSidebarCollapse() {
       sidebarCollapsed = !sidebarCollapsed;
       localStorage.setItem(SIDEBAR_STATE_KEY, sidebarCollapsed);
       applySidebarState();
       showToast(sidebarCollapsed ? "Menu disembunyikan" : "Menu ditampilkan", "info");
     }
+    
     function applySidebarState() {
       const sidebar = document.getElementById('app-sidebar');
       const mainWrapper = document.getElementById('main-wrapper');
@@ -2131,6 +2158,7 @@
         if (expandFloat) expandFloat.classList.add('hidden');
       }
     }
+    
     window.onload = function() {
       initSidebarState();
       initRealtimeSync();
@@ -2141,6 +2169,7 @@
         resizeTimer = setTimeout(() => { applySidebarState(); }, 150);
       });
     }
+    
     function initRealtimeSync() {
       const syncStatus = document.getElementById('firebase-sync-status');
       db.ref('.info/connected').on('value', (snap) => {
@@ -2233,6 +2262,7 @@
         }
       }, 15000);
     }
+    
     function tryCheckSession(force = false) {
       if (sessionChecked) return;
       const allDataReady = firebaseDataReady.students && firebaseDataReady.admins && firebaseDataReady.academicYears;
@@ -2242,11 +2272,14 @@
       hideGlobalLoading();
       checkSession();
     }
+    
     function getDefaultAvatar(seed) { return `https://api.dicebear.com/7.x/bottts/svg?seed=${encodeURIComponent(seed || 'User')}`; }
+    
     function getUserAvatar(user) {
       if (!user) return getDefaultAvatar('User');
       return user.avatar || getDefaultAvatar(user.name || user.nisn || user.nik || 'User');
     }
+    
     async function handleAvatarFileSelect(event) {
       const file = event.target.files[0];
       if (!file) return;
@@ -2260,12 +2293,14 @@
         showToast("Foto dimuat & dikompresi. Klik 'Simpan' untuk menerapkan.", "success");
       } catch (err) { console.error(err); showToast("Gagal memproses gambar", "error"); }
     }
+    
     function useDicebearAvatar() {
       const randomSeed = Math.random().toString(36).substring(7);
       tempAvatarBase64 = `https://api.dicebear.com/7.x/bottts/svg?seed=${randomSeed}`;
       document.getElementById('profile-avatar-preview').src = tempAvatarBase64;
       showToast("Avatar bot baru dibuat.", "info");
     }
+    
     async function deleteAvatarPhoto() {
       if (!currentUser) return;
       const confirmed = await showConfirm({ title: 'Reset Foto Profil', message: 'Kembalikan foto profil ke avatar default?', type: 'info', okText: 'Ya, Reset' });
@@ -2274,6 +2309,7 @@
       document.getElementById('profile-avatar-preview').src = tempAvatarBase64;
       showToast("Foto direset. Klik 'Simpan' untuk menerapkan.", "info");
     }
+    
     function updateAvatarDisplay() {
       if (!currentUser) return;
       const avatarUrl = getUserAvatar(currentUser);
@@ -2282,6 +2318,7 @@
       const preview = document.getElementById('profile-avatar-preview');
       if (preview) preview.src = avatarUrl;
     }
+    
     function calculateDiscountedAmount(originalAmount, student) {
       if (!student || !student.discountType || student.discountType === 'none' || !student.discountPercent) {
         return { finalAmount: originalAmount, discountAmount: 0 };
@@ -2290,12 +2327,14 @@
       const discountAmount = Math.round(originalAmount * percent / 100);
       return { finalAmount: originalAmount - discountAmount, discountAmount: discountAmount };
     }
+    
     function getDiscountLabel(student) {
       if (!student || !student.discountType || student.discountType === 'none') return null;
       const cat = DISCOUNT_CATEGORIES[student.discountType];
       if (!cat) return null;
       return { label: cat.label, icon: cat.icon, color: cat.color, percent: student.discountPercent, note: student.discountNote };
     }
+    
     function renderDiscountBadge(student, compact = false) {
       const info = getDiscountLabel(student);
       if (!info) return '';
@@ -2304,6 +2343,7 @@
       if (compact) return `<span class="discount-ribbon"><i class="fa-solid ${info.icon}"></i> ${info.percent}%</span>`;
       return `<span class="badge ${badgeClass}"><i class="fa-solid ${info.icon} mr-1"></i>${sanitizeHTML(info.label)} ${info.percent}%</span>`;
     }
+    
     function getInstallmentProgress(bill) {
       if (!bill.installmentPlan || !bill.installments || bill.installments.length === 0) return null;
       const total = bill.installments.length;
@@ -2313,6 +2353,7 @@
       const nextInstallment = bill.installments.find(i => i.status === STATUS.UNPAID);
       return { total, paid, pending, paidAmount, nextInstallment };
     }
+    
     // ============================================================
     // PERBAIKAN #1: getBillRemainingAmount - Hitung juga cicilan PENDING sebagai belum lunas
     // ============================================================
@@ -2326,6 +2367,7 @@
       const paid = bill.paidAmount || 0;
       return Math.max(0, bill.amount - paid);
     }
+    
     function getBillEffectiveStatus(bill) {
       if (bill.installmentPlan && bill.installments) {
         const progress = getInstallmentProgress(bill);
@@ -2342,6 +2384,7 @@
       if (paid >= bill.amount) return STATUS.PAID;
       return bill.status || STATUS.UNPAID;
     }
+    
     function generateInstallments(baseAmount, student, startDate, count, intervalMonths) {
       const { finalAmount } = calculateDiscountedAmount(baseAmount, student);
       if (finalAmount <= 0) {
@@ -2366,6 +2409,7 @@
       }
       return installments;
     }
+    
     function setupDiscountTypeToggle() {
       const addType = document.getElementById('add-student-discount-type');
       if (addType) {
@@ -2378,6 +2422,7 @@
         });
       }
     }
+    
     function toggleEditDiscountFields() {
       const val = document.getElementById('edit-discount-type').value;
       const percentWrapper = document.getElementById('edit-discount-percent-wrapper');
@@ -2385,6 +2430,7 @@
       if (val === 'none') { percentWrapper.classList.add('hidden'); noteWrapper.classList.add('hidden'); }
       else { percentWrapper.classList.remove('hidden'); noteWrapper.classList.remove('hidden'); }
     }
+    
     function loadProfileSettings() {
       if (!currentUser) return;
       document.getElementById('profile-name').value = currentUser.name;
@@ -2407,6 +2453,7 @@
         if (adminPassInline) adminPassInline.classList.add('hidden');
       }
     }
+    
     async function handleProfileUpdate(e) {
       e.preventDefault();
       if (!currentUser) return;
@@ -2454,86 +2501,89 @@
       showToast("Profil berhasil diperbarui!", "success");
       switchTab(currentUser.role === 'siswa' ? 'tagihan-siswa' : 'dashboard-admin');
     }
+    
     function getActiveAcademicYears() { return academicYears.filter(ta => ta.isActive).sort((a, b) => parseInt(b.name.split('/')[0]) - parseInt(a.name.split('/')[0])); }
+    
     function getAllAcademicYearsSorted() { return [...academicYears].sort((a, b) => parseInt(b.name.split('/')[0]) - parseInt(a.name.split('/')[0])); }
+    
     function renderAcademicYearSelectors() {
       const activeYears = getActiveAcademicYears();
       const allYears = getAllAcademicYearsSorted();
       const globalSelector = document.getElementById('global-academic-year-selector');
       if (globalSelector) {
         const currentVal = globalSelector.value || currentAcademicYear;
-        globalSelector.innerHTML = `<option value="ALL">  📊   Semua Tahun Ajaran</option>` + allYears.map(y => `<option value="${sanitizeHTML(y.name)}" ${y.name === currentVal ? 'selected' : ''}>TA ${sanitizeHTML(y.name)}${y.isActive ? ' (Aktif)' : ''}</option>`).join('');
+        globalSelector.innerHTML = `<option value="ALL">   📊    Semua Tahun Ajaran</option>` + allYears.map(y => `<option value="${escapeAttr(y.name)}" ${y.name === currentVal ? 'selected' : ''}>TA ${sanitizeHTML(y.name)}${y.isActive ? ' (Aktif)' : ''}</option>`).join('');
       }
       const studentSelector = document.getElementById('student-academic-year-selector');
       if (studentSelector) {
         const currentVal = studentSelector.value || currentStudentAcademicYear;
         const availableYears = activeYears.length > 0 ? activeYears : allYears;
-        studentSelector.innerHTML = availableYears.map(y => `<option value="${sanitizeHTML(y.name)}" ${y.name === currentVal ? 'selected' : ''}>TA ${sanitizeHTML(y.name)}</option>`).join('');
+        studentSelector.innerHTML = availableYears.map(y => `<option value="${escapeAttr(y.name)}" ${y.name === currentVal ? 'selected' : ''}>TA ${sanitizeHTML(y.name)}</option>`).join('');
       }
       const historySelector = document.getElementById('student-history-ta-selector');
       if (historySelector) {
         const currentVal = historySelector.value || 'ALL';
         const availableYears = activeYears.length > 0 ? activeYears : allYears;
-        historySelector.innerHTML = `<option value="ALL">Semua Tahun Ajaran</option>` + availableYears.map(y => `<option value="${sanitizeHTML(y.name)}" ${y.name === currentVal ? 'selected' : ''}>TA ${sanitizeHTML(y.name)}</option>`).join('');
+        historySelector.innerHTML = `<option value="ALL">Semua Tahun Ajaran</option>` + availableYears.map(y => `<option value="${escapeAttr(y.name)}" ${y.name === currentVal ? 'selected' : ''}>TA ${sanitizeHTML(y.name)}</option>`).join('');
       }
       const adminFilterTa = document.getElementById('admin-filter-ta');
       if (adminFilterTa) {
         const currentVal = adminFilterTa.value || 'ALL';
-        adminFilterTa.innerHTML = `<option value="ALL">Semua TA</option>` + allYears.map(y => `<option value="${sanitizeHTML(y.name)}" ${y.name === currentVal ? 'selected' : ''}>TA ${sanitizeHTML(y.name)}</option>`).join('');
+        adminFilterTa.innerHTML = `<option value="ALL">Semua TA</option>` + allYears.map(y => `<option value="${escapeAttr(y.name)}" ${y.name === currentVal ? 'selected' : ''}>TA ${sanitizeHTML(y.name)}</option>`).join('');
       }
       const studentAccFilterTa = document.getElementById('student-acc-filter-ta');
       if (studentAccFilterTa) {
         const currentVal = studentAccFilterTa.value || 'ALL';
-        studentAccFilterTa.innerHTML = `<option value="ALL">Semua Tahun Ajaran</option>` + allYears.map(y => `<option value="${sanitizeHTML(y.name)}" ${y.name === currentVal ? 'selected' : ''}>TA ${sanitizeHTML(y.name)} ${y.isActive ? '(Aktif)' : ''}</option>`).join('');
+        studentAccFilterTa.innerHTML = `<option value="ALL">Semua Tahun Ajaran</option>` + allYears.map(y => `<option value="${escapeAttr(y.name)}" ${y.name === currentVal ? 'selected' : ''}>TA ${sanitizeHTML(y.name)} ${y.isActive ? '(Aktif)' : ''}</option>`).join('');
       }
       const discountFilterTa = document.getElementById('discount-filter-ta');
       if (discountFilterTa) {
         const currentVal = discountFilterTa.value || 'ALL';
-        discountFilterTa.innerHTML = `<option value="ALL">Semua TA</option>` + allYears.map(y => `<option value="${sanitizeHTML(y.name)}" ${y.name === currentVal ? 'selected' : ''}>TA ${sanitizeHTML(y.name)}</option>`).join('');
+        discountFilterTa.innerHTML = `<option value="ALL">Semua TA</option>` + allYears.map(y => `<option value="${escapeAttr(y.name)}" ${y.name === currentVal ? 'selected' : ''}>TA ${sanitizeHTML(y.name)}</option>`).join('');
       }
       const verifFilterTa = document.getElementById('verif-filter-ta');
       if (verifFilterTa) {
         const currentVal = verifFilterTa.value || 'ALL';
-        verifFilterTa.innerHTML = `<option value="ALL">Semua TA</option>` + allYears.map(y => `<option value="${sanitizeHTML(y.name)}" ${y.name === currentVal ? 'selected' : ''}>TA ${sanitizeHTML(y.name)}</option>`).join('');
+        verifFilterTa.innerHTML = `<option value="ALL">Semua TA</option>` + allYears.map(y => `<option value="${escapeAttr(y.name)}" ${y.name === currentVal ? 'selected' : ''}>TA ${sanitizeHTML(y.name)}</option>`).join('');
       }
       const recapFilterTa = document.getElementById('recap-filter-ta');
       if (recapFilterTa) {
         const currentVal = recapFilterTa.value || 'ALL';
-        recapFilterTa.innerHTML = `<option value="ALL">Semua TA</option>` + allYears.map(y => `<option value="${sanitizeHTML(y.name)}" ${y.name === currentVal ? 'selected' : ''}>TA ${sanitizeHTML(y.name)}</option>`).join('');
+        recapFilterTa.innerHTML = `<option value="ALL">Semua TA</option>` + allYears.map(y => `<option value="${escapeAttr(y.name)}" ${y.name === currentVal ? 'selected' : ''}>TA ${sanitizeHTML(y.name)}</option>`).join('');
       }
       const createBillTaFilter = document.getElementById('create-bill-ta-filter');
       if (createBillTaFilter) {
         const activeOnly = activeYears.length > 0 ? activeYears : allYears;
         const currentVal = createBillTaFilter.value || currentAcademicYear;
-        createBillTaFilter.innerHTML = activeOnly.map(y => `<option value="${sanitizeHTML(y.name)}" ${y.name === currentVal ? 'selected' : ''}>TA ${sanitizeHTML(y.name)}</option>`).join('');
+        createBillTaFilter.innerHTML = activeOnly.map(y => `<option value="${escapeAttr(y.name)}" ${y.name === currentVal ? 'selected' : ''}>TA ${sanitizeHTML(y.name)}</option>`).join('');
       }
       const createBillTaFilterStudent = document.getElementById('create-bill-ta-filter-student');
       if (createBillTaFilterStudent) {
         const activeOnly = activeYears.length > 0 ? activeYears : allYears;
         const currentVal = createBillTaFilterStudent.value || currentAcademicYear;
-        createBillTaFilterStudent.innerHTML = activeOnly.map(y => `<option value="${sanitizeHTML(y.name)}" ${y.name === currentVal ? 'selected' : ''}>TA ${sanitizeHTML(y.name)}</option>`).join('');
+        createBillTaFilterStudent.innerHTML = activeOnly.map(y => `<option value="${escapeAttr(y.name)}" ${y.name === currentVal ? 'selected' : ''}>TA ${sanitizeHTML(y.name)}</option>`).join('');
       }
       const addStudentTa = document.getElementById('add-student-ta');
       if (addStudentTa) {
         const activeOnly = activeYears.length > 0 ? activeYears : allYears;
-        addStudentTa.innerHTML = activeOnly.map(y => `<option value="${sanitizeHTML(y.name)}" ${y.name === currentAcademicYear ? 'selected' : ''}>TA ${sanitizeHTML(y.name)}</option>`).join('');
+        addStudentTa.innerHTML = activeOnly.map(y => `<option value="${escapeAttr(y.name)}" ${y.name === currentAcademicYear ? 'selected' : ''}>TA ${sanitizeHTML(y.name)}</option>`).join('');
       }
       const vhistTa = document.getElementById('vhist-filter-ta');
       if (vhistTa) {
         const cur = vhistTa.value || 'ALL';
-        vhistTa.innerHTML = `<option value="ALL">Semua TA</option>` + allYears.map(y => `<option value="${sanitizeHTML(y.name)}" ${y.name === cur ? 'selected' : ''}>TA ${sanitizeHTML(y.name)}</option>`).join('');
+        vhistTa.innerHTML = `<option value="ALL">Semua TA</option>` + allYears.map(y => `<option value="${escapeAttr(y.name)}" ${y.name === cur ? 'selected' : ''}>TA ${sanitizeHTML(y.name)}</option>`).join('');
       }
       const discountFilterClass = document.getElementById('discount-filter-class');
       if (discountFilterClass) {
         const cur = discountFilterClass.value || 'ALL';
         const classes = [...new Set(students.filter(s => s.discountType && s.discountType !== 'none').map(s => s.class))].sort();
-        discountFilterClass.innerHTML = `<option value="ALL">Semua Kelas</option>` + classes.map(c => `<option value="${sanitizeHTML(c)}" ${c === cur ? 'selected' : ''}>${sanitizeHTML(c)}</option>`).join('');
+        discountFilterClass.innerHTML = `<option value="ALL">Semua Kelas</option>` + classes.map(c => `<option value="${escapeAttr(c)}" ${c === cur ? 'selected' : ''}>${sanitizeHTML(c)}</option>`).join('');
       }
       const verifFilterClass = document.getElementById('verif-filter-class');
       if (verifFilterClass) {
         const cur = verifFilterClass.value || 'ALL';
         const classes = [...new Set(bills.filter(b => b.status === STATUS.PENDING || b.status === STATUS.PARTIAL || (b.installmentPlan && b.installments && b.installments.some(i => i.status === STATUS.PENDING))).map(b => b.studentClass))].sort();
-        verifFilterClass.innerHTML = `<option value="ALL">Semua Kelas</option>` + classes.map(c => `<option value="${sanitizeHTML(c)}" ${c === cur ? 'selected' : ''}>${sanitizeHTML(c)}</option>`).join('');
+        verifFilterClass.innerHTML = `<option value="ALL">Semua Kelas</option>` + classes.map(c => `<option value="${escapeAttr(c)}" ${c === cur ? 'selected' : ''}>${sanitizeHTML(c)}</option>`).join('');
       }
       const recapFilterClass = document.getElementById('recap-filter-class');
       if (recapFilterClass) {
@@ -2542,9 +2592,10 @@
         let source = students;
         if (filterTa !== 'ALL') source = source.filter(s => s.academicYear === filterTa);
         const classes = [...new Set(source.map(s => s.class))].sort();
-        recapFilterClass.innerHTML = `<option value="ALL">Semua Kelas</option>` + classes.map(c => `<option value="${sanitizeHTML(c)}" ${c === cur ? 'selected' : ''}>${sanitizeHTML(c)}</option>`).join('');
+        recapFilterClass.innerHTML = `<option value="ALL">Semua Kelas</option>` + classes.map(c => `<option value="${escapeAttr(c)}" ${c === cur ? 'selected' : ''}>${sanitizeHTML(c)}</option>`).join('');
       }
     }
+    
     function setAcademicYear(year) {
       currentAcademicYear = year;
       const globalSelector = document.getElementById('global-academic-year-selector');
@@ -2557,7 +2608,21 @@
       else if (currentTab === 'kelola-akun-siswa') renderStudentAccountsView();
       else if (currentTab === 'kelola-potongan') renderDiscountManagement();
     }
-    function setStudentAcademicYear(year) { currentStudentAcademicYear = year; renderStudentBills(); }
+    
+    // ============================================================
+    // PERBAIKAN #4: setStudentAcademicYear - Simpan preferensi TA siswa di localStorage
+    // ============================================================
+    function setStudentAcademicYear(year) { 
+      currentStudentAcademicYear = year; 
+      // PERBAIKAN: Simpan preferensi TA per siswa
+      if (currentUser && currentUser.role === 'siswa') {
+        const prefs = JSON.parse(localStorage.getItem(STUDENT_TA_PREF_KEY) || '{}');
+        prefs[currentUser.nisn] = year;
+        localStorage.setItem(STUDENT_TA_PREF_KEY, JSON.stringify(prefs));
+      }
+      renderStudentBills(); 
+    }
+    
     function renderTAList() {
       const container = document.getElementById('ta-list-container');
       if (!container) return;
@@ -2590,15 +2655,16 @@
               <div class="p-2.5 rounded-xl bg-slate-100"><p class="text-[9px] text-slate-500 uppercase font-bold">Pelunasan</p><p class="text-sm font-black text-slate-900 mt-0.5">${paidCount}/${totalBills}</p></div>
             </div>
             <div class="flex gap-2 pt-3 border-t border-emerald-500/15">
-              <button onclick="openEditTAModal('${ta.id}')" class="flex-1 py-2 btn-secondary text-xs rounded-xl flex items-center justify-center gap-1.5"><i class="fa-solid fa-pen"></i> Edit</button>
-              <button onclick="toggleTAActive('${ta.id}')" class="flex-1 py-2 ${ta.isActive ? 'bg-rose-500/10 hover:bg-rose-500/20 text-rose-600' : 'bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-600'} font-bold text-xs rounded-xl flex items-center justify-center gap-1.5">
+              <button onclick="openEditTAModal('${escapeAttr(ta.id)}')" class="flex-1 py-2 btn-secondary text-xs rounded-xl flex items-center justify-center gap-1.5"><i class="fa-solid fa-pen"></i> Edit</button>
+              <button onclick="toggleTAActive('${escapeAttr(ta.id)}')" class="flex-1 py-2 ${ta.isActive ? 'bg-rose-500/10 hover:bg-rose-500/20 text-rose-600' : 'bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-600'} font-bold text-xs rounded-xl flex items-center justify-center gap-1.5">
                 <i class="fa-solid ${ta.isActive ? 'fa-pause' : 'fa-play'}"></i> ${ta.isActive ? 'Nonaktifkan' : 'Aktifkan'}
               </button>
-              <button onclick="deleteTA('${ta.id}')" class="py-2 px-3 btn-danger text-xs rounded-xl"><i class="fa-solid fa-trash"></i></button>
+              <button onclick="deleteTA('${escapeAttr(ta.id)}')" class="py-2 px-3 btn-danger text-xs rounded-xl"><i class="fa-solid fa-trash"></i></button>
             </div>
           </div>`;
       }).join('');
     }
+    
     function openAddTAModal() {
       document.getElementById('add-ta-name').value = '';
       document.getElementById('add-ta-start').value = '';
@@ -2606,7 +2672,9 @@
       document.getElementById('add-ta-active').checked = true;
       document.getElementById('add-ta-modal').classList.remove('hidden');
     }
+    
     function closeAddTAModal() { document.getElementById('add-ta-modal').classList.add('hidden'); }
+    
     function handleAddTASubmit(e) {
       e.preventDefault();
       const name = validateInput(document.getElementById('add-ta-name').value.trim(), 'text');
@@ -2621,6 +2689,7 @@
       closeAddTAModal();
       showToast(`TA ${name} ditambahkan!`, "success");
     }
+    
     function openEditTAModal(taId) {
       const ta = academicYears.find(t => t.id === taId);
       if (!ta) return;
@@ -2631,7 +2700,9 @@
       document.getElementById('edit-ta-active').checked = ta.isActive;
       document.getElementById('edit-ta-modal').classList.remove('hidden');
     }
+    
     function closeEditTAModal() { document.getElementById('edit-ta-modal').classList.add('hidden'); }
+    
     function handleEditTASubmit(e) {
       e.preventDefault();
       const taId = document.getElementById('edit-ta-id').value;
@@ -2647,6 +2718,7 @@
       closeEditTAModal();
       showToast(`TA ${ta.name} diperbarui!`, "success");
     }
+    
     async function toggleTAActive(taId) {
       const ta = academicYears.find(t => t.id === taId);
       if (!ta) return;
@@ -2658,6 +2730,7 @@
       } else { ta.isActive = true; showToast(`TA ${ta.name} diaktifkan!`, "success"); }
       saveToFirebase('academicYears', academicYears);
     }
+    
     async function deleteTA(taId) {
       const ta = academicYears.find(t => t.id === taId);
       if (!ta) return;
@@ -2669,29 +2742,33 @@
       saveToFirebase('academicYears', academicYears);
       showToast(`TA ${ta.name} dihapus`, "warning");
     }
+    
     function populateAllClassFilters() {
       const uniqueClasses = [...new Set(students.map(s => s.class))].sort();
       const populateSelect = (selectId, labelPrefix = 'Semua Kelas') => {
         const select = document.getElementById(selectId);
         if (!select) return;
         const currentValue = select.value || 'ALL';
-        select.innerHTML = `<option value="ALL">${labelPrefix}</option>` + uniqueClasses.map(c => `<option value="${sanitizeHTML(c)}">${sanitizeHTML(c)}</option>`).join('');
+        select.innerHTML = `<option value="ALL">${labelPrefix}</option>` + uniqueClasses.map(c => `<option value="${escapeAttr(c)}">${sanitizeHTML(c)}</option>`).join('');
         if (currentValue === 'ALL' || uniqueClasses.includes(currentValue)) select.value = currentValue;
       };
       populateSelect('student-acc-filter-class');
       populateSelect('admin-filter-class');
     }
+    
     function openPromoteStudentsModal() {
       const allYears = getAllAcademicYearsSorted();
       const fromSelect = document.getElementById('promote-from-ta');
       const toSelect = document.getElementById('promote-to-ta');
-      fromSelect.innerHTML = allYears.map(y => `<option value="${sanitizeHTML(y.name)}">TA ${sanitizeHTML(y.name)} ${y.isActive ? '(Aktif)' : ''}</option>`).join('');
-      toSelect.innerHTML = allYears.map(y => `<option value="${sanitizeHTML(y.name)}">TA ${sanitizeHTML(y.name)} ${y.isActive ? '(Aktif)' : ''}</option>`).join('');
+      fromSelect.innerHTML = allYears.map(y => `<option value="${escapeAttr(y.name)}">TA ${sanitizeHTML(y.name)} ${y.isActive ? '(Aktif)' : ''}</option>`).join('');
+      toSelect.innerHTML = allYears.map(y => `<option value="${escapeAttr(y.name)}">TA ${sanitizeHTML(y.name)} ${y.isActive ? '(Aktif)' : ''}</option>`).join('');
       if (allYears.length >= 2) { fromSelect.value = allYears[allYears.length - 1].name; toSelect.value = allYears[0].name; }
       renderPromoteStudentList();
       document.getElementById('promote-students-modal').classList.remove('hidden');
     }
+    
     function closePromoteStudentsModal() { document.getElementById('promote-students-modal').classList.add('hidden'); }
+    
     function renderPromoteStudentList() {
       const fromTa = document.getElementById('promote-from-ta').value;
       const list = document.getElementById('promote-student-list');
@@ -2701,7 +2778,7 @@
       if (sourceStudents.length === 0) { list.innerHTML = `<p class="text-[11px] text-slate-500 italic text-center py-3">Tidak ada siswa di TA ini</p>`; return; }
       list.innerHTML = sourceStudents.map(s => `
         <div class="flex items-center gap-2 p-2 rounded-lg bg-slate-100">
-          <input type="checkbox" class="promote-checkbox w-4 h-4 accent-purple-500" value="${sanitizeHTML(s.nisn)}" checked>
+          <input type="checkbox" class="promote-checkbox w-4 h-4 accent-purple-500" value="${escapeAttr(s.nisn)}" checked>
           <img src="${getUserAvatar(s)}" class="w-6 h-6 rounded-full bg-slate-200 object-cover" alt="">
           <div class="flex-1 min-w-0">
             <p class="text-[11px] font-bold text-slate-900 truncate">${sanitizeHTML(s.name)}</p>
@@ -2710,6 +2787,7 @@
           ${getDiscountLabel(s) ? renderDiscountBadge(s, true) : ''}
         </div>`).join('');
     }
+    
     async function confirmPromoteStudents() {
       const fromTa = document.getElementById('promote-from-ta').value;
       const toTa = document.getElementById('promote-to-ta').value;
@@ -2728,6 +2806,7 @@
       closePromoteStudentsModal();
       showToast(`${selectedNisn.length} siswa berhasil dipromosikan ke TA ${toTa}!`, "success");
     }
+    
     function openAddStudentModal() {
       document.getElementById('add-student-nisn').value = "";
       document.getElementById('add-student-name').value = "";
@@ -2740,7 +2819,9 @@
       renderAcademicYearSelectors();
       document.getElementById('add-student-modal').classList.remove('hidden');
     }
+    
     function closeAddStudentModal() { document.getElementById('add-student-modal').classList.add('hidden'); }
+    
     function handleAddStudentSubmit(e) {
       e.preventDefault();
       const nisn = validateInput(document.getElementById('add-student-nisn').value.trim(), 'nisn');
@@ -2760,6 +2841,7 @@
       const discountMsg = discountType !== 'none' ? ` dengan potongan ${DISCOUNT_CATEGORIES[discountType].label} ${discountPercent}%` : '';
       showToast(`Akun ${name} ditambahkan${discountMsg}!`, "success");
     }
+    
     function openEditDiscountModal(nisn) {
       const student = students.find(s => s.nisn === nisn);
       if (!student) return;
@@ -2772,7 +2854,9 @@
       toggleEditDiscountFields();
       document.getElementById('edit-discount-modal').classList.remove('hidden');
     }
+    
     function closeEditDiscountModal() { document.getElementById('edit-discount-modal').classList.add('hidden'); }
+    
     // ============================================================
     // PERBAIKAN #3: applyDiscountToUnpaidBills - Konfirmasi eksplisit sebelum mengubah data terbayar
     // ============================================================
@@ -2786,7 +2870,6 @@
       const student = students.find(s => s.nisn === nisn);
       if (!student) return;
       const oldType = student.discountType, oldPercent = student.discountPercent;
-      // PERBAIKAN: Cek apakah ada tagihan yang sudah terbayar yang akan terpengaruh
       const affectedBills = bills.filter(b => {
         if (b.studentNisn !== nisn) return false;
         const effStatus = getBillEffectiveStatus(b);
@@ -2814,6 +2897,7 @@
       const catLabel = discountType !== 'none' ? `${DISCOUNT_CATEGORIES[discountType].label} ${discountPercent}%` : 'Tanpa Potongan';
       showToast(`Potongan ${student.name} diperbarui: ${catLabel}`, "success");
     }
+    
     function applyDiscountToUnpaidBills(nisn) {
       const student = students.find(s => s.nisn === nisn);
       if (!student) return;
@@ -2825,11 +2909,9 @@
         const original = b.originalAmount || b.amount;
         const { finalAmount, discountAmount } = calculateDiscountedAmount(original, student);
         const currentPaid = b.paidAmount || 0;
-        // PERBAIKAN: Jika sudah terbayar melebihi nominal baru, pertahankan paidAmount asli dan tandai sebagai lunas
         if (currentPaid > 0 && finalAmount <= currentPaid) {
           warningCount++;
           b.amount = finalAmount;
-          // JANGAN ubah paidAmount - pertahankan pembayaran yang sudah masuk
           b.discountAmount = discountAmount;
           b.originalAmount = original;
           if (discountAmount > 0) {
@@ -2870,6 +2952,7 @@
         showToast(`Perhatian: ${warningCount} tagihan sudah terbayar melebihi nominal baru. Status disesuaikan otomatis.`, "warning");
       }
     }
+    
     function renderDiscountManagement() {
       const filterTa = document.getElementById('discount-filter-ta')?.value || 'ALL';
       const filterClass = document.getElementById('discount-filter-class')?.value || 'ALL';
@@ -2905,12 +2988,13 @@
             <td class="py-3 px-4"><span class="text-lg font-black text-purple-600">${s.discountPercent}%</span></td>
             <td class="py-3 px-4 text-slate-500 text-[11px] max-w-[200px] truncate">${sanitizeHTML(s.discountNote || '-')}</td>
             <td class="py-3 px-4 text-right space-x-1">
-              <button onclick="openEditDiscountModal('${s.nisn}')" class="p-1.5 btn-purple rounded-lg" title="Edit Potongan"><i class="fa-solid fa-pen"></i></button>
-              <button onclick="removeStudentDiscount('${s.nisn}')" class="p-1.5 btn-danger rounded-lg" title="Hapus Potongan"><i class="fa-solid fa-xmark"></i></button>
+              <button onclick="openEditDiscountModal('${escapeAttr(s.nisn)}')" class="p-1.5 btn-purple rounded-lg" title="Edit Potongan"><i class="fa-solid fa-pen"></i></button>
+              <button onclick="removeStudentDiscount('${escapeAttr(s.nisn)}')" class="p-1.5 btn-danger rounded-lg" title="Hapus Potongan"><i class="fa-solid fa-xmark"></i></button>
             </td>
           </tr>`;
       }).join('');
     }
+    
     async function removeStudentDiscount(nisn) {
       const student = students.find(s => s.nisn === nisn);
       if (!student) return;
@@ -2921,6 +3005,7 @@
       applyDiscountToUnpaidBills(nisn);
       showToast(`Potongan ${student.name} dihapus`, "warning");
     }
+    
     function setAuthRole(role) {
       currentAuthRole = role;
       const btnSiswa = document.getElementById('role-toggle-siswa');
@@ -2933,6 +3018,7 @@
         btnSiswa.className = "flex-1 py-2 rounded-lg text-xs font-bold transition-all text-slate-500 hover:text-slate-700 focus:outline-none";
       }
     }
+    
     function handleLogin(e) {
       e.preventDefault();
       const identifier = validateInput(document.getElementById('login-identifier').value.trim(), 'text');
@@ -2943,6 +3029,13 @@
         if (found) {
           currentUser = { ...found, role: 'siswa' };
           localStorage.setItem(SESSION_KEY, JSON.stringify(currentUser));
+          // PERBAIKAN: Muat preferensi TA siswa dari localStorage
+          const prefs = JSON.parse(localStorage.getItem(STUDENT_TA_PREF_KEY) || '{}');
+          if (prefs[found.nisn]) {
+            currentStudentAcademicYear = prefs[found.nisn];
+          } else {
+            currentStudentAcademicYear = DEFAULT_ACADEMIC_YEAR;
+          }
           showToast(`Selamat Datang, ${found.name}!`, 'success');
           setupLoggedInState();
         } else showToast("Username/Password Salah!", "error");
@@ -2956,6 +3049,7 @@
         } else { showToast("Username/Password Salah!", "error"); }
       }
     }
+    
     function checkSession() {
       const savedUser = localStorage.getItem(SESSION_KEY);
       if (savedUser) {
@@ -2971,6 +3065,13 @@
             const found = students.find(s => s.nisn === currentUser.nisn);
             if (!found) { logout(); return; }
             currentUser = { ...found, role: 'siswa' };
+            // PERBAIKAN: Muat preferensi TA siswa
+            const prefs = JSON.parse(localStorage.getItem(STUDENT_TA_PREF_KEY) || '{}');
+            if (prefs[found.nisn]) {
+              currentStudentAcademicYear = prefs[found.nisn];
+            } else {
+              currentStudentAcademicYear = DEFAULT_ACADEMIC_YEAR;
+            }
           } else {
             const currentAdmin = admins.find(a => a.nik === currentUser.nik);
             if (!currentAdmin) { logout(); return; }
@@ -2980,6 +3081,7 @@
         } catch (e) { localStorage.removeItem(SESSION_KEY); setupLoggedOutState(); }
       } else setupLoggedOutState();
     }
+    
     function logout() {
       closeMobileMenu();
       sessionChecked = false;
@@ -2988,7 +3090,7 @@
       localStorage.removeItem(SESSION_KEY);
       currentFilterTab = 'ALL';
       currentAcademicYear = 'ALL';
-      currentStudentAcademicYear = DEFAULT_ACADEMIC_YEAR;
+      // PERBAIKAN: Jangan reset currentStudentAcademicYear ke default, biarkan preferensi tersimpan
       activeCheckoutBill = null; activeInstallmentIndex = null;
       tempAvatarBase64 = "";
       currentTab = 'tagihan-siswa';
@@ -3002,6 +3104,7 @@
       document.getElementById('login-password').value = '';
       setAuthRole('siswa');
     }
+    
     function setupLoggedInState() {
       document.body.classList.remove('auth-mode');
       document.getElementById('auth-section').classList.add('hidden');
@@ -3032,6 +3135,7 @@
       renderMobileMenu();
       applySidebarState();
     }
+    
     function setupLoggedOutState() {
       document.body.classList.add('auth-mode');
       const desktopSidebar = document.getElementById('app-sidebar');
@@ -3060,6 +3164,7 @@
         if (modal) modal.classList.add('hidden');
       });
     }
+    
     function switchTab(tabKey) {
       const allTabs = ['tagihan-siswa', 'riwayat-siswa', 'dashboard-admin', 'kelola-ta', 'kelola-akun-siswa', 'kelola-tagihan', 'kelola-potongan', 'kelola-admin', 'verifikasi-pembayaran', 'riwayat-verifikasi', 'laporan-rekap', 'pengaturan-profil'];
       currentTab = tabKey;
@@ -3091,13 +3196,14 @@
       const isMobile = window.innerWidth < 768;
       window.scrollTo({ top: 0, behavior: isMobile ? 'auto' : 'smooth' });
     }
+    
     function renderMobileMenu() {
       const container = document.getElementById('mobile-menu-container');
       if (!container) return;
       if (currentUser.role === 'siswa') {
         container.innerHTML = `
           <button onclick="switchTab('tagihan-siswa')" data-tab="tagihan-siswa" class="mobile-menu-btn w-full text-left px-3 py-2.5 rounded-xl text-xs font-bold text-slate-700 hover:bg-emerald-500/10 flex items-center space-x-2"><i class="fa-solid fa-receipt w-5"></i><span>Tagihan Saya</span></button>
-          <button onclick="switchTab('riwayat-siswa')" data-tab="riwayat-siswa" class="mobile-menu-btn w-full text-left px-3 py-2.5 rounded-xl text-xs font-bold text-slate-700 hover:bg-emerald-500/10 flex  items-center space-x-2"><i class="fa-solid fa-clock-rotate-left w-5"></i><span>Riwayat Transaksi</span></button>
+          <button onclick="switchTab('riwayat-siswa')" data-tab="riwayat-siswa" class="mobile-menu-btn w-full text-left px-3 py-2.5 rounded-xl text-xs font-bold text-slate-700 hover:bg-emerald-500/10 flex   items-center space-x-2"><i class="fa-solid fa-clock-rotate-left w-5"></i><span>Riwayat Transaksi</span></button>
           <button onclick="switchTab('pengaturan-profil')" data-tab="pengaturan-profil" class="mobile-menu-btn w-full text-left px-3 py-2.5 rounded-xl text-xs font-bold text-slate-700 hover:bg-emerald-500/10 flex items-center space-x-2"><i class="fa-solid fa-sliders w-5"></i><span>Pengaturan Akun</span></button>`;
       } else {
         container.innerHTML = `
@@ -3109,17 +3215,19 @@
           <button onclick="switchTab('kelola-admin')" data-tab="kelola-admin" class="mobile-menu-btn w-full text-left px-3 py-2.5 rounded-xl text-xs font-bold text-slate-700 hover:bg-emerald-500/10 flex items-center space-x-2"><i class="fa-solid fa-user-shield w-5"></i><span>Akun Bendahara</span></button>
           <button onclick="switchTab('verifikasi-pembayaran')" data-tab="verifikasi-pembayaran" class="mobile-menu-btn w-full text-left px-3 py-2.5 rounded-xl text-xs font-bold text-slate-700  hover:bg-emerald-500/10 flex items-center space-x-2"><i class="fa-solid fa-list-check w-5"></i><span>Verifikasi</span></button>
           <button onclick="switchTab('riwayat-verifikasi')" data-tab="riwayat-verifikasi" class="mobile-menu-btn w-full text-left px-3 py-2.5 rounded-xl text-xs font-bold text-slate-700 hover:bg-emerald-500/10 flex items-center space-x-2"><i class="fa-solid fa-clipboard-check w-5"></i><span>Riwayat Verifikasi</span></button>
-          <button onclick="switchTab('laporan-rekap')" data-tab="laporan-rekap" class="mobile-menu-btn w-full text-left px-3 py-2.5 rounded-xl text-xs font-bold text-slate-700 hover:bg-emerald-500/10  flex items-center space-x-2"><i class="fa-solid fa-file-excel w-5"></i><span>Laporan</span></button>
+          <button onclick="switchTab('laporan-rekap')" data-tab="laporan-rekap" class="mobile-menu-btn w-full text-left px-3 py-2.5 rounded-xl text-xs font-bold text-slate-700 hover:bg-emerald-500/10   flex items-center space-x-2"><i class="fa-solid fa-file-excel w-5"></i><span>Laporan</span></button>
           <button onclick="switchTab('pengaturan-profil')" data-tab="pengaturan-profil" class="mobile-menu-btn w-full text-left px-3 py-2.5 rounded-xl text-xs font-bold text-slate-700 hover:bg-emerald-500/10 flex items-center space-x-2"><i class="fa-solid fa-sliders w-5"></i><span>Pengaturan</span></button>`;
       }
       updateMobileMenuActiveState();
     }
+    
     function updateMobileMenuActiveState() {
       document.querySelectorAll('.mobile-menu-btn').forEach(btn => {
         if (btn.getAttribute('data-tab') === currentTab) btn.classList.add('mobile-menu-btn-active');
         else btn.classList.remove('mobile-menu-btn-active');
       });
     }
+    
     function filterStudentBills(type) {
       currentFilterTab = type;
       const btnAll = document.getElementById('btn-filter-bill-all');
@@ -3133,6 +3241,7 @@
       if (activeBtn) activeBtn.className = "filter-btn filter-btn-active px-4 py-2.5 rounded-xl text-xs font-bold";
       renderStudentBills();
     }
+    
     function renderStudentBills() {
       const container = document.getElementById('student-bills-grid');
       if (!container || !currentUser) return;
@@ -3159,23 +3268,23 @@
             <div class="mt-2 p-3 rounded-xl bg-indigo-500/10 border border-indigo-500/20">
               <div class="flex items-center justify-between mb-2">
                 <span class="text-[10px] font-bold text-indigo-600 flex items-center gap-1"><i class="fa-solid fa-layer-group"></i> Cicilan ${progress.paid}/${progress.total}</span>
-                <button onclick="openInstallmentDetailModal('${b.id}')" class="text-[10px] text-indigo-600 hover:text-indigo-700 font-bold">Detail <i class="fa-solid fa-chevron-right text-[8px]"></i></button>
+                <button onclick="openInstallmentDetailModal('${escapeAttr(b.id)}')" class="text-[10px] text-indigo-600 hover:text-indigo-700 font-bold">Detail <i class="fa-solid fa-chevron-right text-[8px]"></i></button>
               </div>
               <div class="installment-progress-bar"><div class="installment-progress-fill" style="width: ${percent}%"></div></div>
               <p class="text-[9px] text-slate-500 mt-1.5">Terbayar: <strong class="text-emerald-600">${formatRupiah(progress.paidAmount)}</strong> / ${formatRupiah(b.amount)}</p>
             </div>`;
           if (effStatus === STATUS.UNPAID) {
             statusBadge = `<span class="badge badge-indigo"><i class="fa-solid fa-layer-group mr-1"></i>CICILAN</span>`;
-            actionBtn = `<button onclick="openCheckoutModal('${b.id}')" class="w-full py-2.5 btn-indigo text-xs rounded-xl flex items-center justify-center gap-1.5"><i class="fa-solid fa-credit-card"></i> Bayar Cicilan 1</button>`;
+            actionBtn = `<button onclick="openCheckoutModal('${escapeAttr(b.id)}')" class="w-full py-2.5 btn-indigo text-xs rounded-xl flex items-center justify-center gap-1.5"><i class="fa-solid fa-credit-card"></i> Bayar Cicilan 1</button>`;
           } else if (effStatus === STATUS.INSTALLMENT) {
             statusBadge = `<span class="badge badge-indigo"><i class="fa-solid fa-layer-group mr-1"></i>CICILAN ${progress.paid}/${progress.total}</span>`;
-            actionBtn = `<button onclick="openCheckoutModal('${b.id}')" class="w-full py-2.5 btn-indigo text-xs rounded-xl flex items-center justify-center gap-1.5"><i class="fa-solid fa-credit-card"></i> Bayar Cicilan ${progress.paid + 1}</button>`;
+            actionBtn = `<button onclick="openCheckoutModal('${escapeAttr(b.id)}')" class="w-full py-2.5 btn-indigo text-xs rounded-xl flex items-center justify-center gap-1.5"><i class="fa-solid fa-credit-card"></i> Bayar Cicilan ${progress.paid + 1}</button>`;
           } else if (effStatus === STATUS.PENDING) {
             statusBadge = `<span class="badge badge-warning">CICILAN VERIFIKASI</span>`;
             actionBtn = `<button disabled class="w-full py-2.5 bg-slate-200 text-amber-600 font-bold text-xs rounded-xl cursor-not-allowed">Proses Pengecekan</button>`;
           } else {
             statusBadge = `<span class="badge badge-success">CICILAN LUNAS</span>`;
-            actionBtn = `<button onclick="openReceiptModal('${b.id}')" class="w-full py-2.5 btn-secondary text-xs rounded-xl flex items-center justify-center gap-1.5"><i class="fa-solid fa-file-invoice"></i> Lihat Kuitansi</button>`;
+            actionBtn = `<button onclick="openReceiptModal('${escapeAttr(b.id)}')" class="w-full py-2.5 btn-secondary text-xs rounded-xl flex items-center justify-center gap-1.5"><i class="fa-solid fa-file-invoice"></i> Lihat Kuitansi</button>`;
           }
         } else {
           if (effStatus === STATUS.PARTIAL) {
@@ -3195,18 +3304,18 @@
                 </div>
               </div>`;
             statusBadge = `<span class="badge badge-amber"><i class="fa-solid fa-coins mr-1"></i>PARSIAL</span>`;
-            actionBtn = `<button onclick="openCheckoutModal('${b.id}')" class="w-full py-2.5 btn-amber text-xs rounded-xl flex items-center justify-center gap-1.5"><i class="fa-solid fa-coins"></i> Bayar Sisa (${formatRupiah(remaining)})</button>`;
+            actionBtn = `<button onclick="openCheckoutModal('${escapeAttr(b.id)}')" class="w-full py-2.5 btn-amber text-xs rounded-xl flex items-center justify-center gap-1.5"><i class="fa-solid fa-coins"></i> Bayar Sisa (${formatRupiah(remaining)})</button>`;
           } else if (effStatus === STATUS.PENDING) {
             statusBadge = `<span class="badge badge-warning">MENUNGGU VERIFIKASI</span>`;
             actionBtn = `<button disabled class="w-full py-2.5 bg-slate-200 text-amber-600 font-bold text-xs rounded-xl cursor-not-allowed">Proses Pengecekan</button>`;
           } else if (effStatus === STATUS.PAID) {
             statusBadge = `<span class="badge badge-success">LUNAS</span>`;
-            actionBtn = `<button onclick="openReceiptModal('${b.id}')" class="w-full py-2.5 btn-secondary text-xs rounded-xl flex items-center justify-center gap-1.5"><i class="fa-solid fa-file-invoice"></i> Lihat Kuitansi</button>`;
+            actionBtn = `<button onclick="openReceiptModal('${escapeAttr(b.id)}')" class="w-full py-2.5 btn-secondary text-xs rounded-xl flex items-center justify-center gap-1.5"><i class="fa-solid fa-file-invoice"></i> Lihat Kuitansi</button>`;
           } else {
             actionBtn = `
               <div class="grid grid-cols-2 gap-2">
-                <button onclick="openCheckoutModal('${b.id}', 'full')" class="py-2.5 btn-primary text-xs rounded-xl flex items-center justify-center gap-1"><i class="fa-solid fa-credit-card"></i> Bayar Penuh</button>
-                <button onclick="openCheckoutModal('${b.id}', 'free')" class="py-2.5 btn-amber text-xs rounded-xl flex items-center justify-center gap-1"><i class="fa-solid fa-coins"></i> Nominal Bebas</button>
+                <button onclick="openCheckoutModal('${escapeAttr(b.id)}', 'full')" class="py-2.5 btn-primary text-xs rounded-xl flex items-center justify-center gap-1"><i class="fa-solid fa-credit-card"></i> Bayar Penuh</button>
+                <button onclick="openCheckoutModal('${escapeAttr(b.id)}', 'free')" class="py-2.5 btn-amber text-xs rounded-xl flex items-center justify-center gap-1"><i class="fa-solid fa-coins"></i> Nominal Bebas</button>
               </div>`;
           }
         }
@@ -3237,6 +3346,7 @@
           </div>`;
       }).join('');
     }
+    
     // ============================================================
     // PERBAIKAN #3: renderStudentHistory - Default status ke PENDING (bukan PAID)
     // ============================================================
@@ -3249,14 +3359,13 @@
         if (filterTa !== 'ALL' && b.academicYear !== filterTa) return;
         if (b.installmentPlan && b.installments) {
           b.installments.forEach(inst => {
-            if (inst.status === STATUS.PAID || inst.status === STATUS.PENDING) {
+            if (inst.status === STATUS.PAID || inst.status === STATUS.PENDING || inst.status === STATUS.REJECTED) {
               transactions.push({ trxId: inst.trxId || 'PENDING', academicYear: b.academicYear, title: `${b.title} (Cicilan ${inst.number}/${b.installments.length})`, method: inst.method || '-', amount: inst.amount, paidDate: inst.paidDate || '-', status: inst.status, billId: b.id, isInstallment: true, installmentNumber: inst.number });
             }
           });
         } else {
           if (b.paymentHistory && b.paymentHistory.length > 0) {
             b.paymentHistory.forEach((ph, idx) => {
-              // PERBAIKAN #3: Default ke STATUS.PENDING jika undefined (lebih aman)
               transactions.push({ trxId: ph.trxId || `PARTIAL-${idx+1}`, academicYear: b.academicYear, title: `${b.title} (Parsial ${idx+1}/${b.paymentHistory.length})`, method: ph.method || '-', amount: ph.amount, paidDate: ph.paidDate || '-', status: ph.status || STATUS.PENDING, billId: b.id, isInstallment: false, isPartial: true });
             });
           } else {
@@ -3278,7 +3387,13 @@
           <div class="flex flex-col items-center gap-2"><i class="fa-solid fa-clock-rotate-left text-3xl text-slate-400"></i><p>Belum ada riwayat transaksi.</p></div></td></tr>`;
         return;
       }
-      tbody.innerHTML = transactions.map(t => `
+      tbody.innerHTML = transactions.map(t => {
+        let statusBadge = '';
+        if (t.status === STATUS.PAID) statusBadge = '<span class="badge badge-success">BERHASIL</span>';
+        else if (t.status === STATUS.REJECTED) statusBadge = '<span class="badge badge-danger">DITOLAK</span>';
+        else statusBadge = '<span class="badge badge-warning">VERIFIKASI</span>';
+        
+        return `
         <tr>
           <td class="py-3 px-4 font-mono font-bold text-emerald-600">${sanitizeHTML(t.trxId)}</td>
           <td class="py-3 px-4 text-emerald-600 font-semibold text-[10px]">TA ${sanitizeHTML(t.academicYear)}</td>
@@ -3286,11 +3401,12 @@
           <td class="py-3 px-4 text-slate-600">${sanitizeHTML(t.method)}</td>
           <td class="py-3 px-4 font-bold text-emerald-600">${formatRupiah(t.amount)}</td>
           <td class="py-3 px-4 text-slate-500">${sanitizeHTML(t.paidDate)}</td>
-          <td class="py-3 px-4">${t.status === STATUS.PAID ? '<span class="badge badge-success">BERHASIL</span>' : '<span class="badge badge-warning">VERIFIKASI</span>'}</td>
-          <td class="py-3 px-4 text-right">${t.status === STATUS.PAID ? `<button onclick="openReceiptModal('${t.billId}', ${t.isInstallment ? t.installmentNumber : 'null'})" class="p-1.5 btn-secondary rounded-lg"><i class="fa-solid fa-print"></i></button>` : '<span class="text-slate-400 text-[10px]">-</span>'}</td>
+          <td class="py-3 px-4">${statusBadge}</td>
+          <td class="py-3 px-4 text-right">${t.status === STATUS.PAID ? `<button onclick="openReceiptModal('${escapeAttr(t.billId)}', ${t.isInstallment ? t.installmentNumber : 'null'})" class="p-1.5 btn-secondary rounded-lg"><i class="fa-solid fa-print"></i></button>` : '<span class="text-slate-400 text-[10px]">-</span>'}</td>
         </tr>
-      `).join('');
+      `}).join('');
     }
+    
     function setPaymentMode(mode) {
       currentPaymentMode = mode;
       const fullBtn = document.getElementById('mode-full-btn');
@@ -3311,6 +3427,7 @@
         document.getElementById('free-amount-preview').classList.add('hidden');
       }
     }
+    
     function updateFreeAmountPreview() {
       const input = document.getElementById('free-amount-input');
       const preview = document.getElementById('free-amount-preview');
@@ -3328,17 +3445,20 @@
         if (remaining <= 0) { remainingEl.innerHTML = `<span class="text-emerald-600">Tagihan akan LUNAS</span>`; }
       } else { preview.classList.add('hidden'); }
     }
+    
     function setQuickAmount(amount) {
       const input = document.getElementById('free-amount-input');
       const maxAmount = activeCheckoutBill ? getBillRemainingAmount(activeCheckoutBill) : 0;
       const finalAmount = Math.min(amount, maxAmount);
       input.value = finalAmount; updateFreeAmountPreview();
     }
+    
     function setQuickFullAmount() {
       const input = document.getElementById('free-amount-input');
       const maxAmount = activeCheckoutBill ? getBillRemainingAmount(activeCheckoutBill) : 0;
       input.value = maxAmount; updateFreeAmountPreview();
     }
+    
     function openCheckoutModal(billId, initialMode = 'full') {
       activeCheckoutBill = bills.find(b => b.id === billId);
       if (!activeCheckoutBill) return;
@@ -3393,16 +3513,17 @@
       document.getElementById('checkout-step-2').classList.add('hidden');
       document.getElementById('checkout-modal').classList.remove('hidden');
     }
+    
     function closeCheckoutModal() {
       document.getElementById('checkout-modal').classList.add('hidden');
       activeCheckoutBill = null; activeInstallmentIndex = null;
       currentPaymentMode = 'full'; currentFreeAmount = 0;
     }
+    
     // ============================================================
     // PERBAIKAN #2: selectPaymentMethod - Gunakan currentUser.name sebagai bankHolder
     // ============================================================
     function selectPaymentMethod(methodType) {
-      // PERBAIKAN #3: Validasi ulang nominal parsial di sini (defensive programming)
       if (currentPaymentMode === 'free' && currentFreeAmount < 1000) { showToast("Masukkan nominal minimal Rp 1.000", "error"); return; }
       const step1 = document.getElementById('checkout-step-1');
       const step2 = document.getElementById('checkout-step-2');
@@ -3416,7 +3537,6 @@
       const amountFormatted = formatRupiah(amountToPay);
       const bankName = currentUser.bankName || 'Bank Jateng';
       const bankAcc = currentUser.bankAcc || '2015271895';
-      // PERBAIKAN #2: Gunakan nama bendahara yang login, bukan hardcoded
       const bankHolder = currentUser.name || 'Bendahara Madrasah';
       const isPartialPayment = currentPaymentMode === 'free' && !activeCheckoutBill.installmentPlan;
       const partialNotice = isPartialPayment ? `
@@ -3462,10 +3582,10 @@
           </form>`;
       }
     }
+    
     async function handleManualProofSubmit(e, methodType = 'Manual Transfer') {
       e.preventDefault();
       if (!activeCheckoutBill) return;
-      // PERBAIKAN #3: Validasi ulang nominal parsial sebelum submit (defensive programming)
       if (currentPaymentMode === 'free' && currentFreeAmount < 1000) {
         showToast("Nominal minimal Rp 1.000", "error");
         return;
@@ -3500,6 +3620,7 @@
         showToast("Bukti dikirim untuk verifikasi bendahara!", "info");
       } catch (err) { console.error(err); showToast("Gagal memproses bukti transfer", "error"); }
     }
+    
     function openInstallmentDetailModal(billId) {
       const bill = bills.find(b => b.id === billId);
       if (!bill || !bill.installmentPlan || !bill.installments) return;
@@ -3544,7 +3665,7 @@
           </div>
         </div>
         ${progress.nextInstallment ? `
-          <button onclick="closeInstallmentDetailModal(); openCheckoutModal('${bill.id}');" class="w-full py-3 btn-indigo rounded-xl text-xs font-bold flex items-center justify-center gap-2">
+          <button onclick="closeInstallmentDetailModal(); openCheckoutModal('${escapeAttr(bill.id)}');" class="w-full py-3 btn-indigo rounded-xl text-xs font-bold flex items-center justify-center gap-2">
             <i class="fa-solid fa-credit-card"></i> Bayar Cicilan ke-${progress.nextInstallment.number} (${formatRupiah(progress.nextInstallment.amount)})
           </button>` : `
           <div class="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-center">
@@ -3553,7 +3674,9 @@
           </div>`}`;
       document.getElementById('installment-detail-modal').classList.remove('hidden');
     }
+    
     function closeInstallmentDetailModal() { document.getElementById('installment-detail-modal').classList.add('hidden'); }
+    
     function openReceiptModal(billId, installmentNumber = null) {
       const b = bills.find(item => item.id === billId);
       if (!b) return;
@@ -3617,7 +3740,9 @@
       } else { partialRow.classList.add('hidden'); remainingRow.classList.add('hidden'); }
       document.getElementById('receipt-modal').classList.remove('hidden');
     }
+    
     function closeReceiptModal() { document.getElementById('receipt-modal').classList.add('hidden'); }
+    
     function renderStudentAccountsView() {
       const filterTa = document.getElementById('student-acc-filter-ta')?.value || 'ALL';
       const filterClass = document.getElementById('student-acc-filter-class')?.value || 'ALL';
@@ -3667,16 +3792,17 @@
             </td>
             <td class="py-3 px-4"><span class="px-2 py-1 rounded-lg text-[10px] font-bold bg-emerald-500/15 text-emerald-600">TA ${sanitizeHTML(s.academicYear)}</span></td>
             <td class="py-3 px-4"><span class="px-2 py-1 rounded-lg text-[10px] font-bold bg-slate-200 text-slate-600">${sanitizeHTML(s.class)}</span></td>
-            <td class="py-3 px-4">${discountBadge}${s.discountNote ? `<p class="text-[9px] text-slate-500 mt-0.5 max-w-[150px] truncate" title="${sanitizeHTML(s.discountNote)}">${sanitizeHTML(s.discountNote)}</p>` : ''}</td>
+            <td class="py-3 px-4">${discountBadge}${s.discountNote ? `<p class="text-[9px] text-slate-500 mt-0.5 max-w-[150px] truncate" title="${escapeAttr(s.discountNote)}">${sanitizeHTML(s.discountNote)}</p>` : ''}</td>
             <td class="py-3 px-4 space-y-1"><div>${monitoringBadge}</div><p class="text-[10px] text-slate-500">Lunas: <strong class="text-emerald-600">${paidBillsCount}</strong> / ${totalBillsCount}</p></td>
             <td class="py-3 px-4 text-right space-x-1">
-              <button onclick="openEditDiscountModal('${s.nisn}')" class="p-1.5 btn-purple rounded-lg" title="Atur Potongan"><i class="fa-solid fa-tags"></i></button>
-              <button onclick="openEditPasswordModal('${s.nisn}')" class="p-1.5 btn-secondary rounded-lg" title="Edit Password"><i class="fa-solid fa-key"></i></button>
-              <button onclick="deleteStudentAccount('${s.nisn}')" class="p-1.5 btn-danger rounded-lg" title="Hapus"><i class="fa-solid fa-user-xmark"></i></button>
+              <button onclick="openEditDiscountModal('${escapeAttr(s.nisn)}')" class="p-1.5 btn-purple rounded-lg" title="Atur Potongan"><i class="fa-solid fa-tags"></i></button>
+              <button onclick="openEditPasswordModal('${escapeAttr(s.nisn)}')" class="p-1.5 btn-secondary rounded-lg" title="Edit Password"><i class="fa-solid fa-key"></i></button>
+              <button onclick="deleteStudentAccount('${escapeAttr(s.nisn)}')" class="p-1.5 btn-danger rounded-lg" title="Hapus"><i class="fa-solid fa-user-xmark"></i></button>
             </td>
           </tr>`;
       }).join('');
     }
+    
     async function deleteStudentAccount(nisn) {
       const target = students.find(s => s.nisn === nisn);
       if (!target) return;
@@ -3688,6 +3814,7 @@
       saveToFirebase('bills', bills);
       showToast("Akun dihapus.", "warning");
     }
+    
     function openEditPasswordModal(nisn) {
       const student = students.find(s => s.nisn === nisn);
       if (!student) return;
@@ -3698,7 +3825,9 @@
       document.getElementById('edit-pass-confirm').value = '';
       document.getElementById('edit-password-modal').classList.remove('hidden');
     }
+    
     function closeEditPasswordModal() { document.getElementById('edit-password-modal').classList.add('hidden'); }
+    
     function handleEditPasswordSubmit(e) {
       e.preventDefault();
       const nisn = document.getElementById('edit-pass-nisn-target').value;
@@ -3713,6 +3842,7 @@
       closeEditPasswordModal();
       showToast(`Password ${student.name} diubah!`, "success");
     }
+    
     // ============================================================
     // PERBAIKAN #1: getDateRange - Quarter case diperbaiki untuk menghindari rollover tanggal
     // ============================================================
@@ -3724,8 +3854,6 @@
         case 'week': start.setDate(now.getDate() - 7); start.setHours(0, 0, 0, 0); break;
         case 'month': start.setDate(now.getDate() - 30); start.setHours(0, 0, 0, 0); break;
         case 'quarter': 
-          // PERBAIKAN #1: Set tanggal ke 1 dulu sebelum mengubah bulan untuk menghindari rollover
-          // (misal 31 Mei - 3 bulan bisa jadi 3 Maret karena Februari hanya 28 hari)
           start.setDate(1);
           start.setMonth(now.getMonth() - 3); 
           start.setHours(0, 0, 0, 0); 
@@ -3744,12 +3872,14 @@
       }
       return { start, end: now };
     }
+    
     function isDateInRange(dateStr, range) {
       if (!dateStr) return false;
       const d = parseDateLocal(dateStr);
       if (!d) return false;
       return d >= range.start && d <= range.end;
     }
+    
     function setDashboardPeriod(period) {
       dashboardDateRange = period;
       document.querySelectorAll('.period-btn').forEach(btn => btn.classList.remove('period-btn-active'));
@@ -3773,6 +3903,7 @@
       renderAdminDashboard();
       showToast(`Filter diperbarui: ${label.text}`, 'success');
     }
+    
     function openCustomDateModal() {
       const today = new Date().toISOString().slice(0, 10);
       const thirtyDaysAgo = new Date(); thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30);
@@ -3784,7 +3915,9 @@
       document.getElementById('custom-date-modal').classList.remove('hidden');
       startInput.onchange = updateCustomDatePreview; endInput.onchange = updateCustomDatePreview;
     }
+    
     function closeCustomDateModal() { document.getElementById('custom-date-modal').classList.add('hidden'); }
+    
     function updateCustomDatePreview() {
       const start = document.getElementById('custom-date-start').value;
       const end = document.getElementById('custom-date-end').value;
@@ -3796,6 +3929,7 @@
         else { preview.innerHTML = `<i class="fa-solid fa-calendar-day text-emerald-500 mr-1"></i> Rentang: <strong class="text-emerald-600">${diffDays} hari</strong> (${formatDate(start)} — ${formatDate(end)})`; }
       } else { preview.textContent = ''; }
     }
+    
     function applyQuickPreset(preset) {
       const now = new Date(); let start, end;
       switch(preset) {
@@ -3808,6 +3942,7 @@
       document.getElementById('custom-date-end').value = end.toISOString().slice(0, 10);
       updateCustomDatePreview();
     }
+    
     function applyCustomDate() {
       const start = document.getElementById('custom-date-start').value;
       const end = document.getElementById('custom-date-end').value;
@@ -3816,6 +3951,7 @@
       dashboardCustomStart = start; dashboardCustomEnd = end;
       closeCustomDateModal(); setDashboardPeriod('custom');
     }
+    
     function initMobileCarousel() {
       const carousel = document.querySelector('.kpi-carousel');
       if (!carousel) return;
@@ -3834,8 +3970,9 @@
         });
       });
     }
+    
     // ============================================================
-    // PERBAIKAN #1 & #2: renderAdminDashboard - Logika lastMonthIncome diperbaiki
+    // PERBAIKAN #1 & #2: renderAdminDashboard - Logika lastMonthIncome & pendingAmount diperbaiki
     // ============================================================
     function renderAdminDashboard() {
       const dateEl = document.getElementById('dash-admin-date');
@@ -3855,7 +3992,6 @@
         });
       }
       const now = new Date(); const currentMonth = now.getMonth(); const currentYear = now.getFullYear();
-      // PERBAIKAN #1: Hitung bulan & tahun lalu dengan benar
       const lastMonthInfo = getLastMonthInfo(currentMonth, currentYear);
       let monthlyIncome = 0, monthlyCount = 0, lastMonthIncome = 0;
       snapshotBills.forEach(b => {
@@ -3914,7 +4050,8 @@
       const unpaidBadgeText = document.getElementById('kpi-unpaid-badge-text');
       if (totalUnpaid === 0) { unpaidBadge.className = 'px-2 py-0.5 rounded-full text-[9px] font-bold bg-emerald-500/15 text-emerald-700 flex items-center gap-0.5'; unpaidBadge.innerHTML = '<i class="fa-solid fa-circle-check text-[8px]"></i> Aman'; }
       else if (overdueCount > 0) { unpaidBadge.className = 'px-2 py-0.5 rounded-full text-[9px] font-bold bg-rose-500/15 text-rose-700 flex items-center gap-0.5'; unpaidBadge.innerHTML = '<i class="fa-solid fa-triangle-exclamation text-[8px]"></i> Mendesak'; }
-      // PERBAIKAN #2: Hitung pendingAmount dari paymentHistory yang PENDING
+      
+      // PERBAIKAN #2: Hitung pendingAmount dengan benar menggunakan getBillRemainingAmount sebagai fallback
       let pendingCount = 0, pendingAmount = 0;
       snapshotBills.forEach(b => {
         if (b.installmentPlan && b.installments) { 
@@ -3928,7 +4065,8 @@
           pendingCount++;
           const pendingPayments = (b.paymentHistory || []).filter(ph => ph.status === STATUS.PENDING);
           const pendingTotal = pendingPayments.reduce((sum, ph) => sum + (ph.amount || 0), 0);
-          pendingAmount += pendingTotal > 0 ? pendingTotal : (b.pendingPartialAmount || b.amount);
+          // PERBAIKAN: Gunakan getBillRemainingAmount sebagai fallback, bukan b.amount mentah
+          pendingAmount += pendingTotal > 0 ? pendingTotal : (b.pendingPartialAmount || getBillRemainingAmount(b));
         }
       });
       document.getElementById('admin-stat-pending-count').textContent = `${pendingCount} Transaksi`;
@@ -3979,10 +4117,10 @@
       snapshotBills.forEach(b => { const remaining = getBillRemainingAmount(b); if (remaining > 0) { if (!debtorsMap[b.studentNisn]) { debtorsMap[b.studentNisn] = { name: b.studentName, class: b.studentClass, total: 0 }; } debtorsMap[b.studentNisn].total += remaining; } });
       const topDebtors = Object.values(debtorsMap).filter(d => d.total > 0).sort((a, b) => b.total - a.total).slice(0, 3);
       const debtorsList = document.getElementById('top-debtors-list');
-      if (topDebtors.length === 0) { debtorsList.innerHTML = `<p class="text-[10px] text-amber-700 italic text-center py-2">  🎉   Tidak ada tunggakan!</p>`; }
+      if (topDebtors.length === 0) { debtorsList.innerHTML = `<p class="text-[10px] text-amber-700 italic text-center py-2">   🎉    Tidak ada tunggakan!</p>`; }
       else {
         debtorsList.innerHTML = topDebtors.map((d, i) => {
-          const medals = ['  🥇  ', '  🥈  ', '  🥉  '];
+          const medals = ['   🥇   ', '   🥈   ', '   🥉   '];
           return `<div class="debtors-row flex justify-between items-center p-1.5 rounded-lg">
             <div class="flex items-center gap-1.5 min-w-0 flex-1">
               <span class="text-xs">${medals[i]}</span>
@@ -4051,7 +4189,7 @@
           } else if (b.status === STATUS.PAID && b.paidDate && isDateInRange(b.paidDate, dateRange)) {
             recentActivities.push({ type: 'paid', studentName: b.studentName, studentClass: b.studentClass, title: b.title, amount: b.amount, method: b.method || 'Online', date: b.paidDate, isInstallment: false });
           } else if (b.status === STATUS.PENDING && b.paidDate && isDateInRange(b.paidDate, dateRange)) {
-            recentActivities.push({ type: 'pending', studentName: b.studentName, studentClass: b.studentClass, title: b.title, amount: b.pendingPartialAmount || b.amount, method: 'Manual', date: b.paidDate || b.due, isInstallment: false });
+            recentActivities.push({ type: 'pending', studentName: b.studentName, studentClass: b.studentClass, title: b.title, amount: b.pendingPartialAmount || getBillRemainingAmount(b), method: 'Manual', date: b.paidDate || b.due, isInstallment: false });
           }
         }
       });
@@ -4082,6 +4220,7 @@
         }).join('');
       }
     }
+    
     function getTimeAgo(dateStr) {
       if (!dateStr) return '-';
       const date = new Date(dateStr);
@@ -4097,6 +4236,7 @@
       if (diffDays < 7) return `${diffDays} hari lalu`;
       return formatDate(dateStr);
     }
+    
     function renderAdminAccounts() {
       const tbody = document.getElementById('admin-accounts-table-body');
       if (!tbody) return;
@@ -4110,11 +4250,12 @@
           <td class="py-3 px-4 font-mono text-slate-600">${sanitizeHTML(a.nik)}</td>
           <td class="py-3 px-4 text-slate-600 text-xs">${sanitizeHTML(a.bankName || '-')} <br> <span class="font-mono">${sanitizeHTML(a.bankAcc || '-')}</span></td>
           <td class="py-3 px-4 text-right space-x-1">
-            ${a.nik !== currentUser.nik ? `<button onclick="deleteAdminAccount('${a.nik}')" class="p-1.5 btn-danger rounded-lg" title="Hapus"><i class="fa-solid fa-user-xmark"></i></button>` : '<span class="text-[10px] text-emerald-600 font-bold">Anda</span>'}
+            ${a.nik !== currentUser.nik ? `<button onclick="deleteAdminAccount('${escapeAttr(a.nik)}')" class="p-1.5 btn-danger rounded-lg" title="Hapus"><i class="fa-solid fa-user-xmark"></i></button>` : '<span class="text-[10px] text-emerald-600 font-bold">Anda</span>'}
           </td>
         </tr>
       `).join('');
     }
+    
     function openAddAdminModal() {
       document.getElementById('add-admin-nik').value = '';
       document.getElementById('add-admin-name').value = '';
@@ -4123,7 +4264,9 @@
       document.getElementById('add-admin-acc').value = '';
       document.getElementById('add-admin-modal').classList.remove('hidden');
     }
+    
     function closeAddAdminModal() { document.getElementById('add-admin-modal').classList.add('hidden'); }
+    
     function handleAddAdminSubmit(e) {
       e.preventDefault();
       const nik = validateInput(document.getElementById('add-admin-nik').value.trim(), 'text');
@@ -4138,6 +4281,7 @@
       closeAddAdminModal();
       showToast(`Akun bendahara ${name} berhasil ditambahkan!`, "success");
     }
+    
     async function deleteAdminAccount(nik) {
       const target = admins.find(a => a.nik === nik);
       if (!target) return;
@@ -4148,6 +4292,7 @@
       saveToFirebase('admins', admins);
       showToast("Akun bendahara dihapus.", "warning");
     }
+    
     function renderClassOptionsForBill() {
       const taFilter = document.getElementById('create-bill-ta-filter').value;
       const classSelect = document.getElementById('create-bill-class-target');
@@ -4155,9 +4300,10 @@
       const filteredStudents = students.filter(s => s.academicYear === taFilter);
       const classes = [...new Set(filteredStudents.map(s => s.class))].sort();
       if (classes.length === 0) classSelect.innerHTML = `<option value="">Tidak ada kelas di TA ini</option>`;
-      else classSelect.innerHTML = classes.map(c => `<option value="${sanitizeHTML(c)}">${sanitizeHTML(c)} (${filteredStudents.filter(s => s.class === c).length} siswa)</option>`).join('');
+      else classSelect.innerHTML = classes.map(c => `<option value="${escapeAttr(c)}">${sanitizeHTML(c)} (${filteredStudents.filter(s => s.class === c).length} siswa)</option>`).join('');
       updateBillPreview();
     }
+    
     function renderStudentOptionsForBill() {
       const taFilter = document.getElementById('create-bill-ta-filter-student').value;
       const targetSelect = document.getElementById('create-bill-target');
@@ -4166,10 +4312,11 @@
       if (filteredStudents.length === 0) targetSelect.innerHTML = `<option value="">Tidak ada siswa di TA ini</option>`;
       else targetSelect.innerHTML = filteredStudents.map(s => {
         const discountLabel = s.discountType && s.discountType !== 'none' ? ` • ${DISCOUNT_CATEGORIES[s.discountType].label} ${s.discountPercent}%` : '';
-        return `<option value="${sanitizeHTML(s.nisn)}">${sanitizeHTML(s.name)} (${sanitizeHTML(s.nisn)}) - ${sanitizeHTML(s.class)}${sanitizeHTML(discountLabel)}</option>`;
+        return `<option value="${escapeAttr(s.nisn)}">${sanitizeHTML(s.name)} (${sanitizeHTML(s.nisn)}) - ${sanitizeHTML(s.class)}${sanitizeHTML(discountLabel)}</option>`;
       }).join('');
       updateBillPreview();
     }
+    
     function toggleBillTargetMode(mode) {
       currentBillTargetMode = mode;
       const classBtn = document.getElementById('mode-class-btn');
@@ -4189,12 +4336,14 @@
       }
       updateBillPreview();
     }
+    
     function toggleInstallmentOptions() {
       const enabled = document.getElementById('create-bill-installment').checked;
       const wrapper = document.getElementById('installment-options-wrapper');
       if (enabled) wrapper.classList.remove('hidden'); else wrapper.classList.add('hidden');
       updateBillPreview();
     }
+    
     function updateBillPreview() {
       let targetStudents = [];
       if (currentBillTargetMode === 'class') {
@@ -4235,6 +4384,7 @@
         } else previewList.innerHTML = `<p class="text-slate-500 italic">Isi tanggal jatuh tempo untuk melihat preview</p>`;
       } else if (previewList) previewList.innerHTML = `<p class="text-slate-500 italic">Aktifkan opsi cicilan untuk melihat preview</p>`;
     }
+    
     function openCreateBillModal() {
       renderAcademicYearSelectors(); toggleBillTargetMode('class');
       document.getElementById('create-bill-title').value = '';
@@ -4246,7 +4396,9 @@
       updateBillPreview();
       document.getElementById('create-bill-modal').classList.remove('hidden');
     }
+    
     function closeCreateBillModal() { document.getElementById('create-bill-modal').classList.add('hidden'); }
+    
     async function handleCreateBillSubmit(e) {
       e.preventDefault();
       let taFilter, targetStudents = [], targetLabel = '';
@@ -4298,6 +4450,7 @@
       if (installmentEnabled) msg += ` • ${installmentCount} cicilan`;
       showToast(`${targetStudents.length} tagihan diterbitkan${msg}!`, "success");
     }
+    
     // ============================================================
     // PERBAIKAN #5: renderAdminBillTable - Division by zero protection
     // ============================================================
@@ -4329,7 +4482,6 @@
           else statusBadge = `<span class="badge badge-indigo">CICILAN</span>`;
         } else {
           if (effStatus === STATUS.PARTIAL) {
-            // PERBAIKAN #5: Division by zero protection
             const percent = b.amount > 0 ? Math.round(((b.paidAmount || 0) / b.amount) * 100) : 100;
             statusBadge = `<span class="badge badge-amber"><i class="fa-solid fa-coins mr-1"></i>PARSIAL ${percent}%</span>`;
           }
@@ -4346,10 +4498,11 @@
           <td class="py-3 px-4">${priceHtml}</td>
           <td class="py-3 px-4 text-slate-500">${sanitizeHTML(b.due)}</td>
           <td class="py-3 px-4">${statusBadge}</td>
-          <td class="py-3 px-4 text-right"><button onclick="deleteBill('${b.id}')" class="p-1.5 btn-danger rounded-lg"><i class="fa-solid fa-trash"></i></button></td>
+          <td class="py-3 px-4 text-right"><button onclick="deleteBill('${escapeAttr(b.id)}')" class="p-1.5 btn-danger rounded-lg"><i class="fa-solid fa-trash"></i></button></td>
         </tr>`;
       }).join('');
     }
+    
     async function deleteBill(billId) {
       const confirmed = await showConfirm({ title: 'Hapus Tagihan', message: 'Hapus tagihan ini? Tindakan tidak dapat dibatalkan.', type: 'danger', okText: 'Ya, Hapus' });
       if (!confirmed) return;
@@ -4357,6 +4510,7 @@
       saveToFirebase('bills', bills);
       showToast("Tagihan dihapus.", "warning");
     }
+    
     // ============================================================
     // PERBAIKAN #2: renderPendingVerifications - Hitung dari paymentHistory
     // ============================================================
@@ -4395,7 +4549,7 @@
         }
         let proofGalleryHtml;
         if (b.installmentPlan && pendingInstallments.length > 0) {
-          proofGalleryHtml = `<div><p class="text-[10px] text-slate-500 uppercase font-bold mb-2 flex items-center gap-1.5"><i class="fa-solid fa-image text-amber-500"></i> Bukti Transfer (${pendingInstallments.length} cicilan)</p><div class="flex gap-2 overflow-x-auto pb-2">${pendingInstallments.map(inst => `<div onclick="openProofPreview('${inst.proofUrl}')" class="cursor-pointer rounded-xl overflow-hidden bg-slate-100 hover:opacity-80 transition-opacity shrink-0 border-2 border-amber-400/30"><img src="${inst.proofUrl}" alt="Bukti Cicilan ${inst.number}" class="w-32 h-32 object-cover"><p class="text-[9px] text-center p-1 bg-white font-bold text-amber-600">Cicilan ${inst.number}</p></div>`).join('')}</div></div>`;
+          proofGalleryHtml = `<div><p class="text-[10px] text-slate-500 uppercase font-bold mb-2 flex items-center gap-1.5"><i class="fa-solid fa-image text-amber-500"></i> Bukti Transfer (${pendingInstallments.length} cicilan)</p><div class="flex gap-2 overflow-x-auto pb-2">${pendingInstallments.map(inst => `<div onclick="openProofPreview('${escapeAttr(inst.proofUrl)}')" class="cursor-pointer rounded-xl overflow-hidden bg-slate-100 hover:opacity-80 transition-opacity shrink-0 border-2 border-amber-400/30"><img src="${inst.proofUrl}" alt="Bukti Cicilan ${inst.number}" class="w-32 h-32 object-cover"><p class="text-[9px] text-center p-1 bg-white font-bold text-amber-600">Cicilan ${inst.number}</p></div>`).join('')}</div></div>`;
         } else {
           let proofUrl = b.proofUrl;
           if (!proofUrl && b.paymentHistory && b.paymentHistory.length > 0) { 
@@ -4403,7 +4557,7 @@
             if (lastPending && lastPending.proofUrl) proofUrl = lastPending.proofUrl; 
           }
           if (!proofUrl) proofUrl = 'https://placehold.co/400x600/f1f5f9/f59e0b?text=Bukti';
-          proofGalleryHtml = `<div><p class="text-[10px] text-slate-500 uppercase font-bold mb-2 flex items-center gap-1.5"><i class="fa-solid fa-image text-amber-500"></i> Bukti Transfer</p><div onclick="openProofPreview('${proofUrl}')" class="cursor-pointer rounded-xl overflow-hidden bg-slate-100 hover:opacity-80 transition-opacity"><img src="${proofUrl}" alt="Bukti" class="w-full h-32 object-cover"></div></div>`;
+          proofGalleryHtml = `<div><p class="text-[10px] text-slate-500 uppercase font-bold mb-2 flex items-center gap-1.5"><i class="fa-solid fa-image text-amber-500"></i> Bukti Transfer</p><div onclick="openProofPreview('${escapeAttr(proofUrl)}')" class="cursor-pointer rounded-xl overflow-hidden bg-slate-100 hover:opacity-80 transition-opacity"><img src="${proofUrl}" alt="Bukti" class="w-full h-32 object-cover"></div></div>`;
         }
         return `<div class="verif-card glass-card rounded-3xl overflow-hidden card-stagger" style="animation-delay: ${idx * 0.05}s">
           <div class="p-5 border-b border-emerald-500/15">
@@ -4429,13 +4583,14 @@
             </div>
             ${proofGalleryHtml}
             <div class="pt-2 flex gap-2 border-t border-emerald-500/15">
-              <button onclick="verifyPayment('${b.id}', false)" class="flex-1 py-2.5 btn-danger text-xs rounded-xl flex items-center justify-center gap-1.5"><i class="fa-solid fa-xmark"></i> Tolak</button>
-              <button onclick="verifyPayment('${b.id}', true)" class="flex-1 py-2.5 btn-primary text-xs rounded-xl flex items-center justify-center gap-1.5"><i class="fa-solid fa-check"></i> Verifikasi</button>
+              <button onclick="verifyPayment('${escapeAttr(b.id)}', false)" class="flex-1 py-2.5 btn-danger text-xs rounded-xl flex items-center justify-center gap-1.5"><i class="fa-solid fa-xmark"></i> Tolak</button>
+              <button onclick="verifyPayment('${escapeAttr(b.id)}', true)" class="flex-1 py-2.5 btn-primary text-xs rounded-xl flex items-center justify-center gap-1.5"><i class="fa-solid fa-check"></i> Verifikasi</button>
             </div>
           </div>
         </div>`;
       }).join('');
     }
+    
     function initVerificationHistoryListener() {
       db.ref(`${FB_PATH}/verificationLogs`).on('value', snap => {
         const val = snap.val();
@@ -4445,7 +4600,9 @@
         if (currentTab === 'riwayat-verifikasi') renderVerificationHistory();
       });
     }
+    
     function formatDateTime(iso) { if (!iso) return '-'; const d = new Date(iso); if (isNaN(d.getTime())) return '-'; return d.toLocaleString('id-ID', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }); }
+    
     function createThumb(dataUrl, maxSize = 320, quality = 0.55) {
       return new Promise(resolve => {
         if (!dataUrl || typeof dataUrl !== 'string' || !dataUrl.startsWith('data:image')) return resolve(null);
@@ -4454,6 +4611,10 @@
         img.onerror = () => resolve(null); img.src = dataUrl;
       });
     }
+    
+    // ============================================================
+    // PERBAIKAN #1: buildVerificationSnapshot - Sertakan bukti dari paymentHistory REJECTED juga
+    // ============================================================
     function buildVerificationSnapshot(bill) {
       const items = [];
       if (bill.installmentPlan && Array.isArray(bill.installments)) {
@@ -4473,6 +4634,7 @@
       }
       return { items, total: items.reduce((s, i) => s + i.amount, 0) };
     }
+    
     function openRejectReasonModal(bill, snapshot) {
       return new Promise(resolve => {
         rejectResolver = resolve;
@@ -4483,11 +4645,27 @@
         setTimeout(() => document.getElementById('reject-reason-input').focus(), 120);
       });
     }
+    
     function setRejectReason(text) { document.getElementById('reject-reason-input').value = text; }
-    function submitRejectReason() { const val = validateInput(document.getElementById('reject-reason-input').value.trim(), 'text'); if (!val) { showToast("Alasan penolakan wajib diisi!", "error");  return; } document.getElementById('reject-reason-modal').classList.add('hidden'); const r = rejectResolver; rejectResolver = null; if (r) r(val); }
-    function cancelRejectReason() { document.getElementById('reject-reason-modal').classList.add('hidden'); const r = rejectResolver; rejectResolver = null; if (r) r(null); }
+    
+    function submitRejectReason() { 
+      const val = validateInput(document.getElementById('reject-reason-input').value.trim(), 'text'); 
+      if (!val) { showToast("Alasan penolakan wajib diisi!", "error"); return; } 
+      document.getElementById('reject-reason-modal').classList.add('hidden'); 
+      const r = rejectResolver; 
+      rejectResolver = null; 
+      if (r) r(val); 
+    }
+    
+    function cancelRejectReason() { 
+      document.getElementById('reject-reason-modal').classList.add('hidden'); 
+      const r = rejectResolver; 
+      rejectResolver = null; 
+      if (r) r(null); 
+    }
+    
     // ============================================================
-    // PERBAIKAN #2 & #4: verifyPayment - Hitung ulang paidAmount saat reject & filter PENDING
+    // PERBAIKAN #1 & #4: verifyPayment - Pertahankan bukti yang ditolak di paymentHistory dengan status REJECTED
     // ============================================================
     async function verifyPayment(billId, isApproved) {
       if (!currentUser || currentUser.role !== 'admin') { showToast("Hanya bendahara yang dapat memverifikasi!", "error"); return; }
@@ -4514,7 +4692,13 @@
           if (pend.length === 0) { abortReason = 'nopending'; return; }
           pend.forEach(inst => {
             if (isApproved) { inst.status = STATUS.PAID; inst.verifiedAt = nowIso; inst.verifiedBy = currentUser.name; inst.rejectReason = null; }
-            else { inst.status = STATUS.UNPAID; inst.trxId = null; inst.proofUrl = null; inst.paidDate = null; inst.method = null; inst.rejectReason = reason; inst.rejectedAt = nowIso; }
+            else { 
+              // PERBAIKAN: Tandai sebagai REJECTED, jangan hapus bukti
+              inst.status = STATUS.REJECTED; 
+              inst.rejectReason = reason; 
+              inst.rejectedAt = nowIso;
+              // Biarkan proofUrl tetap ada untuk arsip
+            }
           });
           const totalPaidInst = b.installments.filter(i => i.status === STATUS.PAID).reduce((sum, i) => sum + i.amount, 0);
           b.paidAmount = totalPaidInst;
@@ -4556,50 +4740,99 @@
               b.paidDate = nowIso.slice(0, 10);
             }
           } else {
-            // PERBAIKAN #4: Saat reject, hapus item PENDING dari paymentHistory
+            // PERBAIKAN #1: Saat reject, tandai item PENDING sebagai REJECTED (jangan hapus)
+            // agar siswa bisa melihat bukti yang pernah dikirim
             if (b.paymentHistory) { 
-              b.paymentHistory = b.paymentHistory.filter(ph => ph.status !== STATUS.PENDING);
+              b.paymentHistory.forEach(ph => {
+                if (ph.status === STATUS.PENDING) {
+                  ph.status = STATUS.REJECTED;
+                  ph.rejectReason = reason;
+                  ph.rejectedAt = nowIso;
+                  // Biarkan proofUrl tetap ada untuk arsis siswa
+                }
+              });
             }
-            // PERBAIKAN #2: Hitung ulang paidAmount untuk konsistensi data
-            b.paidAmount = (b.paymentHistory || []).reduce((sum, ph) => sum + (ph.amount || 0), 0);
+            // Hitung ulang paidAmount untuk konsistensi data
+            b.paidAmount = (b.paymentHistory || []).filter(ph => ph.status === STATUS.PAID).reduce((sum, ph) => sum + (ph.amount || 0), 0);
             b.status = b.paidAmount > 0 ? STATUS.PARTIAL : STATUS.UNPAID;
-            b.trxId = null; b.proofUrl = null; b.paidDate = null; b.method = null; b.rejectReason = reason; b.rejectedAt = nowIso;
+            b.trxId = null; 
+            // PERBAIKAN: Jangan hapus proofUrl utama, biarkan sebagai arsip
+            b.paidDate = null; 
+            b.method = null; 
+            b.rejectReason = reason; 
+            b.rejectedAt = nowIso;
             b.pendingPartialAmount = null;
           }
         }
         return arr;
       }, (error, committed) => {
-        if (error || !committed) { console.error("Verification transaction:", error || abortReason); showToast(abortReason === 'nopending' ? "Pembayaran ini sudah diproses bendahara lain." : "Gagal memverifikasi pembayaran.", "error"); return; }
-        appendVerificationLogs(buildVerificationLogEntries(localBill, snapshot, isApproved, reason));
+        if (error || !committed) { 
+          console.error("Verification transaction:", error || abortReason); 
+          showToast(abortReason === 'nopending' ? "Pembayaran ini sudah diproses bendahara lain." : "Gagal memverifikasi pembayaran.", "error"); 
+          return; 
+        }
+        // PERBAIKAN #5: Tambahkan retry mechanism untuk penulisan log
+        appendVerificationLogsWithRetry(buildVerificationLogEntries(localBill, snapshot, isApproved, reason), 3);
         showToast(isApproved ? `Pembayaran ${localBill.studentName} disetujui!` : `Pembayaran ${localBill.studentName} ditolak.`, isApproved ? 'success' : 'warning');
       });
     }
+    
     function buildVerificationLogEntries(bill, snapshot, isApproved, reason) {
       const ts = new Date().toISOString(); const batchId = 'VB-' + Date.now();
       return snapshot.items.map((it, idx) => ({ id: `VH-${Date.now()}-${idx}-${Math.floor(100 + Math.random() * 900)}`, batchId, timestamp: ts, action: isApproved ? VHIST.APPROVED : VHIST.REJECTED, reason: reason || '', billId: bill.id, billTitle: bill.title, billType: bill.type, academicYear: bill.academicYear, dueDate: bill.due, studentNisn: bill.studentNisn, studentName: bill.studentName, studentClass: bill.studentClass, amount: it.amount, trxId: it.trxId || '-', method: it.method || '-', paidDate: it.paidDate || null, installmentNumber: it.number, installmentTotal: it.total, isPartial: it.isPartial || false, discountAmount: bill.discountAmount || 0, adminNik: currentUser.nik, adminName: currentUser.name, proofThumb: VHIST_KEEP_PROOF ? (it.proofThumb || null) : null }));
     }
-    function appendVerificationLogs(entries) {
+    
+    // ============================================================
+    // PERBAIKAN #5: appendVerificationLogsWithRetry - Retry mechanism untuk penulisan log
+    // ============================================================
+    function appendVerificationLogsWithRetry(entries, maxRetries = 3) {
       if (!entries || !entries.length) return;
-      db.ref(`${FB_PATH}/verificationLogs`).transaction(cur => {
-        const arr = cur ? (Array.isArray(cur) ? cur : Object.values(cur)).filter(Boolean) : [];
-        const merged = [...entries, ...arr]; merged.sort((a, b) => new Date(b.timestamp || 0) - new Date(a.timestamp || 0));
-        return merged.slice(0, VHIST_MAX_LOGS);
-      }, err => { if (err) showToast("Riwayat verifikasi gagal disimpan ke server", "error"); });
+      let attempt = 0;
+      
+      const tryAppend = () => {
+        attempt++;
+        db.ref(`${FB_PATH}/verificationLogs`).transaction(cur => {
+          const arr = cur ? (Array.isArray(cur) ? cur : Object.values(cur)).filter(Boolean) : [];
+          const merged = [...entries, ...arr]; 
+          merged.sort((a, b) => new Date(b.timestamp || 0) - new Date(a.timestamp || 0));
+          return merged.slice(0, VHIST_MAX_LOGS);
+        }, (error, committed) => {
+          if (error || !committed) {
+            console.error(`Verification log write attempt ${attempt} failed:`, error);
+            if (attempt < maxRetries) {
+              console.log(`Retrying log write (${attempt}/${maxRetries})...`);
+              setTimeout(tryAppend, 1000 * attempt); // Exponential backoff
+            } else {
+              showToast("Gagal menyimpan riwayat verifikasi setelah beberapa percobaan. Silakan coba lagi nanti.", "error");
+            }
+          }
+        });
+      };
+      
+      tryAppend();
     }
+    
+    // Backward compatibility alias
+    function appendVerificationLogs(entries) {
+      appendVerificationLogsWithRetry(entries, 3);
+    }
+    
     function populateVhistAdminFilter() {
       const sel = document.getElementById('vhist-filter-admin'); if (!sel) return;
       const val = sel.value || 'ALL'; const map = {};
       admins.forEach(a => map[a.nik] = a.name);
       verificationLogs.forEach(l => { if (l.adminNik) map[l.adminNik] = l.adminName || l.adminNik; });
-      sel.innerHTML = `<option value="ALL">Semua Bendahara</option>` + Object.entries(map).map(([nik, name]) => `<option value="${sanitizeHTML(nik)}">${sanitizeHTML(name)}</option>`).join('');
+      sel.innerHTML = `<option value="ALL">Semua Bendahara</option>` + Object.entries(map).map(([nik, name]) => `<option value="${escapeAttr(nik)}">${sanitizeHTML(name)}</option>`).join('');
       sel.value = (val === 'ALL' || map[val]) ? val : 'ALL';
     }
+    
     function populateVhistClassFilter() {
       const sel = document.getElementById('vhist-filter-class'); if (!sel) return;
       const val = sel.value || 'ALL';
       const classes = [...new Set(verificationLogs.map(l => l.studentClass).filter(Boolean))].sort();
-      sel.innerHTML = `<option value="ALL">Semua Kelas</option>` + classes.map(c => `<option value="${sanitizeHTML(c)}" ${c === val ? 'selected' : ''}>${sanitizeHTML(c)}</option>`).join('');
+      sel.innerHTML = `<option value="ALL">Semua Kelas</option>` + classes.map(c => `<option value="${escapeAttr(c)}" ${c === val ? 'selected' : ''}>${sanitizeHTML(c)}</option>`).join('');
     }
+    
     function getVhistFiltered() {
       const ta = document.getElementById('vhist-filter-ta')?.value || 'ALL';
       const cls = document.getElementById('vhist-filter-class')?.value || 'ALL';
@@ -4620,7 +4853,9 @@
         return true;
       });
     }
+    
     function vhistSetText(id, v) { const el = document.getElementById(id); if (el) el.textContent = v; }
+    
     function renderVerificationHistory() {
       const tbody = document.getElementById('vhist-table-body'); if (!tbody) return;
       const list = getVhistFiltered();
@@ -4644,17 +4879,20 @@
           <td class="py-3 px-4 text-slate-600">${sanitizeHTML(l.method)}</td>
           <td class="py-3 px-4 font-bold ${ok ? 'text-emerald-600' : 'text-rose-600'}">${formatRupiah(l.amount)}</td>
           <td class="py-3 px-4 text-slate-700 text-[11px]">${sanitizeHTML(l.adminName || '-')}</td>
-          <td class="py-3 px-4">${badge}${l.reason ? `<p class="text-[9px] text-rose-600 mt-1 max-w-[160px] truncate" title="${sanitizeHTML(l.reason)}">${sanitizeHTML(l.reason)}</p>` : ''}</td>
-          <td class="py-3 px-4 text-right"><button onclick="openVhistDetail('${l.id}')" class="p-1.5 btn-secondary rounded-lg" title="Lihat Detail"><i class="fa-solid fa-eye"></i></button></td>
+          <td class="py-3 px-4">${badge}${l.reason ? `<p class="text-[9px] text-rose-600 mt-1 max-w-[160px] truncate" title="${escapeAttr(l.reason)}">${sanitizeHTML(l.reason)}</p>` : ''}</td>
+          <td class="py-3 px-4 text-right"><button onclick="openVhistDetail('${escapeAttr(l.id)}')" class="p-1.5 btn-secondary rounded-lg" title="Lihat Detail"><i class="fa-solid fa-eye"></i></button></td>
         </tr>`;
       }).join('');
     }
+    
     function loadMoreVhist() { vhistLimit += VHIST_PAGE_SIZE; renderVerificationHistory(); }
+    
     function resetVhistFilters() {
       ['vhist-search', 'vhist-date-start', 'vhist-date-end'].forEach(id => { const e = document.getElementById(id); if (e) e.value = ''; });
       ['vhist-filter-ta', 'vhist-filter-class', 'vhist-filter-status', 'vhist-filter-admin'].forEach(id => { const e = document.getElementById(id); if (e) e.value = 'ALL'; });
       vhistLimit = VHIST_PAGE_SIZE; renderVerificationHistory(); showToast("Filter riwayat direset.", "info");
     }
+    
     function openVhistDetail(logId) {
       const l = verificationLogs.find(x => x.id === logId);
       if (!l) { showToast("Catatan tidak ditemukan", "error"); return; }
@@ -4670,11 +4908,13 @@
         <div class="text-xs space-y-0.5">
           ${row('Siswa', sanitizeHTML(l.studentName))}${row('NISN', sanitizeHTML(l.studentNisn))}${row('Kelas', sanitizeHTML(l.studentClass))}${row('Tahun Ajaran', 'TA ' + sanitizeHTML(l.academicYear))}${row('Tagihan', sanitizeHTML(l.billTitle))}${row('Kategori', sanitizeHTML(l.billType || '-'))}${l.installmentNumber ? row('Cicilan', `Ke-${l.installmentNumber} dari ${l.installmentTotal}`) : ''}${row('No. Transaksi', sanitizeHTML(l.trxId))}${row('Metode', sanitizeHTML(l.method))}${row('Tgl. Pembayaran', l.paidDate ? formatDate(l.paidDate) : '-')}${row('Bendahara', sanitizeHTML(l.adminName || '-') + ` <span class="text-[10px] text-slate-500 font-normal">(${sanitizeHTML(l.adminNik || '-')})</span>`)}${row('ID Log', `<span class="font-mono text-[10px]">${sanitizeHTML(l.id)}</span>`)}
         </div>
-        ${l.proofThumb ? `<div class="mt-4"><p class="text-[10px] text-slate-500 uppercase font-bold mb-2"><i class="fa-solid fa-image text-amber-500 mr-1"></i>Arsip Bukti Transfer</p><div onclick="openProofPreview('${l.proofThumb}')" class="cursor-pointer rounded-xl overflow-hidden bg-slate-100 border border-slate-200 hover:opacity-80 transition-opacity"><img src="${l.proofThumb}" alt="Bukti" class="w-full h-40 object-contain"></div></div>` : `<p class="text-[10px] text-slate-400 italic mt-4">Tidak ada arsip bukti transfer.</p>`}
+        ${l.proofThumb ? `<div class="mt-4"><p class="text-[10px] text-slate-500 uppercase font-bold mb-2"><i class="fa-solid fa-image text-amber-500 mr-1"></i>Arsip Bukti Transfer</p><div onclick="openProofPreview('${escapeAttr(l.proofThumb)}')" class="cursor-pointer rounded-xl overflow-hidden bg-slate-100 border border-slate-200 hover:opacity-80 transition-opacity"><img  src="${l.proofThumb}" alt="Bukti" class="w-full h-40 object-contain"></div></div>` : `<p class="text-[10px] text-slate-400 italic mt-4">Tidak ada arsip bukti transfer.</p>`}
         <button onclick="closeVhistDetail()" class="w-full mt-5 py-2.5 bg-slate-200 text-slate-600 font-bold rounded-xl text-xs">Tutup</button>`;
       document.getElementById('vhist-detail-modal').classList.remove('hidden');
     }
+    
     function closeVhistDetail() { document.getElementById('vhist-detail-modal').classList.add('hidden'); }
+    
     async function clearVerificationHistory() {
       if (!currentUser || currentUser.role !== 'admin') return;
       if (verificationLogs.length === 0) { showToast("Riwayat sudah kosong.", "info"); return; }
@@ -4682,7 +4922,9 @@
       if (!ok) return;
       await saveToFirebase('verificationLogs', []); vhistLimit = VHIST_PAGE_SIZE; showToast("Riwayat verifikasi dibersihkan.", "warning");
     }
+    
     function getPdfLib() { if (!window.jspdf || !window.jspdf.jsPDF) { showToast("Library PDF sedang dimuat, coba lagi...", "warning"); return null; } return new window.jspdf.jsPDF({ unit: 'mm', format: 'a4', orientation: 'portrait' }); }
+    
     function drawPdfHeader(doc, title, subtitle, periodInfo) {
       const pageWidth = doc.internal.pageSize.getWidth();
       doc.setFillColor(16, 185, 129); doc.rect(0, 0, pageWidth, 28, 'F');
@@ -4698,6 +4940,7 @@
       if (periodInfo) { doc.setFontSize(8); doc.setTextColor(6, 95, 70); doc.setFillColor(236, 253, 245); doc.roundedRect(12, 49, 80, 6, 1, 1, 'F'); doc.text('Periode: ' + periodInfo, 14, 53); }
       return periodInfo ? 60 : (subtitle ? 50 : 44);
     }
+    
     function drawPdfFooter(doc, pageNumber, totalPages) {
       const pageWidth = doc.internal.pageSize.getWidth(); const pageHeight = doc.internal.pageSize.getHeight();
       doc.setDrawColor(226, 232, 240); doc.line(12, pageHeight - 15, pageWidth - 12, pageHeight - 15);
@@ -4705,13 +4948,26 @@
       doc.text('Dokumen ini dihasilkan otomatis oleh sistem DanadyaksaPay - MTs-MA Al Anwar Mantingan', 12, pageHeight - 10);
       doc.text('Halaman ' + pageNumber + ' dari ' + totalPages, pageWidth - 12, pageHeight - 10, { align: 'right' });
     }
+    
     function drawStatBox(doc, x, y, w, h, label, value, color) {
       doc.setFillColor(color.bg); doc.roundedRect(x, y, w, h, 2, 2, 'F');
       doc.setDrawColor(color.border); doc.roundedRect(x, y, w, h, 2, 2, 'S');
       doc.setFontSize(7); doc.setTextColor(100, 116, 139); doc.setFont('helvetica', 'bold'); doc.text(label.toUpperCase(), x + 3, y + 4);
       doc.setFontSize(13); doc.setTextColor(color.text[0], color.text[1], color.text[2]); doc.setFont('helvetica', 'bold'); doc.text(String(value), x + 3, y + 11);
     }
-    function formatRupiahPdf(number) { if (number === null || number === undefined || isNaN(number)) return 'Rp 0'; return 'Rp ' + new Intl.NumberFormat('id-ID').format(Math.round(number)); }
+    
+    // ============================================================
+    // PERBAIKAN #6: formatRupiahPdf - Konsisten dengan formatRupiah web
+    // ============================================================
+    function formatRupiahPdf(number) { 
+      if (number === null || number === undefined || isNaN(number)) return 'Rp 0'; 
+      return new Intl.NumberFormat('id-ID', { 
+        style: 'currency', 
+        currency: 'IDR', 
+        maximumFractionDigits: 0 
+      }).format(Math.round(number));
+    }
+    
     function exportVhistPDF() {
       const doc = getPdfLib(); if (!doc) return;
       const list = getVhistFiltered(); if (list.length === 0) { showToast("Tidak ada data untuk diunduh.", "error"); return; }
@@ -4732,7 +4988,7 @@
       drawStatBox(doc, 12 + (boxW + 3) * 3, startY, boxW, 15, 'Nominal Disetujui', formatRupiahPdf(totalApprovedAmount), { bg: [236, 253, 245], border: [167, 243, 208], text: [5, 150, 105] });
       const tableStartY = startY + 20;
       const tableBody = list.map(l => [formatDateTime(l.timestamp), l.studentName + '\nNISN: ' + l.studentNisn, l.billTitle + (l.installmentNumber ? ` (Cicilan ${l.installmentNumber}/${l.installmentTotal})` : '') + (l.isPartial ? ' [Parsial]' : ''), l.method || '-', formatRupiahPdf(l.amount), l.adminName || '-', l.action === VHIST.APPROVED ? 'DISETUJUI' : 'DITOLAK']);
-      doc.autoTable({ startY: tableStartY, head: [['Waktu', 'Siswa', 'Tagihan', 'Metode', 'Nominal', 'Bendahara', 'Keputusan']], body: tableBody, theme: 'grid', styles: { font: 'helvetica', fontSize: 7.5, cellPadding: 2, lineColor: [226, 232, 240], lineWidth: 0.1, overflow: 'linebreak' }, headStyles: { fillColor: [16, 185, 129], textColor: [255, 255, 255], fontStyle: 'bold', fontSize: 8, halign: 'center' }, columnStyles: { 0: { cellWidth: 24, fontStyle: 'bold' }, 1: { cellWidth: 35 }, 2: { cellWidth: 45 }, 3: { cellWidth: 22 }, 4: { cellWidth: 24, halign: 'right', fontStyle: 'bold' }, 5: { cellWidth: 25 }, 6: { cellWidth: 20, halign: 'center', fontStyle: 'bold' } }, margin: { left: 12, right: 12 }, didParseCell: function(data) { if (data.section === 'body' && data.column.index === 6) { if (data.cell.raw === 'DISETUJUI') { data.cell.styles.textColor = [5, 150, 105]; data.cell.styles.fillColor = [236, 253, 245]; } else if (data.cell.raw === 'DITOLAK') { data.cell.styles.textColor = [225, 29, 72]; data.cell.styles.fillColor = [255, 241, 242]; } } if (data.section === 'body' && data.column.index === 4) { data.cell.styles.textColor = [5, 150, 105]; } } });
+      doc.autoTable({ startY: tableStartY, head: [['Waktu', 'Siswa', 'Tagihan', 'Metode', 'Nominal', 'Bendahara', 'Keputusan']], body: tableBody, theme: 'grid', styles: { font: 'helvetica', fontSize: 7.5, cellPadding: 2, lineColor: [226, 232, 240], lineWidth: 0.1, overflow: 'linebreak' }, headStyles: { fillColor: [16, 185, 129], textColor: [255, 255, 255], fontStyle: 'bold', fontSize: 8, halign: 'center' }, columnStyles: { 0: { cellWidth: 24, fontStyle: 'bold' }, 1: { cellWidth: 35 }, 2: { cellWidth: 45 }, 3: { cellWidth: 22 }, 4: { cellWidth: 24, halign: 'right', fontStyle: 'bold' }, 5: { cellWidth: 25 }, 6: { cellWidth: 20, halign: 'center', fontStyle: 'bold' } }, margin: { left: 12, right: 12 }, didParseCell: function(data) { if (data.section === 'body' && data.column.index === 6) { if (data.cell.raw === 'DISETUJUI') { data.cell.styles.textColor = [5, 150, 105]; data.cell.styles.fillColor = [236, 253, 245]; } else if (data.cell.raw === 'DITOLAK') { data.cell.styles.textColor = [225, 29, 72]; data.cell.styles.fillColor =  [255, 241, 242]; } } if (data.section === 'body' && data.column.index === 4) { data.cell.styles.textColor = [5, 150, 105]; } } });
       const totalPages = doc.internal.getNumberOfPages(); for (let i = 1; i <= totalPages; i++) { doc.setPage(i); drawPdfFooter(doc, i, totalPages); }
       doc.addPage(); const pageWidth = doc.internal.pageSize.getWidth();
       doc.setTextColor(15, 23, 42); doc.setFontSize(12); doc.setFont('helvetica', 'bold'); doc.text('LEMBAR PENGESAHAN', 12, 20);
@@ -4748,7 +5004,9 @@
       const totalPagesAfter = doc.internal.getNumberOfPages(); drawPdfFooter(doc, totalPagesAfter, totalPagesAfter);
       const filename = `Riwayat_Verifikasi_Danadyaksa_${new Date().toISOString().slice(0, 10)}.pdf`; doc.save(filename); showToast("PDF riwayat verifikasi berhasil diunduh!", "success");
     }
+    
     function exportCurrentRecapToPDF() { if (currentRecapView === 'transactions') exportRecapTransactionsPDF(); else exportRecapStudentsPDF(); }
+    
     function exportRecapTransactionsPDF() {
       const doc = getPdfLib(); if (!doc) return;
       const filterTa = document.getElementById('recap-filter-ta')?.value || 'ALL'; const filterClass = document.getElementById('recap-filter-class')?.value || 'ALL';
@@ -4790,6 +5048,7 @@
       const totalPagesFinal = doc.internal.getNumberOfPages(); drawPdfFooter(doc, totalPagesFinal, totalPagesFinal);
       const filename = `Rekap_Transaksi_Danadyaksa_${new Date().toISOString().slice(0, 10)}.pdf`; doc.save(filename); showToast("PDF rekap transaksi berhasil diunduh!", "success");
     }
+    
     // ============================================================
     // PERBAIKAN #4: exportRecapStudentsPDF - Defensive programming untuk nilai negatif
     // ============================================================
@@ -4810,7 +5069,6 @@
               else totalUnpaid += inst.amount; 
             }); 
           } else {
-            // PERBAIKAN #4: Defensive programming - gunakan Math.max(0, ...) untuk hindari negatif
             const billAmount = b.amount || 0;
             const paidAmount = b.paidAmount || 0;
             totalBills += billAmount;
@@ -4892,6 +5150,7 @@
       const totalPagesFinal = doc.internal.getNumberOfPages(); drawPdfFooter(doc, totalPagesFinal, totalPagesFinal);
       const filename = `Rekap_Per_Siswa_Danadyaksa_${new Date().toISOString().slice(0, 10)}.pdf`; doc.save(filename); showToast("PDF rekap per siswa berhasil diunduh!", "success");
     }
+    
     function exportVhistCSV() {
       const list = getVhistFiltered(); if (list.length === 0) { showToast("Tidak ada data untuk diunduh.", "error"); return; }
       const q = v => `"${String(v == null ? '' : v).replace(/"/g, '""')}"`;
@@ -4899,8 +5158,18 @@
       list.forEach(l => { csv += [q(formatDateTime(l.timestamp)), q(l.action === VHIST.APPROVED ? 'DISETUJUI' : 'DITOLAK'), q(l.reason), q(l.studentName), q(l.studentNisn), q(l.studentClass), q(l.academicYear), q(l.billTitle), q(l.billType), q(l.installmentNumber ? `${l.installmentNumber}/${l.installmentTotal}` : '-'), q(l.isPartial ? 'Ya' : 'Tidak'), q(l.trxId), q(l.method), q(l.paidDate || '-'), l.amount || 0, q(l.adminName), q(l.adminNik), q(l.id)].join(',') + "\n"; });
       const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' }); const link = document.createElement('a'); link.href = URL.createObjectURL(blob); link.download = `Riwayat_Verifikasi_Danadyaksa_${new Date().toISOString().slice(0, 10)}.csv`; document.body.appendChild(link); link.click(); setTimeout(() => { URL.revokeObjectURL(link.href); link.remove(); }, 500); showToast("CSV riwayat verifikasi diunduh!", "success");
     }
-    function openProofPreview(url) { document.getElementById('proof-preview-img').src = url; document.getElementById('proof-preview-modal').classList.remove('hidden'); }
+    
+    function openProofPreview(url) { 
+      if (!url) {
+        showToast("Bukti transfer tidak tersedia", "warning");
+        return;
+      }
+      document.getElementById('proof-preview-img').src = url; 
+      document.getElementById('proof-preview-modal').classList.remove('hidden'); 
+    }
+    
     function closeProofPreview() { document.getElementById('proof-preview-modal').classList.add('hidden'); }
+    
     function switchRecapView(view = null) {
       if (view) currentRecapView = view;
       const transBtn = document.getElementById('recap-view-transactions'); const studBtn = document.getElementById('recap-view-students');
@@ -4917,6 +5186,7 @@
         renderRecapStudents();
       }
     }
+    
     function renderRecapTable() {
       const tbody = document.getElementById('recap-table-body'); if (!tbody) return;
       const filterTa = document.getElementById('recap-filter-ta')?.value || 'ALL'; const filterClass = document.getElementById('recap-filter-class')?.value || 'ALL';
@@ -4935,6 +5205,7 @@
         return `<tr><td class="py-3 px-4 font-mono text-[10px] text-emerald-600 font-bold">${sanitizeHTML(t.trxId)}</td><td class="py-3 px-4 text-slate-500">${sanitizeHTML(t.date)}</td><td class="py-3 px-4 text-emerald-600 font-semibold text-[10px]">TA ${sanitizeHTML(t.academicYear)}</td><td class="py-3 px-4 font-bold text-slate-900">${sanitizeHTML(t.studentName)} <span class="text-[10px] text-slate-500 block">(${sanitizeHTML(t.studentClass)})</span></td><td class="py-3 px-4 text-slate-600">${sanitizeHTML(t.title)}${installmentBadge}${partialBadge}</td><td class="py-3 px-4 text-emerald-600 font-semibold">${sanitizeHTML(t.method)}</td><td class="py-3 px-4 font-bold text-emerald-600">${formatRupiah(t.amount)}</td><td class="py-3 px-4 text-right">${statusBadge}</td></tr>`;
       }).join('');
     }
+    
     // ============================================================
     // PERBAIKAN #4: renderRecapStudents - Defensive programming untuk nilai negatif
     // ============================================================
@@ -4957,7 +5228,6 @@
               else totalUnpaid += inst.amount; 
             }); 
           } else {
-            // PERBAIKAN #4: Defensive programming - gunakan Math.max(0, ...) untuk hindari negatif
             const billAmount = b.amount || 0;
             const paidAmount = b.paidAmount || 0;
             totalBills += billAmount;
@@ -4980,9 +5250,10 @@
         else if (summary.totalUnpaid > 0) { statusBadge = '<span class="badge badge-danger">TUNGGAKAN</span>'; }
         else { statusBadge = '<span class="px-2 py-0.5 rounded text-[9px] font-bold bg-slate-200 text-slate-500">BELUM ADA TAGIHAN</span>'; }
         const discountBadge = renderDiscountBadge(s, true);
-        return `<tr><td class="py-3 px-4 font-bold text-slate-900 flex items-center gap-2.5"><img src="${getUserAvatar(s)}" class="w-7 h-7 rounded-full bg-slate-200 object-cover" alt="avatar"><div>${sanitizeHTML(s.name)}<span class="text-[10px] text-slate-500 block font-normal">NISN: ${sanitizeHTML(s.nisn)}</span>${discountBadge ? `<div class="mt-0.5">${discountBadge}</div>` : ''}</div></td><td class="py-3 px-4"><span class="text-emerald-600 font-semibold text-[10px]">TA ${sanitizeHTML(s.academicYear)}</span></td><td class="py-3 px-4"><span class="px-2 py-1 rounded-lg text-[10px] font-bold bg-slate-200 text-slate-600">${sanitizeHTML(s.class)}</span></td><td class="py-3 px-4"><p class="font-bold text-slate-900">${formatRupiah(summary.totalBills)}</p><p class="text-[9px] text-slate-500">${summary.billCount} tagihan</p></td><td class="py-3 px-4 font-bold text-emerald-600">${formatRupiah(summary.totalPaid)}</td><td class="py-3 px-4 font-bold text-rose-600">${formatRupiah(summary.totalUnpaid)}</td><td class="py-3 px-4">${statusBadge}</td><td class="py-3 px-4 text-right"><button onclick="viewStudentDetailRecap('${s.nisn}')" class="p-1.5 btn-secondary rounded-lg" title="Lihat Detail"><i class="fa-solid fa-eye"></i></button></td></tr>`;
+        return `<tr><td class="py-3 px-4 font-bold text-slate-900 flex items-center gap-2.5"><img src="${getUserAvatar(s)}" class="w-7 h-7 rounded-full bg-slate-200 object-cover" alt="avatar"><div>${sanitizeHTML(s.name)}<span class="text-[10px] text-slate-500 block font-normal">NISN: ${sanitizeHTML(s.nisn)}</span>${discountBadge ? `<div class="mt-0.5">${discountBadge}</div>` : ''}</div></td><td class="py-3 px-4"><span class="text-emerald-600 font-semibold text-[10px]">TA ${sanitizeHTML(s.academicYear)}</span></td><td class="py-3 px-4"><span class="px-2 py-1 rounded-lg text-[10px] font-bold bg-slate-200 text-slate-600">${sanitizeHTML(s.class)}</span></td><td class="py-3 px-4"><p class="font-bold text-slate-900">${formatRupiah(summary.totalBills)}</p><p class="text-[9px] text-slate-500">${summary.billCount} tagihan</p></td><td class="py-3 px-4 font-bold text-emerald-600">${formatRupiah(summary.totalPaid)}</td><td class="py-3 px-4 font-bold text-rose-600">${formatRupiah(summary.totalUnpaid)}</td><td class="py-3 px-4">${statusBadge}</td><td class="py-3 px-4 text-right"><button onclick="viewStudentDetailRecap('${escapeAttr(s.nisn)}')" class="p-1.5 btn-secondary rounded-lg" title="Lihat Detail"><i class="fa-solid fa-eye"></i></button></td></tr>`;
       }).join('');
     }
+    
     function viewStudentDetailRecap(nisn) {
       const student = students.find(s => s.nisn === nisn); if (!student) return;
       const filterTa = document.getElementById('recap-filter-ta')?.value || 'ALL'; const filterClass = document.getElementById('recap-filter-class')?.value || 'ALL';
@@ -4990,20 +5261,23 @@
       let detailHtml = `<div class="space-y-4">
         <div class="p-4 rounded-xl bg-slate-100"><div class="flex items-center gap-3"><img src="${getUserAvatar(student)}" class="w-12 h-12 rounded-full bg-slate-200 object-cover" alt="avatar"><div><h3 class="font-bold text-base text-slate-900">${sanitizeHTML(student.name)}</h3><p class="text-xs text-slate-500">NISN: ${sanitizeHTML(student.nisn)} • TA ${sanitizeHTML(student.academicYear)} • ${sanitizeHTML(student.class)}</p>${renderDiscountBadge(student) ? `<div class="mt-1">${renderDiscountBadge(student)}</div>` : ''}</div></div></div>
         <div class="grid grid-cols-3 gap-3"><div class="p-3 rounded-xl bg-slate-100 text-center"><p class="text-[10px] text-slate-500 uppercase font-bold">Total Tagihan</p><p class="text-lg font-black text-slate-900 mt-1">${formatRupiah(studentBills.reduce((sum, b) => sum + b.amount, 0))}</p></div><div class="p-3 rounded-xl bg-emerald-500/10 text-center"><p class="text-[10px] text-emerald-600 uppercase font-bold">Terbayar</p><p class="text-lg font-black text-emerald-600 mt-1">${formatRupiah(studentBills.reduce((sum, b) => { if (b.installmentPlan && b.installments) return sum + b.installments.filter(i => i.status === STATUS.PAID).reduce((s, i) => s + i.amount, 0); return sum + (b.paidAmount || 0); }, 0))}</p></div><div class="p-3 rounded-xl bg-rose-500/10 text-center"><p class="text-[10px] text-rose-600 uppercase font-bold">Tunggakan</p><p class="text-lg font-black  text-rose-600 mt-1">${formatRupiah(studentBills.reduce((sum, b) => sum + getBillRemainingAmount(b), 0))}</p></div></div>
-        <div><h4 class="font-bold text-sm text-slate-900 mb-3 flex items-center gap-2"><i class="fa-solid fa-list text-emerald-500"></i> Detail Tagihan (${studentBills.length})</h4><div class="space-y-2 max-h-96 overflow-y-auto">${studentBills.map(b => { const effStatus = getBillEffectiveStatus(b); let statusBadge = ''; if (effStatus === STATUS.PAID) statusBadge = '<span class="badge badge-success">LUNAS</span>'; else if (effStatus === STATUS.INSTALLMENT) statusBadge = '<span class="badge badge-indigo">CICILAN</span>'; else if (effStatus === STATUS.PARTIAL) statusBadge = '<span class="badge badge-amber">PARSIAL</span>'; else if (effStatus === STATUS.PENDING) statusBadge = '<span class="badge badge-warning">VERIFIKASI</span>'; else statusBadge = '<span class="badge badge-danger">BELUM BAYAR</span>'; const installmentInfo = b.installmentPlan && b.installments ? `<span class="installment-ribbon"><i class="fa-solid fa-layer-group"></i>${getInstallmentProgress(b).paid}/${getInstallmentProgress(b).total}</span>` : ''; return `<div class="p-3 rounded-xl bg-slate-50 border border-slate-200"><div class="flex items-start justify-between gap-2"><div class="flex-1 min-w-0"><p class="font-bold text-xs text-slate-900">${sanitizeHTML(b.title)} ${installmentInfo}</p><p class="text-[10px] text-slate-500 mt-0.5">${sanitizeHTML(b.type)} • Jatuh Tempo: ${sanitizeHTML(b.due)}</p>${b.discountAmount > 0 ? `<p class="text-[9px] text-purple-600 mt-0.5"><i class="fa-solid fa-tags mr-1"></i>${sanitizeHTML(b.discountReason)}</p>` : ''}${!b.installmentPlan && (b.paidAmount || 0) > 0 && effStatus !== STATUS.PAID ? `<p class="text-[9px] text-amber-600 mt-0.5"><i class="fa-solid fa-coins mr-1"></i>Terbayar: ${formatRupiah(b.paidAmount)} / ${formatRupiah(b.amount)}</p>` : ''}</div><div class="text-right shrink-0"><p class="font-black text-sm text-emerald-600">${formatRupiah(b.amount)}</p><div class="mt-1">${statusBadge}</div></div></div></div>`; }).join('')}</div></div></div>`;
+        <div><h4 class="font-bold text-sm text-slate-900 mb-3 flex items-center gap-2"><i class="fa-solid fa-list text-emerald-500"></i> Detail Tagihan (${studentBills.length})</h4><div class="space-y-2 max-h-96 overflow-y-auto">${studentBills.map(b => { const effStatus = getBillEffectiveStatus(b); let statusBadge = ''; if (effStatus === STATUS.PAID) statusBadge = '<span class="badge badge-success">LUNAS</span>'; else if (effStatus === STATUS.INSTALLMENT) statusBadge = '<span class="badge badge-indigo">CICILAN</span>'; else if (effStatus === STATUS.PARTIAL) statusBadge = '<span class="badge badge-amber">PARSIAL</span>'; else if (effStatus === STATUS.PENDING) statusBadge = '<span class="badge badge-warning">VERIFIKASI</span>'; else statusBadge = '<span class="badge badge-danger">BELUM BAYAR</span>'; const installmentInfo = b.installmentPlan && b.installments ? `<span class="installment-ribbon"><i class="fa-solid fa-layer-group"></i>${getInstallmentProgress(b).paid}/${getInstallmentProgress(b).total}</span>` : ''; return  `<div class="p-3 rounded-xl bg-slate-50 border border-slate-200"><div class="flex items-start justify-between gap-2"><div class="flex-1 min-w-0"><p class="font-bold text-xs text-slate-900">${sanitizeHTML(b.title)} ${installmentInfo}</p><p class="text-[10px] text-slate-500 mt-0.5">${sanitizeHTML(b.type)} • Jatuh Tempo: ${sanitizeHTML(b.due)}</p>${b.discountAmount > 0 ? `<p class="text-[9px] text-purple-600 mt-0.5"><i class="fa-solid fa-tags mr-1"></i>${sanitizeHTML(b.discountReason)}</p>` : ''}${!b.installmentPlan && (b.paidAmount || 0) > 0 && effStatus !== STATUS.PAID ? `<p class="text-[9px] text-amber-600 mt-0.5"><i class="fa-solid fa-coins mr-1"></i>Terbayar: ${formatRupiah(b.paidAmount)} / ${formatRupiah(b.amount)}</p>` : ''}</div><div class="text-right shrink-0"><p class="font-black text-sm text-emerald-600">${formatRupiah(b.amount)}</p><div class="mt-1">${statusBadge}</div></div></div></div>`; }).join('')}</div></div></div>`;
       const modalHtml = `<div id="student-detail-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/40 backdrop-blur-md"><div class="glass-modal w-full max-w-2xl rounded-3xl p-6 shadow-2xl relative max-h-[90vh] overflow-y-auto modal-fade-in"><button onclick="closeStudentDetailModal()" aria-label="Tutup" class="absolute top-4 right-4 text-slate-400 hover:text-emerald-600 p-2 z-10"><i class="fa-solid fa-xmark text-lg"></i></button>${detailHtml}</div></div>`;
       const existingModal = document.getElementById('student-detail-modal'); if (existingModal) existingModal.remove();
       document.body.insertAdjacentHTML('beforeend', modalHtml);
     }
+    
     function closeStudentDetailModal() { const modal = document.getElementById('student-detail-modal'); if (modal) modal.remove(); }
+    
     function exportCurrentRecapToCSV() { if (currentRecapView === 'transactions') exportToCSV(); else exportRecapStudentsToCSV(); }
+    
     function exportToCSV() {
       const filterTa = document.getElementById('recap-filter-ta')?.value || 'ALL'; const filterClass = document.getElementById('recap-filter-class')?.value || 'ALL';
       let transactions = [];
       bills.forEach(b => {
         if (filterTa !== 'ALL' && b.academicYear !== filterTa) return; if (filterClass !== 'ALL' && b.studentClass !== filterClass) return;
         if (b.installmentPlan && b.installments) { b.installments.forEach(inst => { if (inst.status === STATUS.PAID || inst.status === STATUS.PENDING) { transactions.push({ trxId: inst.trxId || 'PENDING-' + inst.number, date: inst.paidDate || '-', studentName: b.studentName, studentNisn: b.studentNisn, studentClass: b.studentClass, academicYear: b.academicYear, title: `${b.title} (Cicilan ${inst.number}/${b.installments.length})`, method: inst.method || '-', amount: inst.amount, status: inst.status, isInstallment: true, isPartial: false }); } }); }
-        else { if (b.paymentHistory && b.paymentHistory.length > 0) { b.paymentHistory.forEach((ph, idx) => { transactions.push({ trxId: ph.trxId || `PARTIAL-${idx+1}`, date: ph.paidDate || '-', studentName: b.studentName, studentNisn: b.studentNisn, studentClass: b.studentClass, academicYear: b.academicYear, title: `${b.title} ${ph.isPartial ? `(Parsial ${idx+1})` : ''}`, method: ph.method || '-', amount: ph.amount, status: ph.status, isInstallment: false, isPartial: ph.isPartial }); }); } else { const effStatus = getBillEffectiveStatus(b); if (effStatus === STATUS.PAID || effStatus === STATUS.PENDING) { transactions.push({ trxId: b.trxId || 'PENDING', date: b.paidDate || '-', studentName: b.studentName, studentNisn: b.studentNisn, studentClass: b.studentClass, academicYear: b.academicYear, title: b.title, method: b.method || '-', amount: b.amount, status: effStatus, isInstallment: false, isPartial: false }); } } }
+        else { if (b.paymentHistory && b.paymentHistory.length > 0) { b.paymentHistory.forEach((ph, idx) => { transactions.push({ trxId: ph.trxId || `PARTIAL-${idx+1}`, date: ph.paidDate || '-', studentName: b.studentName, studentNisn: b.studentNisn, studentClass: b.studentClass, academicYear:  b.academicYear, title: `${b.title} ${ph.isPartial ? `(Parsial ${idx+1})` : ''}`, method: ph.method || '-', amount: ph.amount, status: ph.status, isInstallment: false, isPartial: ph.isPartial }); }); } else { const effStatus = getBillEffectiveStatus(b); if (effStatus === STATUS.PAID || effStatus === STATUS.PENDING) { transactions.push({ trxId: b.trxId || 'PENDING', date: b.paidDate || '-', studentName: b.studentName, studentNisn: b.studentNisn, studentClass: b.studentClass, academicYear: b.academicYear, title: b.title, method: b.method || '-', amount: b.amount, status: effStatus, isInstallment: false, isPartial: false }); } } }
       });
       const q = v => `"${String(v == null ? '' : v).replace(/"/g, '""')}"`;
       let csvContent = '\uFEFF' + "No_Transaksi,Tanggal,Siswa,NISN,Kelas,Tahun_Ajaran,Tagihan,Cicilan,Parsial,Metode,Nominal,Status\n";
@@ -5020,6 +5294,7 @@
       setTimeout(() => { URL.revokeObjectURL(link.href); link.remove(); }, 500);
       showToast("CSV berhasil diunduh!", "success");
     }
+    
     function exportRecapStudentsToCSV() {
       const filterTa = document.getElementById('recap-filter-ta')?.value || 'ALL'; const filterClass = document.getElementById('recap-filter-class')?.value || 'ALL';
       let filteredStudents = students; if (filterTa !== 'ALL') filteredStudents = filteredStudents.filter(s => s.academicYear === filterTa); if (filterClass !== 'ALL') filteredStudents = filteredStudents.filter(s => s.class === filterClass);
@@ -5036,7 +5311,6 @@
               else totalUnpaid += inst.amount; 
             }); 
           } else { 
-            // PERBAIKAN #4: Defensive programming - gunakan Math.max(0, ...) untuk hindari negatif
             const billAmount = b.amount || 0;
             const paidAmount = b.paidAmount || 0;
             totalBills += billAmount; 
@@ -5066,25 +5340,36 @@
       setTimeout(() => { URL.revokeObjectURL(link.href); link.remove(); }, 500);
       showToast("CSV rekap per siswa berhasil diunduh!", "success");
     }
+    
     function formatRupiah(number) { if (number === null || number === undefined || isNaN(number)) return 'Rp 0'; return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(number); }
+    
     function formatDate(dateStr) { 
       if (!dateStr) return '-'; 
       const d = parseDateLocal(dateStr);
       if (!d) return '-'; 
       return d.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' }); 
     }
+    
     function copyToClipboard(text) { if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(text).then(() => showToast("Disalin!", "info")).catch(() => fallbackCopy(text)); } else fallbackCopy(text); }
+    
     function fallbackCopy(text) { const textarea = document.createElement('textarea'); textarea.value = text; textarea.style.position = 'fixed'; textarea.style.opacity = '0'; document.body.appendChild(textarea); textarea.select(); try { document.execCommand('copy');   showToast("Disalin!", "info"); } catch (err) { showToast("Gagal menyalin", "error"); } document.body.removeChild(textarea); }
+    
     function toggleMobileMenu() { const sidebar = document.getElementById('mobile-sidebar'); const backdrop = document.getElementById('mobile-sidebar-backdrop'); if (sidebar.classList.contains('-translate-x-full')) { sidebar.classList.remove('-translate-x-full'); backdrop.classList.remove('hidden'); } else closeMobileMenu(); }
+    
     function closeMobileMenu() { const sidebar = document.getElementById('mobile-sidebar'); const backdrop = document.getElementById('mobile-sidebar-backdrop'); if (sidebar) sidebar.classList.add('-translate-x-full'); if (backdrop) backdrop.classList.add('hidden'); }
+    
     function togglePasswordVisibility(inputId, iconId) { const input = document.getElementById(inputId); const icon = document.getElementById(iconId); if (!input || !icon) return; if (input.type === 'password') { input.type = 'text'; icon.classList.replace('fa-eye', 'fa-eye-slash'); } else { input.type = 'password'; icon.classList.replace('fa-eye-slash', 'fa-eye'); } }
+    
     let toastQueue = []; let toastActive = false;
+    
     function showToast(message, type = 'info') { const container = document.getElementById('toast-container'); if (!container) return; toastQueue.push({ message, type }); if (!toastActive) processToastQueue(); }
+    
     function processToastQueue() { if (toastQueue.length === 0) { toastActive = false; return; } toastActive = true; const { message, type } = toastQueue.shift(); const container = document.getElementById('toast-container'); const toast = document.createElement('div'); let colors = "bg-white/95 border-emerald-500/30 text-slate-800"; let icon = "fa-circle-info text-emerald-600"; if (type === 'success') { colors = "bg-white/95 border-emerald-500/40 text-emerald-800"; icon = "fa-circle-check text-emerald-600"; } else if (type === 'error') { colors = "bg-white/95 border-rose-500/40 text-rose-800"; icon = "fa-circle-exclamation text-rose-600"; } else if (type === 'warning') { colors = "bg-white/95 border-amber-500/40 text-amber-800"; icon = "fa-triangle-exclamation text-amber-600"; } toast.className = `toast-anim p-4 rounded-2xl border shadow-2xl flex items-center space-x-3 text-xs font-bold pointer-events-auto backdrop-blur-md transform transition-all duration-300 ${colors}`; toast.innerHTML = `<i class="fa-solid ${icon} text-base"></i><span class="flex-1">${sanitizeHTML(message)}</span>`; container.appendChild(toast); setTimeout(() => { toast.classList.add('opacity-0', 'translate-x-4'); setTimeout(() => { if (toast.parentNode) toast.remove(); processToastQueue(); }, 300); }, 3000); }
+    
     function printReceipt() {
       const printWindow = window.open('', '_blank', 'width=800,height=600');
       if (!printWindow) { showToast("Gagal membuka jendela cetak. Pastikan pop-up diizinkan.", "error"); return; }
-      const styles = `<style>@page { margin: 15mm; size: A4 portrait; } body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #fff; color: #000; padding: 20px; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; } .receipt-container { max-width: 210mm; margin: 0 auto; border: 1px solid #e2e8f0; border-radius: 8px; padding: 30px; background: #fff; } .receipt-header { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2px solid #059669; padding-bottom: 15px; margin-bottom: 20px; } .receipt-logo { display: flex; align-items: center; gap: 12px; } .receipt-logo-icon { width: 48px;   height: 48px; background: #059669; color: white; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 22px; } .receipt-title h2 { margin: 0; font-size: 20px; font-weight: 900; text-transform: uppercase; color: #059669; letter-spacing: -0.5px; } .receipt-title p { margin: 4px 0 0 0; font-size: 11px; color: #64748b; font-weight: 500; } .receipt-status { text-align: right; } .badge { display: inline-block; padding: 5px 10px; border-radius: 6px; font-size: 11px; font-weight: 800; background: #d1fae5; color: #065f46; border: 1px solid #a7f3d0; } .badge-partial { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; } .receipt-no { font-size: 11px; color: #64748b; font-family: monospace; margin-top: 6px; font-weight: 600; } .receipt-details { margin-bottom: 25px; } .detail-row { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px dashed #cbd5e1; font-size: 13px; } .detail-row:last-child { border-bottom: none; } .detail-label { color: #64748b; font-weight: 500; flex: 1; } .detail-value { font-weight: 700; color: #0f172a; text-align: right; flex: 1.5; } .detail-value.highlight { color: #059669; } .detail-value.warning { color: #d97706; } .detail-value.danger { color: #e11d48; } .receipt-total { background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 8px; padding: 20px; text-align: center; margin-top: 25px; } .receipt-total-label { font-size: 11px; text-transform: uppercase; font-weight: 700; color: #166534; letter-spacing: 0.5px; margin-bottom: 8px; } .receipt-total-amount { font-size: 28px; font-weight: 900; color: #059669; } .receipt-footer { margin-top: 40px; text-align: center; font-size: 11px; color: #94a3b8; border-top: 1px dashed #cbd5e1; padding-top: 20px; line-height: 1.5; }</style>`;
+      const styles = `<style>@page { margin: 15mm; size: A4 portrait; } body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #fff; color: #000; padding: 20px; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; } .receipt-container { max-width: 210mm; margin: 0 auto; border: 1px solid #e2e8f0; border-radius: 8px; padding: 30px; background: #fff; } .receipt-header { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2px solid #059669; padding-bottom: 15px; margin-bottom: 20px; } .receipt-logo { display: flex; align-items: center; gap: 12px; } .receipt-logo-icon { width: 48px;   height: 48px; background: #059669; color: white; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 22px; } .receipt-title h2 { margin: 0; font-size: 20px; font-weight: 900; text-transform: uppercase; color: #059669; letter-spacing: -0.5px; } .receipt-title p { margin: 4px 0 0 0; font-size: 11px; color: #64748b; font-weight: 500; } .receipt-status { text-align: right; } .badge { display: inline-block; padding: 5px 10px; border-radius: 6px; font-size: 11px; font-weight: 800; background: #d1fae5; color: #065f46; border: 1px solid #a7f3d0; } .badge-partial { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; } .receipt-no { font-size:  11px; color: #64748b; font-family: monospace; margin-top: 6px; font-weight: 600; } .receipt-details { margin-bottom: 25px; } .detail-row { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px dashed #cbd5e1; font-size: 13px; } .detail-row:last-child { border-bottom: none; } .detail-label { color: #64748b; font-weight: 500; flex: 1; } .detail-value { font-weight: 700; color: #0f172a; text-align: right; flex: 1.5; } .detail-value.highlight { color: #059669; } .detail-value.warning { color: #d97706; } .detail-value.danger { color: #e11d48; } .receipt-total { background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 8px; padding: 20px; text-align: center; margin-top: 25px; } .receipt-total-label { font-size: 11px; text-transform: uppercase; font-weight: 700; color: #166534; letter-spacing: 0.5px; margin-bottom: 8px; } .receipt-total-amount { font-size: 28px; font-weight: 900; color: #059669; } .receipt-footer { margin-top: 40px; text-align: center; font-size: 11px; color: #94a3b8; border-top: 1px dashed #cbd5e1; padding-top: 20px; line-height: 1.5; }</style>`;
       const studentName = document.getElementById('receipt-student-name')?.textContent || '-';
       const studentNisn = document.getElementById('receipt-student-nisn')?.textContent || '-';
       const ta = document.getElementById('receipt-ta')?.textContent || '-';
@@ -5100,7 +5385,7 @@
       const discountRow = document.getElementById('receipt-discount-row'); if (discountRow && !discountRow.classList.contains('hidden')) { extraRows += `<div class="detail-row"><span class="detail-label">Potongan:</span><span class="detail-value highlight">${document.getElementById('receipt-discount')?.textContent || '-'}</span></div>`; }
       const partialRow = document.getElementById('receipt-partial-row'); if (partialRow && !partialRow.classList.contains('hidden')) { extraRows += `<div class="detail-row"><span class="detail-label">Status:</span><span class="detail-value warning">PEMBAYARAN PARSIAL</span></div>`; }
       const remainingRow = document.getElementById('receipt-remaining-row'); if (remainingRow && !remainingRow.classList.contains('hidden')) { extraRows += `<div class="detail-row"><span class="detail-label">Sisa Tagihan:</span><span class="detail-value danger">${document.getElementById('receipt-remaining')?.textContent || '-'}</span></div>`; }
-      const printContent = `<!DOCTYPE html><html><head><title>Kuitansi ${no}</title><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">${styles}</head><body><div class="receipt-container"><div class="receipt-header"><div class="receipt-logo"><div class="receipt-logo-icon"><i class="fa-solid fa-wallet"></i></div><div class="receipt-title"><h2>DanadyaksaPay</h2><p>Bukti Pembayaran Online</p></div></div><div class="receipt-status"><span class="badge ${isPartial ? 'badge-partial' : ''}">${statusBadge}</span><p class="receipt-no">${no}</p></div></div><div class="receipt-details"><div class="detail-row"><span class="detail-label">Nama Siswa:</span><span class="detail-value">${studentName}</span></div><div class="detail-row"><span class="detail-label">NISN:</span><span class="detail-value">${studentNisn}</span></div><div class="detail-row"><span class="detail-label">Tahun Ajaran:</span><span class="detail-value">${ta}</span></div><div class="detail-row"><span class="detail-label">Jenis Tagihan:</span><span class="detail-value">${title}</span></div><div class="detail-row"><span class="detail-label">Metode Pembayaran:</span><span class="detail-value">${method}</span></div><div class="detail-row"><span class="detail-label">Tanggal Transaksi:</span><span class="detail-value">${date}</span></div>${extraRows}</div><div class="receipt-total"><div class="receipt-total-label">Total Dibayarkan</div><div class="receipt-total-amount">${amount}</div></div><div class="receipt-footer"><p><strong>Dokumen ini adalah bukti pembayaran yang sah</strong> dan dihasilkan secara otomatis oleh sistem DanadyaksaPay.</p><p>MTs-MA Al Anwar Mantingan &copy; 2026</p></div></div><script>window.onload = function() { setTimeout(function() { window.print(); }, 500); };<\/script></body></html>`;
+      const printContent = `<!DOCTYPE html><html><head><title>Kuitansi ${no}</title><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap"  rel="stylesheet"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">${styles}</head><body><div class="receipt-container"><div class="receipt-header"><div class="receipt-logo"><div class="receipt-logo-icon"><i class="fa-solid fa-wallet"></i></div><div class="receipt-title"><h2>DanadyaksaPay</h2><p>Bukti Pembayaran Online</p></div></div><div class="receipt-status"><span class="badge ${isPartial ? 'badge-partial' : ''}">${statusBadge}</span><p class="receipt-no">${no}</p></div></div><div class="receipt-details"><div class="detail-row"><span class="detail-label">Nama Siswa:</span><span class="detail-value">${studentName}</span></div><div class="detail-row"><span class="detail-label">NISN:</span><span class="detail-value">${studentNisn}</span></div><div class="detail-row"><span class="detail-label">Tahun Ajaran:</span><span class="detail-value">${ta}</span></div><div class="detail-row"><span class="detail-label">Jenis Tagihan:</span><span class="detail-value">${title}</span></div><div class="detail-row"><span class="detail-label">Metode Pembayaran:</span><span class="detail-value">${method}</span></div><div class="detail-row"><span class="detail-label">Tanggal Transaksi:</span><span class="detail-value">${date}</span></div>${extraRows}</div><div class="receipt-total"><div class="receipt-total-label">Total Dibayarkan</div><div class="receipt-total-amount">${amount}</div></div><div class="receipt-footer"><p><strong>Dokumen ini adalah bukti pembayaran yang sah</strong> dan dihasilkan secara otomatis oleh sistem DanadyaksaPay.</p><p>MTs-MA Al Anwar Mantingan &copy; 2026</p></div></div><script>window.onload = function() { setTimeout(function() { window.print(); }, 500); };<\/script></body></html>`;
       printWindow.document.write(printContent); printWindow.document.close();
     }
   </script>
