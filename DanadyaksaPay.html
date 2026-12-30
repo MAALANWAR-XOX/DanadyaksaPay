@@ -5201,7 +5201,11 @@ body:has(#auth-section:not(.hidden)) {
       filteredStudents.forEach(s => {
         const studentBills = bills.filter(b => b.studentNisn === s.nisn && (filterTa === 'ALL' || b.academicYear === filterTa) && (filterClass === 'ALL' || b.studentClass === filterClass));
         let totalBills = 0, totalPaid = 0, totalUnpaid = 0;
-        studentBills.forEach(b => { if (b.installmentPlan && b.installments) { b.installments.forEach(inst => { totalBills += inst.amount; if (inst.status === STATUS.PAID) totalPaid += inst.amount; else totalUnpaid += inst.amount; }); } else { totalBills += b.amount; totalPaid += (b.paidAmount || 0); const effStatus = getBillEffectiveStatus(b); if (effStatus === STATUS.UNPAID) totalUnpaid += b.amount; else if (effStatus === STATUS.PARTIAL) totalUnpaid += (b.amount - (b.paidAmount || 0)); } });
+        studentBills.forEach(b => { if (b.installmentPlan && b.installments) { b.installments.forEach(inst => { totalBills += inst.amount; if (inst.status === STATUS.PAID) totalPaid += inst.amount; else totalUnpaid += inst.amount; }); } else { totalBills += b.amount; totalPaid += (b.paidAmount || 0); const effStatus = getBillEffectiveStatus(b); if (effStatus === STATUS.UNPAID) {
+  totalUnpaid += b.amount;
+} else if (effStatus === STATUS.PARTIAL || effStatus === STATUS.PENDING) {
+  totalUnpaid += (b.amount - (b.paidAmount || 0));
+} } });
         let status = 'BELUM ADA TAGIHAN'; if (totalUnpaid === 0 && totalPaid > 0) status = 'LUNAS'; else if (totalPaid > 0 && totalUnpaid > 0) status = 'CICILAN/PARSIAL'; else if (totalUnpaid > 0) status = 'TUNGGAKAN';
         const discountCategory = s.discountType && s.discountType !== 'none' ? DISCOUNT_CATEGORIES[s.discountType]?.label || s.discountType : 'Tanpa Potongan';
         const row = [q(s.name), q(s.nisn), q(s.class), q(s.academicYear), q(discountCategory), s.discountPercent || 0, totalBills, totalPaid, totalUnpaid, studentBills.length, q(status)]; 
