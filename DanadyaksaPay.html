@@ -4991,7 +4991,18 @@ body:has(#auth-section:not(.hidden)) {
       const studentSummaries = filteredStudents.map(s => {
         const studentBills = bills.filter(b => b.studentNisn === s.nisn && (filterTa === 'ALL' || b.academicYear === filterTa) && (filterClass === 'ALL' || b.studentClass === filterClass));
         let totalBills = 0, totalPaid = 0, totalUnpaid = 0;
-        studentBills.forEach(b => { if (b.installmentPlan && b.installments) { b.installments.forEach(inst => { totalBills += inst.amount; if (inst.status === STATUS.PAID) totalPaid += inst.amount; else totalUnpaid += inst.amount; }); } else { totalBills += b.amount; totalPaid += (b.paidAmount || 0); const effStatus = getBillEffectiveStatus(b); if (effStatus === STATUS.UNPAID) totalUnpaid += b.amount; else if (effStatus === STATUS.PARTIAL) totalUnpaid += (b.amount - (b.paidAmount || 0)); } });
+        studentBills.forEach(b => { if (b.installmentPlan && b.installments) { b.installments.forEach(inst => { totalBills += inst.amount; if (inst.status === STATUS.PAID) totalPaid += inst.amount; else totalUnpaid += inst.amount; }); } else {
+  totalBills += b.amount;
+  totalPaid += (b.paidAmount || 0);
+  const effStatus = getBillEffectiveStatus(b);
+  if (effStatus === STATUS.UNPAID) {
+    totalUnpaid += b.amount;
+  } 
+  // ✅ PERBAIKAN: Tangani juga STATUS.PENDING karena dana belum terverifikasi masuk
+  else if (effStatus === STATUS.PARTIAL || effStatus === STATUS.PENDING) {
+    totalUnpaid += (b.amount - (b.paidAmount || 0));
+  }
+} });
         let status = 'BELUM ADA TAGIHAN'; if (totalUnpaid === 0 && totalPaid > 0) status = 'LUNAS'; else if (totalPaid > 0 && totalUnpaid > 0) status = 'CICILAN/PARSIAL'; else if (totalUnpaid > 0) status = 'TUNGGAKAN';
         return { s, totalBills, totalPaid, totalUnpaid, billCount: studentBills.length, status };
       });
@@ -5117,7 +5128,18 @@ body:has(#auth-section:not(.hidden)) {
       const studentSummaries = filteredStudents.map(s => {
         const studentBills = bills.filter(b => b.studentNisn === s.nisn && (filterTa === 'ALL' || b.academicYear === filterTa) && (filterClass === 'ALL' || b.studentClass === filterClass));
         let totalBills = 0, totalPaid = 0, totalUnpaid = 0;
-        studentBills.forEach(b => { if (b.installmentPlan && b.installments) { b.installments.forEach(inst => { totalBills += inst.amount; if (inst.status === STATUS.PAID) totalPaid += inst.amount; else totalUnpaid += inst.amount; }); } else { totalBills += b.amount; totalPaid += (b.paidAmount || 0); const effStatus = getBillEffectiveStatus(b); if (effStatus === STATUS.UNPAID) totalUnpaid += b.amount; else if (effStatus === STATUS.PARTIAL) totalUnpaid += (b.amount - (b.paidAmount || 0)); } });
+        studentBills.forEach(b => { if (b.installmentPlan && b.installments) { b.installments.forEach(inst => { totalBills += inst.amount; if (inst.status === STATUS.PAID) totalPaid += inst.amount; else totalUnpaid += inst.amount; }); } else {
+  totalBills += b.amount;
+  totalPaid += (b.paidAmount || 0);
+  const effStatus = getBillEffectiveStatus(b);
+  if (effStatus === STATUS.UNPAID) {
+    totalUnpaid += b.amount;
+  } 
+  // ✅ PERBAIKAN: Tangani juga STATUS.PENDING karena dana belum terverifikasi masuk
+  else if (effStatus === STATUS.PARTIAL || effStatus === STATUS.PENDING) {
+    totalUnpaid += (b.amount - (b.paidAmount || 0));
+  }
+} });
         return { student: s, totalBills, totalPaid, totalUnpaid, billCount: studentBills.length };
       });
       studentSummaries.sort((a, b) => b.totalUnpaid - a.totalUnpaid);
